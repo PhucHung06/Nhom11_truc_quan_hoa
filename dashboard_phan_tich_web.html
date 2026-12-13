@@ -307,8 +307,14 @@
             <!-- Time Series [1a, 1b, 1c, 5a] -->
             <div class="space-y-2 border-t pt-4" style="border-color: var(--grid-line);">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-sm sm:text-base font-normal">Lượt xem theo tuần</h2>
-                <span id="p3-ts-hint" class="text-xs" style="color: var(--text-muted);">Di chuột vào chấm đỏ để xem số lượt của từng tuần</span>
+                <h2 id="p3-ts-title" class="text-sm sm:text-base font-normal">Lượt xem theo tuần</h2>
+                <div class="flex flex-wrap items-center gap-3">
+                  <span id="p3-ts-hint" class="text-xs" style="color: var(--text-muted);">Di chuột vào chấm đỏ để xem số lượt của từng tuần</span>
+                  <div class="inline-flex rounded border p-0.5 text-xs" style="border-color: var(--grid-line);">
+                    <button id="p3-ts-weekly" onclick="setP3Granularity('weekly')" class="px-2.5 py-0.5 rounded transition-colors">Tuần</button>
+                    <button id="p3-ts-daily" onclick="setP3Granularity('daily')" class="px-2.5 py-0.5 rounded transition-colors">Ngày</button>
+                  </div>
+                </div>
               </div>
               <div class="relative w-full overflow-x-auto">
                 <div id="ts-chart-p3" class="min-w-[500px]"></div>
@@ -1322,7 +1328,7 @@
     // Time Series Line Chart + Range Slider [1a, 1b, 1c, 5a]
     function renderTimeSeriesP3() {
       const container = document.getElementById('ts-chart-p3');
-      const isWeekly = true; // chỉ còn chế độ theo tuần
+      const isWeekly = state.p3Granularity === 'weekly';
       const spikeNames = { 72: 'Reveal.js', 157: 'Tableau', 235: 'Sankey', 292: 'Treemap' };
       const sIdx = Math.max(0, state.p3RangeStart);
       const eIdx = Math.min(dailySeries.length - 1, state.p3RangeEnd);
@@ -1402,14 +1408,16 @@
         svg += `<line x1="${padL}" y1="${y0.toFixed(1)}" x2="${w - padR}" y2="${y1.toFixed(1)}" stroke="${tCol}" stroke-width="${tWidth}" stroke-dasharray="5 3" />`;
       }
 
-      // Chấm đỏ cho từng tuần; nhãn cố định cho tuần cao nhất, thấp nhất và các đỉnh có chú thích [1c]
+      // Chấm đỏ cho từng tuần (hoặc các điểm nổi bật khi xem theo ngày); nhãn cố định cho cao nhất, thấp nhất và đỉnh [1c]
       const dotCol = 'var(--week-dot)';
       const vMax = Math.max(...p3TsPoints.map(p => p.val));
       const vMin = Math.min(...p3TsPoints.map(p => p.val));
       const clampX = x => Math.min(w - padR - 30, Math.max(padL + 30, x));
       p3TsPoints.forEach(p => {
-        svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.spike ? 3.8 : 3}" fill="${dotCol}" stroke="var(--canvas-bg)" stroke-width="1" />`;
         const isMax = p.val === vMax, isMin = p.val === vMin;
+        if (isWeekly || n <= 60 || p.spike || isMax || isMin) {
+          svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.spike ? 3.8 : 3}" fill="${dotCol}" stroke="var(--canvas-bg)" stroke-width="1" />`;
+        }
         const valTxt = p.val.toLocaleString('en-US');
         if (p.spike || isMax) {
           const txt = p.spike && isMax ? `${p.spike} · ${valTxt}` : (p.spike ? p.spike : valTxt);
@@ -1437,8 +1445,14 @@
       svg += `</svg>`;
 
       container.innerHTML = svg;
+      const titleEl = document.getElementById('p3-ts-title');
+      if (titleEl) titleEl.textContent = isWeekly ? 'Lượt xem theo tuần' : 'Lượt xem theo ngày';
       const hintEl = document.getElementById('p3-ts-hint');
-      if (hintEl) hintEl.textContent = `Di chuột vào ${state.mono ? 'chấm' : 'chấm đỏ'} để xem số lượt của từng tuần`;
+      if (hintEl) {
+        hintEl.textContent = isWeekly
+          ? `Di chuột vào ${state.mono ? 'chấm' : 'chấm đỏ'} để xem số lượt của từng tuần`
+          : 'Di chuột lên đường để xem số lượt từng ngày';
+      }
 
       const lblEl = document.getElementById('p3-range-label');
       if (lblEl) lblEl.textContent = `${dailySeries[sIdx].date} – ${dailySeries[eIdx].date}`;
@@ -1463,8 +1477,12 @@
       if (dot) { dot.setAttribute('cx', best.x.toFixed(1)); dot.setAttribute('cy', best.y.toFixed(1)); dot.setAttribute('opacity', '1'); }
 
       const tip = document.getElementById('ts-tooltip-p3');
-      const partial = best.days && best.days < 7 ? ` (${best.days}/7 ngày, quy đổi 7 ngày ≈ ${best.val.toLocaleString('en-US')})` : '';
-      tip.innerHTML = `<span class="font-semibold">Tuần ${best.date} – ${best.endDate}</span> · <span class="font-bold tabular-nums">${(best.raw ?? best.val).toLocaleString('en-US')}</span> lượt${partial}${best.spike ? ` · <span class="font-semibold text-amber-700">${best.spike}</span>` : ''}`;
+      if (state.p3Granularity === 'weekly') {
+        const partial = best.days && best.days < 7 ? ` (${best.days}/7 ngày, quy đổi 7 ngày ≈ ${best.val.toLocaleString('en-US')})` : '';
+        tip.innerHTML = `<span class="font-semibold">Tuần ${best.date} – ${best.endDate}</span> · <span class="font-bold tabular-nums">${(best.raw ?? best.val).toLocaleString('en-US')}</span> lượt${partial}${best.spike ? ` · <span class="font-semibold text-amber-700">${best.spike}</span>` : ''}`;
+      } else {
+        tip.innerHTML = `<span class="font-semibold">Ngày ${best.date}</span> · <span class="font-bold tabular-nums">${best.val.toLocaleString('en-US')}</span> lượt${best.spike ? ` · <span class="font-semibold text-amber-700">${best.spike}</span>` : ''}`;
+      }
       tip.style.opacity = '1';
       const tw = tip.offsetWidth || 150;
       const px = (best.x / p3TsGeom.w) * rect.width;
