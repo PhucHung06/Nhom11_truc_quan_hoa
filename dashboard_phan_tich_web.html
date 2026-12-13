@@ -19,6 +19,9 @@
       --map-stroke: #383b3c;
       --dow-fill: transparent;
       --dow-stroke: #d9e03f;
+      --up: #d9e03f;
+      --down: #fb923c;
+      --week-dot: #ef4444;
     }
     html.mono {
       --canvas-bg: #ffffff;
@@ -32,6 +35,9 @@
       --map-stroke: #9ca3af;
       --dow-fill: #9ca3af;
       --dow-stroke: #4b5563;
+      --up: #1f2937;
+      --down: #1f2937;
+      --week-dot: #1f2937;
     }
     body {
       font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
@@ -279,37 +285,16 @@
       <div id="view-part3" class="hidden space-y-7">
         <!-- Row 1: KPIs [D1] + DOW [2a,2b,6a,6b] + Time Series [1a,1b,1c,5a] -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- 3 KPIs with comparison context [D1] -->
-          <div class="lg:col-span-3 flex flex-col justify-center space-y-4 py-1">
-            <div class="p-3 rounded border" style="border-color: var(--grid-line); background: rgba(0,0,0,0.12);">
-              <div class="text-2xl sm:text-3xl font-bold tabular-nums leading-none">174,828</div>
-              <div class="text-xs sm:text-sm mt-1 italic" style="color: var(--text-muted);">lượt xem trang</div>
-              <div class="text-xs mt-1.5 font-medium" style="color: var(--accent);">▲ +18.4% · Mục tiêu 150K</div>
-            </div>
-            <div class="p-3 rounded border" style="border-color: var(--grid-line); background: rgba(0,0,0,0.12);">
-              <div class="text-2xl sm:text-3xl font-bold tabular-nums leading-none">81,938</div>
-              <div class="text-xs sm:text-sm mt-1 italic" style="color: var(--text-muted);">người dùng</div>
-              <div class="text-xs mt-1.5 font-medium" style="color: var(--accent);">▲ +14.2% · 2.13 trang/người</div>
-            </div>
-            <div class="p-3 rounded border" style="border-color: var(--grid-line); background: rgba(0,0,0,0.12);">
-              <div class="text-2xl sm:text-3xl font-bold tabular-nums leading-none">32</div>
-              <div class="text-xs sm:text-sm mt-1 italic" style="color: var(--text-muted);">bài blog</div>
-              <div class="text-xs mt-1.5" style="color: var(--text-muted);">+4 bài · 5,463 lượt/bài</div>
-            </div>
-          </div>
+          <!-- 3 KPIs so với cùng kỳ năm trước [D1] -->
+          <div id="kpi-p3" class="lg:col-span-3 flex flex-col justify-center space-y-4 py-1"></div>
 
           <!-- DOW + Time Series -->
           <div class="lg:col-span-9 space-y-5">
             <!-- DOW Histogram [2a, 2b, 6a, 6b] -->
             <div class="space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 class="text-sm sm:text-base font-normal">Lượt xem mỗi ngày trong tuần</h2>
-                </div>
-                <div class="flex items-center gap-3 text-xs" style="color: var(--text-muted);">
-                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 inline-block rounded-sm" style="background: var(--accent);"></span>Ngày làm việc</span>
-                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 inline-block rounded-sm bg-[#8e9394]"></span>Cuối tuần</span>
-                </div>
+                <h2 class="text-sm sm:text-base font-normal">Lượt xem theo thứ trong tuần</h2>
+                <span class="text-xs" style="color: var(--text-muted);">Di chuột vào cột để xem chi tiết</span>
               </div>
               <div class="relative w-full overflow-x-auto">
                 <div id="dow-chart-p3" class="min-w-[340px]"></div>
@@ -322,11 +307,8 @@
             <!-- Time Series [1a, 1b, 1c, 5a] -->
             <div class="space-y-2 border-t pt-4" style="border-color: var(--grid-line);">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-sm sm:text-base font-normal">Lượt xem theo thời gian</h2>
-                <div class="inline-flex rounded border p-0.5 text-xs" style="border-color: var(--grid-line);">
-                  <button id="p3-ts-weekly" onclick="setP3Granularity('weekly')" class="px-2.5 py-1 rounded transition-colors">Tuần</button>
-                  <button id="p3-ts-daily" onclick="setP3Granularity('daily')" class="px-2.5 py-1 rounded transition-colors">Ngày</button>
-                </div>
+                <h2 class="text-sm sm:text-base font-normal">Lượt xem theo tuần</h2>
+                <span id="p3-ts-hint" class="text-xs" style="color: var(--text-muted);">Di chuột vào chấm đỏ để xem số lượt của từng tuần</span>
               </div>
               <div class="relative w-full overflow-x-auto">
                 <div id="ts-chart-p3" class="min-w-[500px]"></div>
@@ -337,7 +319,7 @@
               <!-- Interactive Time-Range Slider -->
               <div class="pt-1 space-y-1">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span style="color: var(--text-muted);">Khoảng thời gian: <span id="p3-range-label" class="tabular-nums font-medium" style="color: var(--text-main);">1/8/15 – 15/7/16</span></span>
+                  <span style="color: var(--text-muted);">Kỳ đang xem (lọc KPI và hai biểu đồ): <span id="p3-range-label" class="tabular-nums font-medium" style="color: var(--text-main);">1/8/15 – 15/7/16</span></span>
                   <div class="inline-flex rounded border p-0.5 text-[11px]" style="border-color: var(--grid-line);">
                     <button id="p3-rng-all" onclick="setP3RangePreset('all')" class="px-2 py-0.5 rounded transition-colors">Toàn bộ</button>
                     <button id="p3-rng-6m" onclick="setP3RangePreset('6m')" class="px-2 py-0.5 rounded transition-colors">6T cuối</button>
@@ -431,6 +413,9 @@
             </div>
           </div>
         </div>
+        <p class="text-[11px] italic" style="color: var(--text-muted);">
+          Nhóm không có dữ liệu gốc. Số liệu ngoài sách (lượt xem theo ngày và theo tuần, các thứ trừ Thứ Năm, số liệu cùng kỳ năm trước, các điểm trên bản đồ, nhãn ở các đỉnh) chỉ mang tính minh họa.
+        </p>
       </div>
 
       <!-- Bottom Horizontal Rule (matching PDF Page 2) -->
@@ -459,7 +444,7 @@
       p3CityView: 'bar'
     };
 
-    // Exact DOW data from PDF (Thứ Năm = 31,996 in Fig 13.2; sum = 174,828)
+    // Thứ Năm = 31,996 lấy từ sách (Hình 13.2); các thứ khác là số minh họa, tổng = 174,828
     const dowData = [
       { label: 'T2', full: 'Thứ Hai', views: 27140 },
       { label: 'T3', full: 'Thứ Ba', views: 31420 },
@@ -470,26 +455,80 @@
       { label: 'CN', full: 'Chủ Nhật', views: 9840 }
     ];
 
-    // Daily bar chart (1/8/2015 - 15/7/2016)
+    // Chuỗi theo ngày 1/8/2015 – 15/7/2016 — SỐ MINH HỌA (sách không có số theo ngày).
+    // Được ép để tổng = 174,828 và tổng từng thứ đúng bằng dowData, nên KPI, biểu đồ theo thứ và biểu đồ đường luôn khớp nhau.
+    const DAY_MS = 86400000;
+    const SERIES_START = Date.UTC(2015, 7, 1);
+    const PREV_START = Date.UTC(2014, 7, 1);
+    function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function fmtDate(ms) { const d = new Date(ms); return `${d.getUTCDate()}/${d.getUTCMonth() + 1}/${String(d.getUTCFullYear()).slice(2)}`; }
     function generateDailySeries() {
-      const days = [];
-      const start = new Date(2015, 7, 1);
+      const rng = mulberry32(13);
       const totalDays = 350;
-      const spikes = { 72: 610, 155: 760, 235: 840, 292: 690 };
+      const spikes = { 72: 610, 157: 760, 235: 840, 292: 690 };
+      const dowF = { 1: 1.10, 2: 1.24, 3: 1.21, 4: 1.26, 5: 1.10, 6: 0.62, 0: 0.38 };
+      const vals = [];
       for (let i = 0; i < totalDays; i++) {
-        const d = new Date(start.getTime() + i * 86400000);
-        const dow = d.getDay();
-        const isWeekend = (dow === 0 || dow === 6);
-        const trendBase = 310 + (i / totalDays) * 320;
-        const noise = Math.sin(i * 0.72) * 85 + Math.cos(i * 1.95) * 60;
-        let val = trendBase * (isWeekend ? 0.42 : 1.15) + noise + (spikes[i] || 0);
-        val = Math.max(70, Math.round(val));
-        const dateStr = `${d.getDate()}/${d.getMonth() + 1}/${String(d.getFullYear()).slice(2)}`;
-        days.push({ date: dateStr, val });
+        const d = new Date(SERIES_START + i * DAY_MS);
+        const m = d.getUTCMonth() + 1, dd = d.getUTCDate();
+        const holiday = ((m === 12 && dd >= 21) || (m === 1 && dd <= 3)) ? 0.75 : 1;
+        const trendBase = 330 + (i / (totalDays - 1)) * 290;
+        const noise = 1 + (rng() - 0.5) * 0.28;
+        vals.push(trendBase * holiday * dowF[d.getUTCDay()] * noise + (spikes[i] || 0));
       }
-      return days;
+      // Ép tổng từng thứ (mỗi thứ xuất hiện đúng 50 lần trong 350 ngày)
+      dowData.forEach((dd, k) => {
+        const w = (k + 1) % 7;
+        const ids = vals.map((_, i) => i).filter(i => new Date(SERIES_START + i * DAY_MS).getUTCDay() === w);
+        const sum = ids.reduce((a, i) => a + vals[i], 0), f = dd.views / sum;
+        ids.forEach(i => { vals[i] = Math.round(vals[i] * f); });
+        const r = dd.views - ids.reduce((a, i) => a + vals[i], 0);
+        const mx = ids.reduce((a, i) => vals[i] > vals[a] ? i : a, ids[0]);
+        vals[mx] += r;
+      });
+      return vals.map((val, i) => ({ date: fmtDate(SERIES_START + i * DAY_MS), val, ms: SERIES_START + i * DAY_MS }));
     }
     const dailySeries = generateDailySeries();
+
+    // Cùng kỳ năm trước 1/8/2014 – 15/7/2015 — SỐ MINH HỌA. Tổng 147,659 lượt xem, 71,750 người dùng, 28 bài.
+    const PREV_TOTAL = { pv: 147659, users: 71750, posts: 28 };
+    const prevSeries = (function () {
+      const rng = mulberry32(29);
+      const n = Math.round((Date.UTC(2015, 6, 15) - PREV_START) / DAY_MS) + 1;
+      const dowF = { 1: 1.10, 2: 1.22, 3: 1.20, 4: 1.24, 5: 1.08, 6: 0.60, 0: 0.40 };
+      const vals = [];
+      for (let i = 0; i < n; i++) {
+        const d = new Date(PREV_START + i * DAY_MS);
+        const m = d.getUTCMonth() + 1, dd = d.getUTCDate();
+        const holiday = ((m === 12 && dd >= 21) || (m === 1 && dd <= 3)) ? 0.75 : 1;
+        const trendBase = 300 + (i / (n - 1)) * 220;
+        const noise = 1 + (rng() - 0.5) * 0.28;
+        vals.push(trendBase * holiday * dowF[d.getUTCDay()] * noise);
+      }
+      const sum = vals.reduce((a, b) => a + b, 0), f = PREV_TOTAL.pv / sum;
+      const out = vals.map(v => Math.round(v * f));
+      out[out.length - 1] += PREV_TOTAL.pv - out.reduce((a, b) => a + b, 0);
+      return out;
+    })();
+    // Ngày đăng bài (minh họa): 32 bài kỳ này, 28 bài cùng kỳ năm trước
+    const POSTS_CUR = [[2015,8,4],[2015,8,13],[2015,8,25],[2015,9,8],[2015,9,17],[2015,9,29],[2015,10,6],[2015,10,15],
+      [2015,10,27],[2015,11,5],[2015,11,17],[2015,11,26],[2015,12,8],[2015,12,16],[2016,1,12],[2016,1,26],[2016,2,9],
+      [2016,2,23],[2016,3,3],[2016,3,15],[2016,3,29],[2016,4,5],[2016,4,14],[2016,4,26],[2016,5,4],[2016,5,12],
+      [2016,5,24],[2016,6,3],[2016,6,14],[2016,6,24],[2016,7,5],[2016,7,12]]
+      .map(([y, m, d]) => Math.round((Date.UTC(y, m - 1, d) - SERIES_START) / DAY_MS));
+    const POSTS_PREV = Array.from({ length: PREV_TOTAL.posts }, (_, k) => Math.round(5 + k * 12.3));
+
+    function sumCur(a, b) { let t = 0; for (let i = a; i <= b; i++) t += dailySeries[i].val; return t; }
+    function sumPrev(a, b) { let t = 0; for (let i = a; i <= b; i++) t += prevSeries[i]; return t; }
+    // Cùng ngày tháng, lùi một năm (29/2/2016 lùi về 28/2/2015)
+    function prevRangeIdx(a, b) {
+      const back = ms => { const d = new Date(ms); const m = d.getUTCMonth(); return Date.UTC(d.getUTCFullYear() - 1, m, m === 1 ? Math.min(28, d.getUTCDate()) : d.getUTCDate()); };
+      const pa = Math.round((back(dailySeries[a].ms) - PREV_START) / DAY_MS);
+      const pb = Math.round((back(dailySeries[b].ms) - PREV_START) / DAY_MS);
+      return [Math.max(0, pa), Math.min(prevSeries.length - 1, pb)];
+    }
+    // Người dùng không cộng dồn: kỳ càng dài, mỗi người xem càng nhiều trang. Cả kỳ ra đúng 81,938 (và 71,750 năm trước).
+    function usersFor(pv, len, fullLen, fullRatio) { return Math.round(pv / (1.6 + (fullRatio - 1.6) * Math.sqrt(len / fullLen))); }
 
     // Exact 11 topics from PDF Page 5 (Hình 13.3)
     const topicsData = [
@@ -1141,32 +1180,81 @@
     function toggleP3CountryExpand() { state.p3CountryExpanded = !state.p3CountryExpanded; renderCountryChartP3(); }
     function setP3CityView(v) { state.p3CityView = v; updateButtons(); renderCityP3(); }
 
-    // DOW [2a, 2b, 6a, 6b]
+    // KPI [D1]: so với cùng kỳ năm trước, có mũi tên tăng/giảm
+    function deltaLine(x, text) {
+      const icon = x > 0 ? '▲' : (x < 0 ? '▼' : '■');
+      const col = x > 0 ? 'var(--up)' : (x < 0 ? 'var(--down)' : 'var(--text-muted)');
+      return `<div class="text-xs mt-1.5 font-semibold flex items-center gap-1.5" style="color:${col};">
+        <span aria-label="${x > 0 ? 'tăng' : (x < 0 ? 'giảm' : 'không đổi')}">${icon}</span><span class="tabular-nums">${text}</span>
+        <span class="font-normal" style="color: var(--text-main);">so với cùng kỳ</span></div>`;
+    }
+    function renderKPIP3() {
+      const el = document.getElementById('kpi-p3');
+      if (!el) return;
+      const a = state.p3RangeStart, b = state.p3RangeEnd, len = b - a + 1;
+      const [pa, pb] = prevRangeIdx(a, b), plen = pb - pa + 1;
+      const pv = sumCur(a, b), ppv = sumPrev(pa, pb);
+      const us = usersFor(pv, len, 350, 174828 / 81938);
+      const pus = usersFor(ppv, plen, prevSeries.length, PREV_TOTAL.pv / PREV_TOTAL.users);
+      const po = POSTS_CUR.filter(i => i >= a && i <= b).length;
+      const ppo = POSTS_PREV.filter(i => i >= pa && i <= pb).length;
+      const pct = (c, p) => {
+        if (!p) return deltaLine(0, '—').replace('so với cùng kỳ', 'cùng kỳ chưa có số liệu');
+        const x = (c / p - 1) * 100; return deltaLine(x, `${x >= 0 ? '+' : ''}${x.toFixed(1)}%`);
+      };
+      const card = (val, label, delta, sub) => `
+        <div class="p-3 rounded border" style="border-color: var(--grid-line); background: rgba(0,0,0,0.12);">
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums leading-none">${val}</div>
+          <div class="text-xs sm:text-sm mt-1 italic" style="color: var(--text-muted);">${label}</div>
+          ${delta}
+          ${sub ? `<div class="text-[11px] mt-0.5 tabular-nums" style="color: var(--text-muted);">${sub}</div>` : ''}
+        </div>`;
+      el.innerHTML = `
+        <div class="text-[11px] leading-snug" style="color: var(--text-muted);">
+          Kỳ đang xem: <span class="font-semibold" style="color: var(--text-main);">${dailySeries[a].date} – ${dailySeries[b].date}</span><br>
+          Cùng kỳ năm trước: ${fmtDate(PREV_START + pa * DAY_MS)} – ${fmtDate(PREV_START + pb * DAY_MS)}
+        </div>
+        ${card(pv.toLocaleString('en-US'), 'lượt xem trang', pct(pv, ppv), '')}
+        ${card(us.toLocaleString('en-US'), 'người dùng', pct(us, pus), `${(pv / us).toFixed(2)} trang/người`)}
+        ${card(po, 'bài blog', pct(po, ppo), '')}`;
+    }
+
+    function renderPeriodP3() { renderKPIP3(); renderDOWP3(); renderTimeSeriesP3(); }
+
+    // DOW [2a, 2b, 6a, 6b]: một màu, tooltip nằm trong dải phía trên các cột, nhãn cố định cao nhất/thấp nhất
+    let p3DowGeom = { w: 520, bars: [] };
+    function dowStatsP3() {
+      const a = state.p3RangeStart, b = state.p3RangeEnd;
+      return dowData.map((d, k) => {
+        const w = (k + 1) % 7;
+        let t = 0, c = 0;
+        for (let i = a; i <= b; i++) if (new Date(dailySeries[i].ms).getUTCDay() === w) { t += dailySeries[i].val; c++; }
+        return { label: d.label, full: d.full, views: t, count: c };
+      });
+    }
     function renderDOWP3() {
       const container = document.getElementById('dow-chart-p3');
-      const w = 520, h = 112;
-      const padL = 8, padR = 8, padT = 20, padB = 22;
+      const data = dowStatsP3();
+      const w = 520, h = 146;
+      const padL = 8, padR = 8, padT = 48, padB = 22;
       const plotW = w - padL - padR;
       const plotH = h - padT - padB;
-      const maxVal = 35000;
-      const barW = plotW / dowData.length;
-
+      const maxV = Math.max(...data.map(d => d.views));
+      const minV = Math.min(...data.map(d => d.views));
+      const barW = plotW / data.length;
+      p3DowGeom = { w, bars: [] };
       let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto">`;
-      dowData.forEach((d, i) => {
-        const isWorkday = i < 5;
-        const bh = (d.views / maxVal) * plotH;
+      data.forEach((d, i) => {
+        const bh = (d.views / maxV) * plotH;
         const x = padL + i * barW + 5;
         const bw = barW - 10;
         const y = padT + (plotH - bh);
-        const fill = isWorkday ? 'var(--accent)' : '#8e9394';
-        const op = isWorkday ? '0.95' : '0.65';
-        const isMinOrMax = (d.views === 31996 || d.views === 9840);
-
+        p3DowGeom.bars.push({ cx: x + bw / 2, ...d });
         svg += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2"
-          fill="${fill}" fill-opacity="${op}" class="cursor-pointer hover:fill-opacity-100"
+          fill="var(--accent)" fill-opacity="0.95" class="cursor-pointer"
           onmousemove="showDowTooltipP3(event, ${i})" onmouseout="hideTooltip('dow-tooltip-p3')" />`;
-        if (isMinOrMax) {
-          svg += `<text x="${x + bw / 2}" y="${y - 5}" text-anchor="middle" fill="var(--text-main)" font-weight="600">${d.views.toLocaleString()}</text>`;
+        if (d.views === maxV || d.views === minV) {
+          svg += `<text x="${x + bw / 2}" y="${y - 5}" text-anchor="middle" fill="var(--text-main)" font-weight="600">${d.views.toLocaleString('en-US')}</text>`;
         }
         svg += `<text x="${x + bw / 2}" y="${h - 4}" text-anchor="middle" fill="var(--text-muted)">${d.label}</text>`;
       });
@@ -1175,14 +1263,15 @@
     }
 
     function showDowTooltipP3(e, idx) {
-      const d = dowData[idx];
+      const d = p3DowGeom.bars[idx];
       const tip = document.getElementById('dow-tooltip-p3');
       const rect = document.getElementById('dow-chart-p3').getBoundingClientRect();
-      tip.innerHTML = `<div class="font-semibold">${d.full}</div><div>Lượt xem trang: <span class="font-bold tabular-nums">${d.views.toLocaleString()}</span></div>`;
+      tip.innerHTML = `<span class="font-semibold">${d.full}</span> · <span class="font-bold tabular-nums">${d.views.toLocaleString('en-US')}</span> lượt · ${d.count} ngày · TB ${Math.round(d.views / d.count).toLocaleString('en-US')}/ngày`;
       tip.style.opacity = '1';
-      const tw = tip.offsetWidth || 150;
-      tip.style.left = `${Math.max(4, Math.min(rect.width - tw - 4, e.clientX - rect.left - tw / 2))}px`;
-      tip.style.top = `0px`; // [2a] cleanly above bar
+      const tw = tip.offsetWidth || 220;
+      const cx = (d.cx / p3DowGeom.w) * rect.width;
+      tip.style.left = `${Math.max(0, Math.min(rect.width - tw, cx - tw / 2))}px`;
+      tip.style.top = `0px`; // [2a] luôn nằm trong dải phía trên mọi cột, không che cột nào
     }
 
     let p3TsPoints = [];
@@ -1203,7 +1292,7 @@
       if (eEl) eEl.value = state.p3RangeEnd;
       state.p3RangePreset = 'custom';
       updateButtons();
-      renderTimeSeriesP3();
+      renderPeriodP3();
     }
 
     function setP3RangePreset(preset) {
@@ -1227,14 +1316,14 @@
       if (eEl) eEl.value = state.p3RangeEnd;
       state.p3RangePreset = preset;
       updateButtons();
-      renderTimeSeriesP3();
+      renderPeriodP3();
     }
 
     // Time Series Line Chart + Range Slider [1a, 1b, 1c, 5a]
     function renderTimeSeriesP3() {
       const container = document.getElementById('ts-chart-p3');
-      const isWeekly = state.p3Granularity === 'weekly';
-      const spikeNames = { 72: 'Reveal.js', 155: 'Tableau', 235: 'Sankey', 292: 'Treemap' };
+      const isWeekly = true; // chỉ còn chế độ theo tuần
+      const spikeNames = { 72: 'Reveal.js', 157: 'Tableau', 235: 'Sankey', 292: 'Treemap' };
       const sIdx = Math.max(0, state.p3RangeStart);
       const eIdx = Math.min(dailySeries.length - 1, state.p3RangeEnd);
 
@@ -1254,15 +1343,15 @@
           for (let j = 0; j < sl.length; j++) {
             if (spikeNames[wStart + j]) sp = spikeNames[wStart + j];
           }
-          series.push({ date: sl[0].date, val: sum, spike: sp });
+          series.push({ date: sl[0].date, endDate: sl[sl.length - 1].date, days: sl.length, raw: rawSum, val: sum, spike: sp });
         }
       }
       if (series.length < 2 && eIdx > sIdx) {
         series = dailySeries.slice(sIdx, eIdx + 1).map((d, i) => ({ date: d.date, val: d.val, spike: spikeNames[sIdx + i] || '' }));
       }
 
-      const w = 700, h = 180;
-      const padL = 40, padR = 18, padT = 22, padB = 26;
+      const w = 700, h = 196;
+      const padL = 18, padR = 18, padT = 46, padB = 26; // dải trên cùng dành cho tooltip
       const plotW = w - padL - padR;
       const plotH = h - padT - padB;
       p3TsGeom = { padL, padR, padT, padB, w, h, plotW, plotH };
@@ -1276,7 +1365,7 @@
       p3TsPoints = series.map((d, idx) => {
         const x = padL + (n === 1 ? plotW / 2 : (idx / (n - 1)) * plotW);
         const y = padT + plotH - (d.val / maxVal) * plotH;
-        return { x, y, date: d.date, val: d.val, spike: d.spike };
+        return { x, y, date: d.date, endDate: d.endDate, days: d.days, raw: d.raw, val: d.val, spike: d.spike };
       });
 
       const lineColor = state.mono ? '#475569' : 'var(--accent)';
@@ -1290,13 +1379,7 @@
         </linearGradient>
       </defs>`;
 
-      // 3 dashed horizontal gridlines + labels
-      ticks.forEach(t => {
-        const yt = padT + plotH - (t / maxVal) * plotH;
-        svg += `<line x1="${padL}" y1="${yt}" x2="${w - padR}" y2="${yt}" stroke="var(--grid-line)" stroke-dasharray="3 3" stroke-width="0.8" />`;
-        const lbl = t >= 1000 ? (t / 1000).toFixed(t % 1000 === 0 ? 0 : 1) + 'K' : t;
-        svg += `<text x="${padL - 6}" y="${yt + 4}" text-anchor="end" fill="var(--text-muted)">${lbl}</text>`;
-      });
+      // [1b] Bỏ trục tung: xem số qua tooltip ở chấm đỏ + nhãn cố định tuần cao nhất/thấp nhất
       svg += `<line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="var(--grid-line)" stroke-width="0.8" />`;
 
       // Area + Line paths
@@ -1319,14 +1402,21 @@
         svg += `<line x1="${padL}" y1="${y0.toFixed(1)}" x2="${w - padR}" y2="${y1.toFixed(1)}" stroke="${tCol}" stroke-width="${tWidth}" stroke-dasharray="5 3" />`;
       }
 
-      // Optional subtle dots when weekly or zoomed in, plus spike callouts
+      // Chấm đỏ cho từng tuần; nhãn cố định cho tuần cao nhất, thấp nhất và các đỉnh có chú thích [1c]
+      const dotCol = 'var(--week-dot)';
+      const vMax = Math.max(...p3TsPoints.map(p => p.val));
+      const vMin = Math.min(...p3TsPoints.map(p => p.val));
+      const clampX = x => Math.min(w - padR - 30, Math.max(padL + 30, x));
       p3TsPoints.forEach(p => {
-        if (n <= 60 && !p.spike) {
-          svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2" fill="${lineColor}" fill-opacity="0.85" />`;
+        svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.spike ? 3.8 : 3}" fill="${dotCol}" stroke="var(--canvas-bg)" stroke-width="1" />`;
+        const isMax = p.val === vMax, isMin = p.val === vMin;
+        const valTxt = p.val.toLocaleString('en-US');
+        if (p.spike || isMax) {
+          const txt = p.spike && isMax ? `${p.spike} · ${valTxt}` : (p.spike ? p.spike : valTxt);
+          svg += `<text x="${clampX(p.x)}" y="${p.y - 9}" text-anchor="middle" fill="var(--text-main)" style="font-size:10.5px; font-weight:600;">${txt}</text>`;
         }
-        if (p.spike) {
-          svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" fill="#f97316" stroke="#ffffff" stroke-width="0.8" />`;
-          svg += `<text x="${Math.min(w - padR - 24, Math.max(padL + 24, p.x))}" y="${Math.max(12, p.y - 8)}" text-anchor="middle" fill="var(--text-main)" style="font-size:10px; font-weight:600;">${p.spike}</text>`;
+        if (isMin) {
+          svg += `<text x="${clampX(p.x)}" y="${p.y + 17}" text-anchor="middle" fill="var(--text-main)" style="font-size:10.5px; font-weight:600;">${valTxt}</text>`;
         }
       });
 
@@ -1341,12 +1431,14 @@
 
       // Hover crosshair + active dot + transparent capture rect
       svg += `<line id="p3-ts-crosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="var(--text-muted)" stroke-dasharray="2 2" stroke-width="1" opacity="0" />`;
-      svg += `<circle id="p3-ts-dot" cx="0" cy="0" r="4" fill="${lineColor}" stroke="#ffffff" stroke-width="1.5" opacity="0" />`;
+      svg += `<circle id="p3-ts-dot" cx="0" cy="0" r="5.5" fill="var(--week-dot)" stroke="var(--text-main)" stroke-width="1.5" opacity="0" />`;
       svg += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" class="cursor-crosshair"
         onmousemove="handleTsP3Hover(event)" onmouseout="hideTsP3Hover()" />`;
       svg += `</svg>`;
 
       container.innerHTML = svg;
+      const hintEl = document.getElementById('p3-ts-hint');
+      if (hintEl) hintEl.textContent = `Di chuột vào ${state.mono ? 'chấm' : 'chấm đỏ'} để xem số lượt của từng tuần`;
 
       const lblEl = document.getElementById('p3-range-label');
       if (lblEl) lblEl.textContent = `${dailySeries[sIdx].date} – ${dailySeries[eIdx].date}`;
@@ -1371,12 +1463,13 @@
       if (dot) { dot.setAttribute('cx', best.x.toFixed(1)); dot.setAttribute('cy', best.y.toFixed(1)); dot.setAttribute('opacity', '1'); }
 
       const tip = document.getElementById('ts-tooltip-p3');
-      tip.innerHTML = `<div class="font-semibold">${state.p3Granularity === 'weekly' ? 'Tuần từ ' : 'Ngày '}${best.date}</div><div>Lượt xem: <span class="font-bold tabular-nums">${best.val.toLocaleString()}</span></div>${best.spike ? `<div class="text-amber-600 font-semibold">★ ${best.spike}</div>` : ''}`;
+      const partial = best.days && best.days < 7 ? ` (${best.days}/7 ngày, quy đổi 7 ngày ≈ ${best.val.toLocaleString('en-US')})` : '';
+      tip.innerHTML = `<span class="font-semibold">Tuần ${best.date} – ${best.endDate}</span> · <span class="font-bold tabular-nums">${(best.raw ?? best.val).toLocaleString('en-US')}</span> lượt${partial}${best.spike ? ` · <span class="font-semibold text-amber-700">${best.spike}</span>` : ''}`;
       tip.style.opacity = '1';
       const tw = tip.offsetWidth || 150;
       const px = (best.x / p3TsGeom.w) * rect.width;
-      tip.style.left = `${Math.max(4, Math.min(rect.width - tw - 4, px - tw / 2))}px`;
-      tip.style.top = `4px`;
+      tip.style.left = `${Math.max(0, Math.min(rect.width - tw, px - tw / 2))}px`;
+      tip.style.top = `0px`;
     }
 
     function hideTsP3Hover() {
@@ -1710,8 +1803,7 @@
       renderCountryChart();
       renderTopicsP2();
       renderTreemap();
-      renderDOWP3();
-      renderTimeSeriesP3();
+      renderPeriodP3();
       renderTopicsP3();
       renderMapP3();
       renderCountryChartP3();

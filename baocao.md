@@ -34,11 +34,13 @@ Dashboard trả lời tốt câu hỏi **"chuyện gì đang xảy ra"**. Nó ch
 | Một màu nhấn trên nền xám | Làm nổi dữ liệu, màu không gây hiểu nhầm |
 | Ít nhãn, dùng tooltip | Giao diện sạch, chi tiết xem khi cần |
 
+> **Phạm vi và dữ liệu:** Nhóm không có dữ liệu gốc của dashboard; báo cáo chỉ nhận xét và chỉnh sửa thiết kế. Các số lấy từ sách gồm: tổng 174,828 lượt xem, 81,938 người dùng, 32 bài, Thứ Năm 31,996, 11 chủ đề, 20 quốc gia và các thành phố có ghi số trong treemap. Các số còn lại trong bản cải tiến (lượt xem theo ngày và theo tuần, các thứ khác, số liệu cùng kỳ năm trước, các điểm trên bản đồ, nhãn ở các đỉnh) là số minh họa để thể hiện thiết kế.
+
 ---
 
 ## 2. Phân tích chi tiết từng biểu đồ
 
-> Mã trong ngoặc vuông được dùng lại ở Phần 3.
+> Mã trong ngoặc vuông nối mỗi hạn chế với cách khắc phục và được ghi lại ở các mục “Bản cải tiến”.
 
 ### Dashboard tổng
 
@@ -49,9 +51,9 @@ Dashboard trả lời tốt câu hỏi **"chuyện gì đang xảy ra"**. Nó ch
 - **Hạn chế:**
   - `[D1]` Các số lớn đứng một mình, không có mốc so sánh.
 - **Cách khắc phục:**
-  - `[D1]` Thêm mục tiêu hoặc so với kỳ trước dưới mỗi số lớn.
+  - `[D1]` So mỗi số lớn với **cùng kỳ năm trước**, có mũi tên ▲ (tăng) hoặc ▼ (giảm). Ví dụ đang xem 1/8/2015 – 15/7/2016 thì so với 1/8/2014 – 15/7/2015. Khi đổi kỳ xem bằng thanh trượt, số lớn và kỳ đối chiếu tự đổi theo. Chỉ hiển thị % thay đổi, không ghi số liệu cụ thể của cùng kỳ để giữ thẻ gọn. So cùng kỳ năm trước giúp loại bỏ yếu tố mùa vụ (ví dụ kỳ nghỉ lễ cuối năm).
 
-![Hình minh họa](img/image7.png)
+![Bản cải tiến D1: số lớn so với cùng kỳ năm trước](img/p3_kpi.png)
 
 ### Hình 13.1: Cột theo ngày, đường xu hướng và cột theo thứ
 
@@ -60,15 +62,15 @@ Dashboard trả lời tốt câu hỏi **"chuyện gì đang xảy ra"**. Nó ch
 - **Ưu điểm:** hai góc nhìn thời gian đặt cạnh nhau; đường xu hướng dẫn mắt qua dữ liệu nhiễu.
 - **Hạn chế:**
   - `[1a]` Cột quá dày, tạo cảm giác rối.
-  - `[1b]` Trục tung chỉ có một mốc.
+  - `[1b]` Chỉ có một mốc 1K nên khó đọc giá trị của từng thời điểm.
   - `[1c]` Đỉnh đột biến không được chú thích.
 - **Cách khắc phục:**
-  - `[1a]` Chuyển sang biểu đồ đường, gộp theo tuần (cho phép chuyển xem theo ngày) và thêm thanh trượt chọn khoảng thời gian.
-  - `[1b]` Thêm hai hoặc ba đường lưới mờ có nhãn.
+  - `[1a]` Chỉ giữ đường xu hướng và biểu đồ đường theo tuần, bỏ chế độ xem theo ngày; thêm thanh trượt chọn kỳ xem. *Đánh đổi:* gộp theo tuần làm mờ những đỉnh chỉ kéo dài một ngày; nhóm chấp nhận vì mục đích của biểu đồ là thể hiện xu hướng.
+  - `[1b]` Bỏ trục tung. Mỗi tuần là một chấm đỏ, di chuột vào để xem số lượt (cùng cách với biểu đồ theo thứ); ghi nhãn cố định cho tuần cao nhất và thấp nhất để vẫn đọc được khi in.
   - `[1c]` Chú thích ngắn ngay tại các đỉnh lớn, nếu biết nguyên nhân.
 - **Bản cải tiến (`[D1]`, `[1a–1c]`, `[2a–2b]`, `[6a–6b]`):**
 
-![Bản cải tiến: KPI, cột theo thứ và biểu đồ đường có thanh trượt](img/p3_thoi_gian_thu.png)
+![Bản cải tiến: số lớn so với cùng kỳ, cột theo thứ và biểu đồ đường theo tuần có thanh trượt](img/p3_thoi_gian_thu.png)
 
 ### Hình 13.2: Tooltip
 
@@ -79,7 +81,7 @@ Dashboard trả lời tốt câu hỏi **"chuyện gì đang xảy ra"**. Nó ch
   - `[2a]` Hộp tooltip che các cột bên cạnh.
   - `[2b]` Bản in không xem được chi tiết.
 - **Cách khắc phục:**
-  - `[2a]` Đặt tooltip phía trên cột đang chọn.
+  - `[2a]` Đặt tooltip trong một dải phía trên tất cả các cột, căn theo cột đang chọn, để không che cột nào.
   - `[2b]` Ghi nhãn cố định cho ngày cao nhất và thấp nhất.
 
 ### Hình 13.3: Thanh ngang xếp hạng chủ đề
@@ -135,7 +137,7 @@ Dashboard trả lời tốt câu hỏi **"chuyện gì đang xảy ra"**. Nó ch
   - `[6b]` Cột chỉ có viền mảnh, trọng lượng thị giác yếu.
 - **Cách khắc phục:**
   - `[6a]` Ghi nhãn giá trị cho ngày cao nhất và thấp nhất.
-  - `[6b]` Tô đặc cột; dùng hai sắc độ tách ngày làm việc và cuối tuần.
+  - `[6b]` Tô đặc cột bằng một màu vàng duy nhất. Không tách màu ngày làm việc và cuối tuần vì độ cao cột đã cho thấy khác biệt, không cần dùng màu để mã hóa thêm.
 
 ### Hình 13.7: Thanh ngang theo quốc gia
 
