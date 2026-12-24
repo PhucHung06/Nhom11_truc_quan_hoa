@@ -1,0 +1,3490 @@
+{
+  "summary": {
+    "distinct_landing_pages": 565,
+    "canonical_paths": 175,
+    "article_urls_reviewed": 10,
+    "articles_linked": 10,
+    "articles_linked_with_date": 7,
+    "matched_article_percent": 100.0,
+    "dated_percent_of_linked": 70.0,
+    "landing_page_classes": {
+      "functional": 40,
+      "unclassified": 502,
+      "blog": 23
+    }
+  },
+  "articles": [
+    {
+      "url": "https://www.dataplusscience.com/MapControlTips.html",
+      "title": "Tips for Tableau's New Map Control",
+      "heading_date": "2015-01-24",
+      "posted_date": "2015-02-17",
+      "publication_date": null,
+      "evidence": "conflict"
+    },
+    {
+      "url": "https://www.dataplusscience.com/TableauJitter.html",
+      "title": "Methods for Creating Jitter in Tableau",
+      "heading_date": "2014-08-27",
+      "posted_date": "2015-02-17",
+      "publication_date": null,
+      "evidence": "conflict"
+    },
+    {
+      "url": "https://dataplusscience.com/SankeyPolygon.html",
+      "title": "Building a Dynamic Sankey Diagram made of Polygons in Tableau (Guest Post)",
+      "heading_date": "2014-11-19",
+      "posted_date": "2014-11-19",
+      "publication_date": "2014-11-19",
+      "evidence": "heading_and_posted"
+    },
+    {
+      "url": "https://www.dataplusscience.com/TableauStock.html",
+      "title": "Tableau Stock and Technology Trends",
+      "heading_date": "2016-02-22",
+      "posted_date": "",
+      "publication_date": "2016-02-22",
+      "evidence": "article_heading"
+    },
+    {
+      "url": "https://www.dataplusscience.com/TableauTips.html",
+      "title": "Tableau Tips Volume 1",
+      "heading_date": "2016-01-22",
+      "posted_date": "",
+      "publication_date": "2016-01-22",
+      "evidence": "article_heading"
+    },
+    {
+      "url": "https://www.dataplusscience.com/TableauTips2.html",
+      "title": "Tableau Tips - Volume 2",
+      "heading_date": "2016-03-18",
+      "posted_date": "",
+      "publication_date": "2016-03-18",
+      "evidence": "article_heading"
+    },
+    {
+      "url": "https://dataplusscience.com/NodeLinkTreeDiagram.html",
+      "title": "Node-Link Tree Diagram in Tableau",
+      "heading_date": "2015-01-01",
+      "posted_date": "",
+      "publication_date": "2015-01-01",
+      "evidence": "article_heading"
+    },
+    {
+      "url": "https://www.dataplusscience.com/TableauWeatherRadar.html",
+      "title": "Building weather radar in Tableau in under 1 minute",
+      "heading_date": "2014-06-29",
+      "posted_date": "",
+      "publication_date": "2014-06-29",
+      "evidence": "article_heading"
+    },
+    {
+      "url": "https://www.dataplusscience.com/SankeyinTableau82.html",
+      "title": "Using Improved Data Connectivity in Tableau 8.2 to Build Sankey Diagrams",
+      "heading_date": "2014-07-09",
+      "posted_date": "",
+      "publication_date": "2014-07-09",
+      "evidence": "article_heading"
+    },
+    {
+      "url": "https://www.dataplusscience.com/TableauMapTips2.html",
+      "title": "More Custom Map Tips for Tableau without Using Mapbox",
+      "heading_date": "2016-05-08",
+      "posted_date": "",
+      "publication_date": null,
+      "evidence": "conflict"
+    }
+  ],
+  "matches": [
+    {
+      "landing_page": "/",
+      "pageviews": 24477,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/?from=http://adf.ly/1SDmxr",
+      "pageviews": 36,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/?from=http://get-your-social-buttons.info/?ref=61172692",
+      "pageviews": 27,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/?from=http://share-buttons.xyz/",
+      "pageviews": 57,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/?from=http://site68498224.snip.to/",
+      "pageviews": 24,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/?from=http://snip.to/",
+      "pageviews": 26,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/?from=http://www.traffic2cash.xyz/",
+      "pageviews": 201,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/?oauth_token=qDD9VAAAAAAAPj55AAABTyJTzpI&oauth_verifier=dZ5wvSc8beYJqRfhT2is04eejR1S99ZC",
+      "pageviews": 12,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/BachSuite9.html",
+      "pageviews": 1512,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Bank Sentiment.html",
+      "pageviews": 118,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/BankSentiment.html",
+      "pageviews": 26,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/BillionViews.html",
+      "pageviews": 133,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/BondJamesBond.html",
+      "pageviews": 16,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/BondTheme7.html",
+      "pageviews": 503,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/BubbleBurst.html",
+      "pageviews": 1825,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/CORMusicLibrary.html",
+      "pageviews": 18,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Callisto.html",
+      "pageviews": 231,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/CallistoHome.html",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Casey/",
+      "pageviews": 24,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/ConvertTableau.html",
+      "pageviews": 1605,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/ConvertTableau2.html",
+      "pageviews": 97,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/ConvertTableau3.html",
+      "pageviews": 19,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/ConvertTableau4.html",
+      "pageviews": 50,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/ConvertTableau5.html",
+      "pageviews": 16,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/ConvertTableau6.html",
+      "pageviews": 18,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/ConvertTableau8.html",
+      "pageviews": 80,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DPSnew2/",
+      "pageviews": 162,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DPSnew2/insights.html",
+      "pageviews": 93,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DPSnew2/services.html",
+      "pageviews": 53,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DVinnovation.html",
+      "pageviews": 102,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataMining/",
+      "pageviews": 734,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataMining/BankruptcyData.html",
+      "pageviews": 11,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataMining/ChicagoCrime.html",
+      "pageviews": 25,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataMining/CreditData.html",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataMining/GenderApp.html",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataMining/GeoOptimization.html",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataMining/HandyRCommands.html",
+      "pageviews": 30,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataMining/Iris.html",
+      "pageviews": 46,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataMining/Rinstructions.html",
+      "pageviews": 186,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataMining/WaterpointInClass.html",
+      "pageviews": 31,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataMining/WaterpointStep1.html",
+      "pageviews": 27,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataMining/instructions.html",
+      "pageviews": 12,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataMiningWorkshop.html",
+      "pageviews": 11,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataScientist.html",
+      "pageviews": 706,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataVizRuleColor.html",
+      "pageviews": 98,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DataVizRuleTextTable.html",
+      "pageviews": 186,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DeniedOHPlates.html",
+      "pageviews": 22,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DeniedOHPlates2.html",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DesignGrid.html",
+      "pageviews": 621,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DesignGrid.html?es_p=1851277",
+      "pageviews": 8,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DesignGrid.html?es_p=1875825",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DesignGrid.html?es_p=1875826",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DesignGrid.html?es_p=1885134",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DesignGrid.html?es_p=1887807",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DesignGrid.html?es_p=1887808",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/DesignGrid.html?es_p=1946953",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/EmbedGoogleMaps.html",
+      "pageviews": 686,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/EmbedYouTube.html",
+      "pageviews": 298,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/EmbedYouTube2.html",
+      "pageviews": 166,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/FinanceSankey.html",
+      "pageviews": 2317,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Gender1.html",
+      "pageviews": 184,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Gender2.html",
+      "pageviews": 62,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Gender3.html",
+      "pageviews": 170,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/GeoMidpoint.html",
+      "pageviews": 131,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/GeoOptTabInstructions.html",
+      "pageviews": 302,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/GeoOptTableau.html",
+      "pageviews": 57,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Geocoding in Tableau using R.html",
+      "pageviews": 4592,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/GeocodinginTableauUsingR.html",
+      "pageviews": 9,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/HalloweenData.html",
+      "pageviews": 1180,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/IronViz2014.html",
+      "pageviews": 12,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/IronViz2016.html",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/IronVizShaffer.html",
+      "pageviews": 281,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Ishikawa.html",
+      "pageviews": 304,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/MLBHeightWeight.html",
+      "pageviews": 79,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/MLBbarcode.html",
+      "pageviews": 385,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/MapControlTips.html",
+      "pageviews": 1118,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/MapControlTips.html"
+    },
+    {
+      "landing_page": "/MindtheDonuts.html",
+      "pageviews": 1073,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/MusicMajorDataMiner.html",
+      "pageviews": 490,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/NodeLinkTreeDiagram.html",
+      "pageviews": 5307,
+      "kind": "blog",
+      "article_url": "https://dataplusscience.com/NodeLinkTreeDiagram.html"
+    },
+    {
+      "landing_page": "/NodeLinkTreeDiagram.html?es_c=24114&es_t=1420538420",
+      "pageviews": 5,
+      "kind": "blog",
+      "article_url": "https://dataplusscience.com/NodeLinkTreeDiagram.html"
+    },
+    {
+      "landing_page": "/NodeLinkTreeDiagram.html?es_p=216343",
+      "pageviews": 217,
+      "kind": "blog",
+      "article_url": "https://dataplusscience.com/NodeLinkTreeDiagram.html"
+    },
+    {
+      "landing_page": "/PrepareSankeyTableau.html",
+      "pageviews": 828,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/PrepareSankeyTableauSQL.html",
+      "pageviews": 248,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Puzzle.html",
+      "pageviews": 117,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Puzzle.html?es_p=1093920",
+      "pageviews": 20,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Puzzle.html?es_p=1093921",
+      "pageviews": 32,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Puzzle.html?es_p=1093921&es_p=1124611",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Puzzle.html?es_p=1093921&es_p=1124612",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Puzzle.html?platform=hootsuite",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/RecreationinTableau.html",
+      "pageviews": 2347,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/RecreationinTableau2.html",
+      "pageviews": 4545,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/RecreationinTableau3.html",
+      "pageviews": 1999,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/RedesignEnergyBill.html",
+      "pageviews": 3114,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/RedesignofaRedesign.html",
+      "pageviews": 19,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Rinstructions.html",
+      "pageviews": 34,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/RoundContainer.html",
+      "pageviews": 98,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/RoundContainer2.html",
+      "pageviews": 9,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/SankeyPolygon.html",
+      "pageviews": 7638,
+      "kind": "blog",
+      "article_url": "https://dataplusscience.com/SankeyPolygon.html"
+    },
+    {
+      "landing_page": "/SankeyinTableau82.html",
+      "pageviews": 14131,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/SankeyinTableau82.html"
+    },
+    {
+      "landing_page": "/SaveCustomColors.html",
+      "pageviews": 787,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/ScriptingError.html",
+      "pageviews": 219,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/StoryofTwoShots.html",
+      "pageviews": 38,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TC15MR/",
+      "pageviews": 195,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TC15MR/911.html",
+      "pageviews": 55,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TC15MR/911master.html",
+      "pageviews": 606,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TC15MR/911master.html?transition=convex",
+      "pageviews": 54,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TC15MR/BubbleBurst.html",
+      "pageviews": 14,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TC15MR/index.html",
+      "pageviews": 230,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TC15MR/metro.html",
+      "pageviews": 193,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TZM2015.html",
+      "pageviews": 660,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TabClock.html",
+      "pageviews": 929,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TabConvert.html",
+      "pageviews": 474,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TabConvert.html?es_c=46445&es_t=1465533978",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TabConvert.html?es_p=1939817",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TabConvert.html?es_p=1942749",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TabConvert.html?es_p=1958685",
+      "pageviews": 13,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TabConvert.html?es_p=1958686",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TabConvert.html?platform=hootsuite",
+      "pageviews": 17,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TabConvertHowTo.html",
+      "pageviews": 186,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TabPreference.html",
+      "pageviews": 902,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Tabitha.html",
+      "pageviews": 1030,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Tabitha.html?hootPostID=d68cf47aa4a1522e2470c293937669e2",
+      "pageviews": 51,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Tabitha/StarWords.html",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Tableau box plots.html",
+      "pageviews": 89,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/Tableau integration with R.html",
+      "pageviews": 445,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauBestPracticeGuide.html",
+      "pageviews": 349,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauDD2.html",
+      "pageviews": 75,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauDD2.html?es_p=1281286",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauDD2.html?es_p=1325037",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauDeck.html",
+      "pageviews": 2779,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauGesture.html",
+      "pageviews": 320,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauIntegrationR.html",
+      "pageviews": 13,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauJitter.html",
+      "pageviews": 4050,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauJitter.html"
+    },
+    {
+      "landing_page": "/TableauMapTips.html",
+      "pageviews": 743,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauMapTips.html?es_p=1353260",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauMapTips.html?es_p=1480698",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauMapTips2.html",
+      "pageviews": 260,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauMapTips2.html"
+    },
+    {
+      "landing_page": "/TableauMapTips2.html?es_p=1761964",
+      "pageviews": 1,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauMapTips2.html"
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/",
+      "pageviews": 7686,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/?from=singlemessage&isappinstalled=0",
+      "pageviews": 1,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/?ut=",
+      "pageviews": 3,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html",
+      "pageviews": 11268,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=groupmessage&amp;isappinstalled=0",
+      "pageviews": 2,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=groupmessage&isappinstalled=0",
+      "pageviews": 134,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=message&isappinstalled=0",
+      "pageviews": 4,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=singlemessage&isappinstalled=0",
+      "pageviews": 73,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=timeline&isappinstalled=0",
+      "pageviews": 48,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=timeline&isappinstalled=0&nsukey=lRCUhYQipyqQbR8cFQPjVtEEMWmYqnYfUDpu4FdZNA45uLNYg+YEGmlMZyg/VDpXGkcq3x7JjBeFFObWwdB05w==",
+      "pageviews": 2,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=timeline&isappinstalled=0&nsukey=lRCUhYQipyqQbR8cFQPjVtEEMWmYqnYfUDpu4FdZNA4C31B43YB1xjbjs8H3h4TWFR+pRDIAh3VqEQgnnRaqcA==",
+      "pageviews": 2,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=timeline&isappinstalled=0&nsukey=lRCUhYQipyqQbR8cFQPjVtEEMWmYqnYfUDpu4FdZNA4x/gH/vrsTHRmPmwWLOI7yoRaUIWMz0OTlLIjZLmPtZQ==",
+      "pageviews": 1,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=timeline&isappinstalled=0&nsukey=lRCUhYQipyqQbR8cFQPjVtEEMWmYqnYfUDpu4FdZNA599Ed9axx0z0NXjaFQbrTTgqe2v+4BSfOmqzEzzkZwRg==",
+      "pageviews": 1,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=timeline&isappinstalled=0&nsukey=lRCUhYQipyqQbR8cFQPjVtEEMWmYqnYfUDpu4FdZNA5NB0/82DBlcW49GuZZW3+dkL+UFq3nh1B1G+bTZC+Ypw==",
+      "pageviews": 1,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=timeline&isappinstalled=0&nsukey=lRCUhYQipyqQbR8cFQPjVtEEMWmYqnYfUDpu4FdZNA68LgTWtO5k10MgbfD3hP9MVhBrOuNy6+GEYIG3zkjhmw==",
+      "pageviews": 1,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=timeline&isappinstalled=0&nsukey=lRCUhYQipyqQbR8cFQPjVtEEMWmYqnYfUDpu4FdZNA6VtLYl9VBb0s0eCV7N5+9kauSXN2VtrLeWhWEnZsYYqg==",
+      "pageviews": 1,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=timeline&isappinstalled=0&nsukey=lRCUhYQipyqQbR8cFQPjVtEEMWmYqnYfUDpu4FdZNA6t47gNZP4aCjKB3cykDupqVWzlfj8ZYlImWw1QNLqCZw==",
+      "pageviews": 1,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=timeline&isappinstalled=0&nsukey=lRCUhYQipyqQbR8cFQPjVtEEMWmYqnYfUDpu4FdZNA6zJICkCMRqqfgfWdOnjEOgnPMv9z7LeMgwSGUKwgCcPQ==",
+      "pageviews": 1,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=timeline&isappinstalled=0&nsukey=lRCUhYQipyqQbR8cFQPjVtEEMWmYqnYfUDpu4FdZNA7DrhfPtwHh7Oy4GlU0r5/DYUMFrAB/yyFdhLsJlcBP0Q==",
+      "pageviews": 1,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?from=timeline&isappinstalled=0&nsukey=lRCUhYQipyqQbR8cFQPjVtEEMWmYqnYfUDpu4FdZNA7name5tlsEtS/SFwPvlU8muwyAgiAKQkr6wHFaYLHx+w==",
+      "pageviews": 8,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReferenceGuide/index.html?nsukey=Z68c/kIaJiYMWKxiQyGu97riZMkeQ9Vgn5UrhQE4ghKBuWng9ueQ8o7Iu1txq5M9wNorRFCSBXxDDe7WAVaJQQ==",
+      "pageviews": 1,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReveal.html",
+      "pageviews": 579,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauReveal2.html",
+      "pageviews": 895,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauSpeak.html",
+      "pageviews": 488,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauSpeak2.html",
+      "pageviews": 153,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauSportsVizEntries.html",
+      "pageviews": 26,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauStock.html",
+      "pageviews": 800,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauStock.html"
+    },
+    {
+      "landing_page": "/TableauTDT.html",
+      "pageviews": 265,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTeen.html",
+      "pageviews": 259,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTeenStory.html",
+      "pageviews": 347,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTeenStory.html?es_p=1276850",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTeenStory.html?es_p=1281293",
+      "pageviews": 19,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTeenStory.html?es_p=1297819",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTeenStory.html?es_p=1320857",
+      "pageviews": 8,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTeenStory.html?es_p=1320858",
+      "pageviews": 35,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTexting.html",
+      "pageviews": 135,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTips.html",
+      "pageviews": 1504,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauTips.html"
+    },
+    {
+      "landing_page": "/TableauTips.html?es_c=44820&es_t=1454531427",
+      "pageviews": 32,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauTips.html"
+    },
+    {
+      "landing_page": "/TableauTips.html?es_c=44820&es_t=1454531452",
+      "pageviews": 22,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauTips.html"
+    },
+    {
+      "landing_page": "/TableauTips.html?es_p=1218051",
+      "pageviews": 92,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauTips.html"
+    },
+    {
+      "landing_page": "/TableauTips.html?es_p=1218052",
+      "pageviews": 116,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauTips.html"
+    },
+    {
+      "landing_page": "/TableauTips2.html",
+      "pageviews": 1372,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauTips2.html"
+    },
+    {
+      "landing_page": "/TableauTips2.html?es_c=46445&es_t=1458597284",
+      "pageviews": 1,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauTips2.html"
+    },
+    {
+      "landing_page": "/TableauTips2.html?es_p=1503986",
+      "pageviews": 65,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauTips2.html"
+    },
+    {
+      "landing_page": "/TableauTips2.html?es_p=1503987",
+      "pageviews": 142,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauTips2.html"
+    },
+    {
+      "landing_page": "/TableauTips2.html?es_p=1515233",
+      "pageviews": 3,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauTips2.html"
+    },
+    {
+      "landing_page": "/TableauTips2.html?es_p=1516349",
+      "pageviews": 3,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauTips2.html"
+    },
+    {
+      "landing_page": "/TableauTips2.html?es_p=1532696",
+      "pageviews": 4,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauTips2.html"
+    },
+    {
+      "landing_page": "/TableauTips3.html",
+      "pageviews": 266,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTips3.html?es_p=2128438",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTips3.html?es_p=2129382",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTips3.html?es_p=2132650",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTips3.html?es_p=2132651",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTips3.html?es_p=2137119",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTips3.html?es_p=2137490",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTips3.html?es_p=2141838",
+      "pageviews": 7,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTips3.html?es_p=2145354",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTips3.html?es_p=2159137",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTips3.html?hootPostID=19ebb9b22f5f698952fb550a70d1cce7",
+      "pageviews": 141,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTips3.html?hootPostID=19ebb9b22f5f698952fb550a70d1cce7 Pagarbiai",
+      "pageviews": 18,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTraffic.html",
+      "pageviews": 521,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauTraining.html",
+      "pageviews": 1360,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TableauWeatherRadar.html",
+      "pageviews": 1634,
+      "kind": "blog",
+      "article_url": "https://www.dataplusscience.com/TableauWeatherRadar.html"
+    },
+    {
+      "landing_page": "/TableauWikiVizEntries201503.html",
+      "pageviews": 76,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TooltipCanvas.html",
+      "pageviews": 500,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TwoContainers.html",
+      "pageviews": 346,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/TwoContainers.html?es_p=695919",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/VennDiagram.html",
+      "pageviews": 4072,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/VisualPerception.html",
+      "pageviews": 74,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/VisualPerception.html?es_c=24114&es_t=1416169031",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/WarofTugs.html",
+      "pageviews": 228,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/YouTubetest.html",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/about.html",
+      "pageviews": 3845,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/about.html?_zk_sc_t=a2deb2a9cde316a10d2fd034d1303c97ff9c482d69ad4c1d5c89995aea699f67242c45c10ce6b56cf921c6b5b73e60bdacf3974f4b5910ef800b6d05392dac44b1132fed6fc4f5ba655a3c68b66f82f1752df1f9ed915470c84f3181d8762a5b4f323b3c0b8f26e3c999f8bd2f77a2513903f4b1d50edf8b3ef7240c125f6b7a2caea90e273dba875e4ece09a064c0d6",
+      "pageviews": 14,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/animated.html",
+      "pageviews": 195,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/animatedcircle.html",
+      "pageviews": 19,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/blank.html",
+      "pageviews": 1787,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/blank.html?:embed=y&:showVizHome=n&:toolbar=n&:apiID=handler4",
+      "pageviews": 257,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/blank.html?_sm_au_=iVVFFRqrZtWKMDt5",
+      "pageviews": 1,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/books.html",
+      "pageviews": 22,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/contact.html",
+      "pageviews": 32,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/copy2clipboard.html",
+      "pageviews": 283,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/copy2clipboard.html?This is some long text to copy to the clipboard.=",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/copy2clipboard.html?copy=This is some long text to copy to the clipboard.",
+      "pageviews": 31,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/copy2clipboard.html?copy=some really long text1234",
+      "pageviews": 29,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/createiframe.html?https://maps.google.com/maps?q=39.128976,-84.432831&layer=c&z=17&sll=39.128976,-84.432831&cbp=13,276.3,0,0,0&cbll=39.128976,-84.432831&hl=en&output=svembed",
+      "pageviews": 38,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/createiframe.html?url=",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/createiframe.html?url=http://maps.google.com/maps?q=Cincinnati,+OH&hl=en&ll=39.1281,-84.4766&z=12&iwloc=near&output=embed",
+      "pageviews": 7,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/createiframe.html?url=http://www.dataplusscience.com",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/createiframe.html?url=https://maps.google.com/maps?q=39.128976,-84.432831&layer=c&z=17&sll=39.128976,-84.432831&cbp=13,276.3,0,0,0&cbll=39.128976,-84.432831&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/createiframe.html?url=https://maps.google.com/maps?q=39.128976,-84.432831&layer=c&z=17&sll=39.128976,-84.432831&cbp=13,276.3,0,0,0&cbll=39.128976,-84.432831&hl=en&ved=0CAoQ2wU&sa=X&output=svembed&layer=c",
+      "pageviews": 29,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/createiframe.html?url=https://maps.google.com/maps?q=39.152346,-84.500433&layer=c&z=17&sll=39.152346,-84.500433&cbp=13,276.3,0,0,0&cbll=39.152346,-84.500433&hl=en&ved=0CAoQ2wU&sa=X&output=svembed&layer=c",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/createiframe.html?url=https://maps.google.com/maps?q=42.103865,-102.872376&layer=c&z=17&sll=42.103865,-102.872376&cbp=13,276.3,0,0,0&cbll=42.103865,-102.872376&hl=en&ved=0CAoQ2wU&sa=X&output=svembed&layer=c",
+      "pageviews": 25,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/createiframe.html?url=https://maps.google.com/maps?q=47.714189,-104.145948&layer=c&z=17&sll=47.714189,-104.145948&cbp=13,276.3,0,0,0&cbll=47.714189,-104.145948&hl=en&ved=0CAoQ2wU&sa=X&output=svembed&layer=c",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/createiframe.html?url=https://www.youtube.com/embed/TJrgpJUWRmU",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/dataplusscience.com/TC15MR/",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/dataplusscience.com/TC15MR/911master.html",
+      "pageviews": 9,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/dataplusscience.com/TC15MR/colortrackergesture.html",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/dataplusscience.com/Tabitha/StarWords.html",
+      "pageviews": 65,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/dataplusscience.com/deck7/twitterlove/Findingloveontwitter.html",
+      "pageviews": 45,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/dataplusscience.com/sandbox/sample.html",
+      "pageviews": 88,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/dataplusscience.com/speak1/BirdsCollide.html",
+      "pageviews": 96,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/dataplusscience.com/speak1/speaktab2.html",
+      "pageviews": 24,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/dataplusscience.com/speak1/talktab2me.html",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck1/",
+      "pageviews": 16,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck1/Slideshow.html",
+      "pageviews": 5952,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck1/index.html",
+      "pageviews": 18,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck2/",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck2/index.html",
+      "pageviews": 446,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck2/index.html?transition=convex",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck2/index.html?transition=fade",
+      "pageviews": 23,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck2/master.html",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck3/",
+      "pageviews": 23,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck3/index.html",
+      "pageviews": 143,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck3/index.html?transition=fade",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck7/",
+      "pageviews": 478,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck7/index.html",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck7/quakes.html",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck7/twitterlove/Findingloveontwitter.html",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/deck8/",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?=www.unifund.com",
+      "pageviews": 14,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url https://maps.google.com/maps?q=%s,%s&output=embed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=",
+      "pageviews": 56,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url= https://maps.google.com/maps?q=3.195739388,+1&z=17&t=h&output=svembed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url= https://maps.google.com/maps?q=48.835709629646,+2.30195090174675&z=17&t=h&output=svembed",
+      "pageviews": 12,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://ditu.google.cn/maps?q=d&source=s_d&saddr=\"Guangzhou\"&daddr=beijing&ie=UTF8&output=embed&layer=",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/gsreetview.html?q=@39.152346,-84.500433&ll=39.152346,-84.500433&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?f=d&source=s_d&saddr=42.331427,-83.0457538&daddr=39.6928728,-77.7447161&ie=UTF8&output=embed&layer=t&z=6&t=h",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?f=d&source=s_d&saddr=42.331427,-83.0457538&daddr=39.9992408,-79.9628283&ie=UTF8&output=embed&layer=t&z=7&t=h",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?f=d&source=s_d&saddr=42.331427,-83.0457538&daddr=42.439479,-83.7438303&ie=UTF8&output=embed&layer=t&z=10&t=m",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=-22.491513,-48.559217&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 45,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=-23.386681,-48.721898&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=-23.952546,-46.466245&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=40.244141,-111.658022&ll=40.244141,-111.658022&spn=.004,.004&t=h&hl=en&output=embed",
+      "pageviews": 7,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=40.2508199807997,-111.649260570971&ll=40.2508199807997,-111.649260570971&spn=.004,.004&t=h&hl=en&output=embed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=40.255541,-111.645478&ll=40.255541,-111.645478&spn=.004,.004&t=h&hl=en&output=embed",
+      "pageviews": 7,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=40.26299,-111.657802&ll=40.26299,-111.657802&spn=.004,.004&t=h&hl=en&output=embed",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=43.643918,+-79.36701&z=17&t=m&output=embed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=43.677044,+-79.488515&z=17&t=m&output=embed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=43.682804,+-79.416947&z=17&t=h&output=embed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=43.682804,+-79.416947&z=17&t=m&output=embed",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=43.683261,+-79.315677&z=17&t=m&output=embed",
+      "pageviews": 13,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=43.716573,+-79.364163&z=17&t=m&output=embed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=43.737574,+-79.30559&z=17&t=m&output=embed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=43.746071,+-79.224263&z=17&t=m&output=embed",
+      "pageviews": 38,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=56.823965,+12.731517&z=17&t=h&output=embed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=56.85586,+12.685814&z=17&t=h&output=embed",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=56.932869425926,+12.6262777037037&z=17&t=h&output=embed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=56.956415,+13.077673&z=17&t=h&output=embed",
+      "pageviews": 11,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=56.976888,+12.645199&z=17&t=h&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=57.042345,+12.408006&z=17&t=h&output=embed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=57.103924,+12.2467&z=17&t=h&output=embed",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=57.135247,+12.719054&z=17&t=h&output=embed",
+      "pageviews": 11,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=<AVG(Latitude)>,+<AVG(Longitude)>&z=17&t=h&output=embed",
+      "pageviews": 10,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=<AVG(Latitude)>,<AVG(Longitude)>&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=<Service Name><Account Address>/&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@-27.6456,153.0846&ll=-27.6456,153.0846&spn=.05,.05&t=h&hl=en&output=embed",
+      "pageviews": 12,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@-33.78976,150.97731&ll=-33.78976,150.97731&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 94,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@-33.8681,151.208&ll=-33.8681,151.208&spn=.05,.05&t=h&hl=en&output=embed",
+      "pageviews": 31,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@-33.96183,150.87555&ll=-33.96183,150.87555&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@-33.9915,150.944&ll=-33.9915,150.944&spn=.05,.05&t=h&hl=en&output=embed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@1.34276,103.95309&ll=1.34276,103.95309&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 10,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@1.35077,103.87222&ll=1.35077,103.87222&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 37,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@1.36927,103.84749&ll=1.36927,103.84749&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@27.686,106.907&ll=27.686,106.907&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@28.427408,77.031472&ll=28.427408,77.031472&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@28.597199,-81.754745&ll=28.597199,-81.754745&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@30.2286343,-97.8246216&ll=30.2286343,-97.8246216&spn=0.046,0.046&t=e&hl=en&iwloc=near&output=svembed",
+      "pageviews": 21,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@30.7285388,-85.8801831&ll=30.7285388,-85.8801831&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@32.797359,-96.786809&ll=32.797359,-96.786809&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 10,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@33.9488169,-84.1332875&ll=33.9488169,-84.1332875&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 31,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@34.144624,-118.801639&ll=34.144624,-118.801639&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 24,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@34.1998612,-118.4861245&ll34.1998612,-118.4861245=&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 31,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@34.1999,-118.486&ll34.1999,-118.486=&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 32,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@35.214638,-111.586729&ll=35.214638,-111.586729&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 7,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@35.379471062,-119.027983099&ll=35.379471062,-119.027983099&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@35.499904426,-119.285289925&ll=35.499904426,-119.285289925&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@35.500127845,-119.373022383&ll=35.500127845,-119.373022383&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@35.70,-119.51&ll=35.70,-119.51&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@35.702873594,-119.505510852&ll=35.702873594,-119.505510852&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 9,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@35.7604179382324,139.580902099609&ll=35.7604179382324,139.580902099609&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 7,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@35.922265,-82.425669&ll=35.922265,-82.425669&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@35.9304618835449,139.434463500977&ll=35.9304618835449,139.434463500977&spn=1,1&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@35.9878425598145,139.172210693359&ll=35.9878425598145,139.172210693359&spn=1,1&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@36.02,-77.77&ll=36.02,-77.77&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@36.114639,-115.125025&ll=36.114639,-115.125025&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@36.1169,-79.8731&ll=36.1169,-79.8731&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@37.6343376426254,-122.415222600243&ll=37.6343376426254,-122.415222600243&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 41,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@37.67929,-85.889678&ll=37.67929,-85.889678&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@37.9033,-76.8660999999998&ll=37.9033,-76.8660999999998&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@37.98,-78.2099999999999&ll=37.98,-78.2099999999999&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@38.4291999999999,-78.8557999999998&ll=38.4291999999999,-78.8557999999998&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@38.82,-81.7260999999999&ll=38.82,-81.7260999999999&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 7,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@38.867019,-94.817841&ll=38.867019,-94.817841&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@39.152346,-84.500433&ll=39.152346,-84.500433&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 242,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@39.152346,-84.500433&ll=39.152346,-84.500433&spn=.0005,.0005&t=h&hl=en&output=embedDashboard 1Dashboard 1",
+      "pageviews": 7,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@39.3369,-77.6399999999999&ll=39.3369,-77.6399999999999&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 28,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@39.4456129338828,-78.7756079382758&ll=39.4456129338828,-78.7756079382758&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@39.4533504732202,-123.80581622304&ll=39.4533504732202,-123.80581622304&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 39,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@39.578957,-84.833594&ll=39.578957,-84.833594&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@39.758192,-81.246876&ll=39.758192,-81.246876&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@39.89326,-82.97944&ll=39.89326,-82.97944&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@39.9294,-77.9894000000002&ll=39.9294,-77.9894000000002&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@4.56429572549274,-74.0948907617724&ll=4.56429572549274,-74.0948907617724&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@4.616806242299,-74.098712156912&ll=4.616806242299,-74.098712156912&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 21,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@4.618616,-74.126612&ll=4.618616,-74.126612&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 9,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@40.0108,-78.3736000000003&ll=40.0108,-78.3736000000003&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 15,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@40.06,-80.6&ll=40.06,-80.6&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@40.4724999999999,-78.4253000000003&ll=40.4724999999999,-78.4253000000003&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@40.479291,-84.164312&ll=40.479291,-84.164312&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@40.4939000000002,-78.4164000000001&ll=40.4939000000002,-78.4164000000001&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@40.5194,-78.3974999999999&ll=40.5194,-78.3974999999999&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 23,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@40.52,-80.01&ll=40.52,-80.01&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@40.56,-80.04&ll=40.56,-80.04&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@40.58,-79.78&ll=40.58,-79.78&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@40.8232816,-73.9300442&ll=40.8232816,-73.9300442&spn=0.006,0.006&t=e&hl=en&iwloc=near&output=svembed",
+      "pageviews": 11,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@40.8232816,-73.9300442&ll=40.8232816,-73.9300442&spn=0.046,0.046&t=e&hl=en&iwloc=near&output=svembed",
+      "pageviews": 14,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@40.8269688,-73.8396504&ll=40.8269688,-73.8396504&spn=0.046,0.046&t=e&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@41.10297,-93.385149&ll=41.10297,-93.385149&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 16,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@41.14,-78.79&ll=41.14,-78.79&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@41.4243999999999,-78.7302999999998&ll=41.4243999999999,-78.7302999999998&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@41.51,-78.24&ll=41.51,-78.24&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@41.510466,-100.024412&ll=41.510466,-100.024412&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@41.7708,-76.4147&ll=41.7708,-76.4147&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@41.8108,-78.2794&ll=41.8108,-78.2794&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@42.039529,-72.847883&ll=42.039529,-72.847883&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@42.401855,-71.274359&ll=42.401855,-71.274359&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@42.414003,-86.251509&ll=42.414003,-86.251509&spn=0.046,0.046&t=e&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.4410880322397,6.36275524060849&ll=43.4410880322397,6.36275524060849&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 16,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.466849,-86.037471&ll=43.466849,-86.037471&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.691398,-79.505978&ll=43.691398,-79.505978&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.706531,-79.577891&ll=43.706531,-79.577891&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.706576,-79.347877&ll=43.706576,-79.347877&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.720451,-79.59429&ll=43.720451,-79.59429&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 8,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.722335,-79.401752&ll=43.722335,-79.401752&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.722335,-79.401752&ll=43.722335,-79.401752&spn=.0006,.0006&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 24,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.722921,-79.401874&ll=43.722921,-79.401874&spn=.0006,.0006&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 38,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.723263,-79.40194&ll=43.723263,-79.40194&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.723983,-79.402082&ll=43.723983,-79.402082&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.7254,-79.457474&ll=43.7254,-79.457474&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 20,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.725682,-79.457575&ll=43.725682,-79.457575&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.729469,-79.353601&ll=43.729469,-79.353601&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 18,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.74066,-79.218092&ll=43.74066,-79.218092&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 66,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.741916,-79.407092&ll=43.741916,-79.407092&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 8,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.752636,-79.539308&ll=43.752636,-79.539308&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@43.814424,-72.498501&ll=43.814424,-72.498501&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@44.476631,-95.755742&ll=44.476631,-95.755742&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@44.692071,-75.500001&ll=44.692071,-75.500001&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 8,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@44.973693,-93.274923&ll=44.973693,-93.274923&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@45.061695,-83.471371&ll=45.061695,-83.471371&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@45.711097,23.143627&ll=45.711097,23.143627&spn=.015,.015&t=h&hl=en&output=embed",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@46.488137,-72.033913&ll=46.488137,-72.033913&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@46.864655,-68.031171&ll=46.864655,-68.031171&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@47.462064,-69.88327&ll=47.462064,-69.88327&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 9,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@47.620278,-122.335864&ll=47.620278,-122.335864&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 20,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@48.125098,-98.86148&ll=48.125098,-98.86148&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@49.0512902937754,12.1168620769366&ll=49.0512902937754,12.1168620769366&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@55.57774,39.54448&ll=55.57774,39.54448&spn=.1,.1&output=embed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@<Latitude P2>,<Longitude P2>&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@<Latitude>,<Longitude>&ll=<Latitude>,<Longitude>&spn=.0005,.0005&t=h&hl =en&output=embed",
+      "pageviews": 19,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@<Latitude>,<Longitude>&ll=<Latitude>,<Longitude>&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 90,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@<Latitude>,<Longitude>&ll=<Latitude>,<Longitude>&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembedMAINE,+USA,+04280",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@<Latitude>,<Longitude>&ll=<Latitude>,<Longitude>&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@<START_LATITUDE>,<START_LONGITUDE>&ll=<START_LATITUDE>,<START_LONGITUDE>&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@<Y>,<X>&ll=39.152346,-84.500433&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@<lat_nbr>,<lng_nbr>&ll=<lat_nbr>,<lng_nbr>&spn=<Parameters.Zoom>,<Parameters.Zoom>&t=e&hl=en&iwloc=near&output=svembed",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@<纬度(生成)>,<经度(生成)>&ll=<纬度(生成)>,<经度(生成)>&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@Latitude,Longitude&ll=Latitude,Longitude&spn=.0005,.0005&t=h&hl=en&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=@LatitudeLongitudeUSA,+04280",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=Brisbane+QLD/&output=svembed",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=Bundaberg Scallywags Child Care Centre 46 Elliott Heads Road BUNDABERG/&output=embed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=Goodstart Early Learning Ashgrove 22 Trout Street ASHGROVE/&output=embed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=Mt Gravatt East Early Learning Centre 134 Newnham Rd MOUNT GRAVATT EAST/&output=embed",
+      "pageviews": 7,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?q=Seeds Early Learning Centre 1 Epala St CARINDALE/&output=embed",
+      "pageviews": 13,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?t=m&q=@-6.208778,106.829477&z=17&ll=-6.208778,106.829477&f=q&output=embed",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?t=m&q=@55.95744,-3.188687&z=17&ll=55.95744,-3.188687&f=q&output=embed",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://maps.google.com/maps?t=m&q=loc:-22.8305979,-47.0755546&z=17,ll=-22.8305979,-47.0755546,f=q,output=svembed",
+      "pageviews": 13,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://www.google.com/custom?q=Monin&btnG=Search",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://www.google.com/maps?ll=34.1998612,-118.4861245",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://www.google.com/maps?ll=34.1998612,-118.4861245&13z=&output=embed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=http://www.google.com/maps?ll=34.1998612,-118.4861245&output=embed",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps/@4.6832103,-74.1416012,15z?hl=es=embed",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=%s,%s&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=-33.73553, 150.90012&layer=c&z=17&sll=-33.73553, 150.90012&cbp=13,276.3,0,0,0&cbll=-33.73553, 150.90012&hl=en&output=svembed",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=-33.83476,150.85627&layer=c&z=17&sll=-33.83476,150.85627&cbp=13,276.3,0,0,0&cbll=-33.83476,150.85627 &hl=en&output=svembed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=-33.83643,150.95827&layer=c&z=17&sll=-33.83643,150.95827&cbp=13,276.3,0,0,0&cbll=-33.83643,150.95827 &hl=en&output=svembed",
+      "pageviews": 7,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=-33.83755,150.856&layer=c&z=17&sll=-33.83755,150.856&cbp=13,276.3,0,0,0&cbll=-33.83755,150.856 &hl=en&output=svembed",
+      "pageviews": 97,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=-33.84879, 150.85282&layer=c&z=17&sll=-33.84879,150.85282&cbp=13,276.3,0,0,0&cbll=-33.84879, 150.85282&hl=en&output=svembed",
+      "pageviews": 61,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=-33.84879, 150.85282&layer=c&z=17&sll=-33.84879150.85282&cbp=13,276.3,0,0,0&cbll=-33.84879, 150.85282&hl=en&output=svembed",
+      "pageviews": 26,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=0,+0&z=18&t=h&output=svembed",
+      "pageviews": 10,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=30.2355537719248,-97.790924012661&layer=c&z=17&sll=30.2355537719248,-97.790924012661&cbp=13,276.3,0,0,0&cbll=30.2355537719248,-97.790924012661&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=30.264053,-97.72905&layer=c&z=17&sll=30.264053,-97.72905&cbp=13,276.3,0,0,0&cbll=30.264053,-97.72905&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=30.264511,-97.761589&layer=c&z=17&sll=30.264511,-97.761589&cbp=13,276.3,0,0,0&cbll=30.264511,-97.761589&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=32.575659,-117.120347&layer=c&z=17&sll=32.575659,-117.120347&cbp=13,276.3,0,0,0&cbll=32.575659,-117.120347&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=32.5787807942046,-117.112765952273&layer=c&z=17&sll=32.5787807942046,-117.112765952273&cbp=13,276.3,0,0,0&cbll=32.5787807942046,-117.112765952273&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=32.58048753,-117.1082294&layer=c&z=17&sll=32.58048753,-117.1082294&cbp=13,276.3,0,0,0&cbll=32.58048753,-117.1082294&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 29,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=32.58606,-117.125615&layer=c&z=17&sll=32.58606,-117.125615&cbp=13,276.3,0,0,0&cbll=32.58606,-117.125615&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 12,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=32.586253,-117.107232&layer=c&z=17&sll=32.586253,-117.107232&cbp=13,276.3,0,0,0&cbll=32.586253,-117.107232&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 39,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=32.586334,-117.123119&layer=c&z=17&sll=32.586334,-117.123119&cbp=13,276.3,0,0,0&cbll=32.586334,-117.123119&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 15,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=32.58785234,-117.1117213&layer=c&z=17&sll=32.58785234,-117.1117213&cbp=13,276.3,0,0,0&cbll=32.58785234,-117.1117213&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 10,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=32.867792,-117.215033&layer=c&z=17&sll=32.867792,-117.215033&cbp=13,276.3,0,0,0&cbll=32.867792,-117.215033&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=39.128976,-84.432831&layer=c&z=17&sll=39.128976,-84.432831&cbp=13,276.3,0,0,0&cbll=39.128976,-84.432831&hl=en&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=39.128976,-84.432831&layer=c&z=17&sll=39.128976,-84.432831&cbp=13,276.3,0,0,0&cbll=39.128976,-84.432831&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=39.152346,-84.500433&layer=c&z=17&sll=39.152346,-84.500433&cbp=13,276.3,0,0,0&cbll=39.152346,-84.500433&hl=en&ved=0CAoQ2wU&sa=X&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.518277225,-74.1218839500001&layer=c&z=17&sll=4.518277225,-74.1218839500001&cbp=13,276.3,0,0,0&cbll=4.518277225,-74.1218839500001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 19,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.55433435600002,-74.0919666600001&layer=c&z=17&sll=4.55433435600002,-74.0919666600001&cbp=13,276.3,0,0,0&cbll=4.55433435600002,-74.0919666600001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.559846081,-74.1161289900001&layer=c&z=17&sll=4.559846081,-74.1161289900001&cbp=13,276.3,0,0,0&cbll=4.559846081,-74.1161289900001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 57,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.56429572549274,-74.0948907617724&layer=c&z=17&sll=4.56429572549274,-74.0948907617724&cbp=13,276.3,0,0,0&cbll=4.56429572549274,-74.0948907617724&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.594465726,-74.09333622&layer=c&z=17&sll=4.594465726,-74.09333622&cbp=13,276.3,0,0,0&cbll=4.594465726,-74.09333622&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 17,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.59495601399999,-74.1469442999998&layer=c&z=17&sll=4.59495601399999,-74.1469442999998&cbp=13,276.3,0,0,0&cbll=4.59495601399999,-74.1469442999998&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.59750459106727,-74.1167832662906&layer=c&z=17&sll=4.59750459106727,-74.1167832662906&cbp=13,276.3,0,0,0&cbll=4.59750459106727,-74.1167832662906&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 7,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.59906899999999,-74.1299589999999&layer=c&z=17&sll=4.59906899999999,-74.1299589999999&cbp=13,276.3,0,0,0&cbll=4.59906899999999,-74.1299589999999&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 12,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.599069,-74.1299590000001&layer=c&z=17&sll=4.599069,-74.1299590000001&cbp=13,276.3,0,0,0&cbll=4.599069,-74.1299590000001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.59906900000002,-74.1299590000004&layer=c&z=17&sll=4.59906900000002,-74.1299590000004&cbp=13,276.3,0,0,0&cbll=4.59906900000002,-74.1299590000004&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 17,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.616806242299,-74.098712156912&layer=c&z=17&sll=4.616806242299,-74.098712156912&cbp=13,276.3,0,0,0&cbll=4.616806242299,-74.098712156912&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 8,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.61798339100003,-74.06447975&layer=c&z=17&sll=4.61798339100003,-74.06447975&cbp=13,276.3,0,0,0&cbll=4.61798339100003,-74.06447975&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 11,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.62398967500007,-74.0583349099999&layer=c&z=17&sll=4.62398967500007,-74.0583349099999&cbp=13,276.3,0,0,0&cbll=4.62398967500007,-74.0583349099999&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.624034086,-74.0572209300005&layer=c&z=17&sll=4.624034086,-74.0572209300005&cbp=13,276.3,0,0,0&cbll=4.624034086,-74.0572209300005&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 124,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.62426540984262,-74.1001762258834&layer=c&z=17&sll=4.62426540984262,-74.1001762258834&cbp=13,276.3,0,0,0&cbll=4.62426540984262,-74.1001762258834&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.62775289402186,-74.0401886391475&layer=c&z=17&sll=4.62775289402186,-74.0401886391475&cbp=13,276.3,0,0,0&cbll=4.62775289402186,-74.0401886391475&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.63047894299999,-74.1377740600001&layer=c&z=17&sll=4.63047894299999,-74.1377740600001&cbp=13,276.3,0,0,0&cbll=4.63047894299999,-74.1377740600001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 11,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.630478943,-74.13777406&layer=c&z=17&sll=4.630478943,-74.13777406&cbp=13,276.3,0,0,0&cbll=4.630478943,-74.13777406&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.630638448,-74.16308711&layer=c&z=17&sll=4.630638448,-74.16308711&cbp=13,276.3,0,0,0&cbll=4.630638448,-74.16308711&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.65070526,-74.0581460899996&layer=c&z=17&sll=4.65070526,-74.0581460899996&cbp=13,276.3,0,0,0&cbll=4.65070526,-74.0581460899996&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.65070526,-74.0581460899999&layer=c&z=17&sll=4.65070526,-74.0581460899999&cbp=13,276.3,0,0,0&cbll=4.65070526,-74.0581460899999&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 57,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.65070526,-74.0581460899999&layer=c&z=17&sll=4.65070526,-74.0581460899999&cbp=13,276.3,0,0,0&cbll=4.65070526,-74.0581460899999&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c Category: Computers/Internet If you believe this URL was blocked in error, please contact your IT staff to resolve this issue. Trend Micro InterScan Web Security Virtual Appliance: IWSVA-ADSL",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.65070526,-74.05814609&layer=c&z=17&sll=4.65070526,-74.05814609&cbp=13,276.3,0,0,0&cbll=4.65070526,-74.05814609&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.6521091605,-74.06191108&layer=c&z=17&sll=4.6521091605,-74.06191108&cbp=13,276.3,0,0,0&cbll=4.6521091605,-74.06191108&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 9,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.653513061,-74.06567607&layer=c&z=17&sll=4.653513061,-74.06567607&cbp=13,276.3,0,0,0&cbll=4.653513061,-74.06567607&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.65382352941177,-74.0866666666666&layer=c&z=17&sll=4.65382352941177,-74.0866666666666&cbp=13,276.3,0,0,0&cbll=4.65382352941177,-74.0866666666666&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.65535120599998,-74.0858143200001&layer=c&z=17&sll=4.65535120599998,-74.0858143200001&cbp=13,276.3,0,0,0&cbll=4.65535120599998,-74.0858143200001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.655821788,-74.10297494&layer=c&z=17&sll=4.655821788,-74.10297494&cbp=13,276.3,0,0,0&cbll=4.655821788,-74.10297494&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.65848563700001,-74.0775047400002&layer=c&z=17&sll=4.65848563700001,-74.0775047400002&cbp=13,276.3,0,0,0&cbll=4.65848563700001,-74.0775047400002&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.66007936507937,-74.0769841269842&layer=c&z=17&sll=4.66007936507937,-74.0769841269842&cbp=13,276.3,0,0,0&cbll=4.66007936507937,-74.0769841269842&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.66451478399999,-74.06841373&layer=c&z=17&sll=4.66451478399999,-74.06841373&cbp=13,276.3,0,0,0&cbll=4.66451478399999,-74.06841373&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.66822789499998,-74.0952309400001&layer=c&z=17&sll=4.66822789499998,-74.0952309400001&cbp=13,276.3,0,0,0&cbll=4.66822789499998,-74.0952309400001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.67188497,-74.09831252&layer=c&z=17&sll=4.67188497,-74.09831252&cbp=13,276.3,0,0,0&cbll=4.67188497,-74.09831252&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 8,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.67210326899999,-74.0597476099997&layer=c&z=17&sll=4.67210326899999,-74.0597476099997&cbp=13,276.3,0,0,0&cbll=4.67210326899999,-74.0597476099997&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.67439614900001,-74.1021543799998&layer=c&z=17&sll=4.67439614900001,-74.1021543799998&cbp=13,276.3,0,0,0&cbll=4.67439614900001,-74.1021543799998&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.67726800000002,-74.0914659999999&layer=c&z=17&sll=4.67726800000002,-74.0914659999999&cbp=13,276.3,0,0,0&cbll=4.67726800000002,-74.0914659999999&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 8,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.678248369,-74.04572329&layer=c&z=17&sll=4.678248369,-74.04572329&cbp=13,276.3,0,0,0&cbll=4.678248369,-74.04572329&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 19,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.679917747,-74.0381490499999&layer=c&z=17&sll=4.679917747,-74.0381490499999&cbp=13,276.3,0,0,0&cbll=4.679917747,-74.0381490499999&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 12,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.68321673300003,-74.1359979810001&layer=c&z=17&sll=4.68321673300003,-74.1359979810001&cbp=13,276.3,0,0,0&cbll=4.68321673300003,-74.1359979810001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.68346174800001,-74.1593857799999&layer=c&z=17&sll=4.68346174800001,-74.1593857799999&cbp=13,276.3,0,0,0&cbll=4.68346174800001,-74.1593857799999&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.68490027,-74.0481992999999&layer=c&z=17&sll=4.68490027,-74.0481992999999&cbp=13,276.3,0,0,0&cbll=4.68490027,-74.0481992999999&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 14,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.68490027000002,-74.0481992999996&layer=c&z=17&sll=4.68490027000002,-74.0481992999996&cbp=13,276.3,0,0,0&cbll=4.68490027000002,-74.0481992999996&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 11,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.68490027000005,-74.0481992999995&layer=c&z=17&sll=4.68490027000005,-74.0481992999995&cbp=13,276.3,0,0,0&cbll=4.68490027000005,-74.0481992999995&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.6875,-74.11&layer=c&z=17&sll=4.6875,-74.11&cbp=13,276.3,0,0,0&cbll=4.6875,-74.11&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 25,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.69472750900005,-74.117585315&layer=c&z=17&sll=4.69472750900005,-74.117585315&cbp=13,276.3,0,0,0&cbll=4.69472750900005,-74.117585315&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.69665875600001,-74.0940331099996&layer=c&z=17&sll=4.69665875600001,-74.0940331099996&cbp=13,276.3,0,0,0&cbll=4.69665875600001,-74.0940331099996&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.705,-74.08&layer=c&z=17&sll=4.705,-74.08&cbp=13,276.3,0,0,0&cbll=4.705,-74.08&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.70507485400001,-74.1344741499998&layer=c&z=17&sll=4.70507485400001,-74.1344741499998&cbp=13,276.3,0,0,0&cbll=4.70507485400001,-74.1344741499998&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 12,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.70900714599998,-74.1402853300001&layer=c&z=17&sll=4.70900714599998,-74.1402853300001&cbp=13,276.3,0,0,0&cbll=4.70900714599998,-74.1402853300001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 18,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.71914977699999,-74.0698580800001&layer=c&z=17&sll=4.71914977699999,-74.0698580800001&cbp=13,276.3,0,0,0&cbll=4.71914977699999,-74.0698580800001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 20,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.72781296500001,-74.0652244199996&layer=c&z=17&sll=4.72781296500001,-74.0652244199996&cbp=13,276.3,0,0,0&cbll=4.72781296500001,-74.0652244199996&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.728867721,-74.1055822&layer=c&z=17&sll=4.728867721,-74.1055822&cbp=13,276.3,0,0,0&cbll=4.728867721,-74.1055822&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 12,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.792254432,-74.01948861&layer=c&z=17&sll=4.792254432,-74.01948861&cbp=13,276.3,0,0,0&cbll=4.792254432,-74.01948861&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 41,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=4.79225443200001,-74.0194886099999&layer=c&z=17&sll=4.79225443200001,-74.0194886099999&cbp=13,276.3,0,0,0&cbll=4.79225443200001,-74.0194886099999&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 7,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=40.24331,-111.657239&ll=40.24331,-111.657239&spn=.004,.004&t=h&hl=en&output=embed",
+      "pageviews": 9,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=40.89338,-74.044979&layer=c&z=17&sll=40.89338,-74.044979&cbp=13,276.3,0,0,0&cbll=40.89338,-74.044979&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=41.85162,-87.670156&layer=c&z=17&sll=41.85162,-87.670156&cbp=13,276.3,0,0,0&cbll=41.85162,-87.670156&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=41.8957811585111,+12.4731932580471&z=17&t=h&output=svembed",
+      "pageviews": 16,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=41.9020166666667,12.4908&layer=c&z=17&sll=41.9020166666667,12.4908&cbp=13,276.3,0,0,0&cbll=41.9020166666667,12.4908&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 19,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=41.9093,12.4730833333333&layer=c&z=17&sll=41.9093,12.4730833333333&cbp=13,276.3,0,0,0&cbll=41.9093,12.4730833333333&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=41.910835,-87.648323&layer=c&z=17&sll=41.910835,-87.648323&cbp=13,276.3,0,0,0&cbll=41.910835,-87.648323&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=42.5529696411278,+1.53317213058471&z=17&t=h&output=svembed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=43.522102,-96.733887&layer=c&z=17&sll=43.522102,-96.733887&cbp=13,276.3,0,0,0&cbll=43.522102,-96.733887&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=43.6654327445012,-70.2751421928406&layer=c&z=17&sll=43.6654327445012,-70.2751421928406&cbp=13,276.3,0,0,0&cbll=43.6654327445012,-70.2751421928406&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=45.541302,-122.697502&layer=c&z=17&sll=45.541302,-122.697502&cbp=13,276.3,0,0,0&cbll=45.541302,-122.697502&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=46.7944,-118.636558&layer=c&z=17&sll=46.7944,-118.636558&cbp=13,276.3,0,0,0&cbll=46.7944,-118.636558&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=48.8612201223515,+2.34364248812198&z=17&t=h&output=svembed",
+      "pageviews": 28,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=53.4724432467322,-113.368768031319&layer=c&z=17&sll=53.4724432467322,-113.368768031319&cbp=13,276.3,0,0,0&cbll=53.4724432467322,-113.368768031319&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 11,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=53.4881585789412,-113.490416932035&layer=c&z=17&sll=53.4881585789412,-113.490416932035&cbp=13,276.3,0,0,0&cbll=53.4881585789412,-113.490416932035&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 68,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=53.5042739240371,-113.34524483935&layer=c&z=17&sll=53.5042739240371,-113.34524483935&cbp=13,276.3,0,0,0&cbll=53.5042739240371,-113.34524483935&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=53.5189129999999,-113.615165000001&layer=c&z=17&sll=53.5189129999999,-113.615165000001&cbp=13,276.3,0,0,0&cbll=53.5189129999999,-113.615165000001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=53.520947,-113.487313&layer=c&z=17&sll=53.520947,-113.487313&cbp=13,276.3,0,0,0&cbll=53.520947,-113.487313&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=53.5253530000004,-113.486120000001&layer=c&z=17&sll=53.5253530000004,-113.486120000001&cbp=13,276.3,0,0,0&cbll=53.5253530000004,-113.486120000001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=53.54938,-113.548411000001&layer=c&z=17&sll=53.54938,-113.548411000001&cbp=13,276.3,0,0,0&cbll=53.54938,-113.548411000001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=53.5493800000002,-113.548411000001&layer=c&z=17&sll=53.5493800000002,-113.548411000001&cbp=13,276.3,0,0,0&cbll=53.5493800000002,-113.548411000001&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 60,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=53.5697051144179,-113.495226438975&layer=c&z=17&sll=53.5697051144179,-113.495226438975&cbp=13,276.3,0,0,0&cbll=53.5697051144179,-113.495226438975&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 54,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=53.58136017,-113.4920823&layer=c&z=17&sll=53.58136017,-113.4920823&cbp=13,276.3,0,0,0&cbll=53.58136017,-113.4920823&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=53.58224955,-113.4673323&layer=c&z=17&sll=53.58224955,-113.4673323&cbp=13,276.3,0,0,0&cbll=53.58224955,-113.4673323&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 14,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=<AVG(Lat)>,<AVG(Lng)>&layer=c&z=17&sll=<AVG(Lat)>,<AVG(Lng)>&cbp=13,276.3,0,0,0&cbll=<AVG(Lat)>,<AVG(Lng)>&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=<AVG(Latitude)>,<AVG(Longitude)>&layer=c&z=17&sll=<AVG(Latitude)>,<AVG(Longitude)>&cbp=13,276.3,0,0,0&cbll=<AVG(Latitude)>,<AVG(Longitude)>&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=<AVG(Lattitude)>,<AVG(Longitude)>&layer=c&z=17&sll=<AVG(Lattitude)>,<AVG(Longitude)>&cbp=13,276.3,0,0,0&cbll=<AVG(Latitude)>,<AVG(Longitude)>&hl=en&ved=0CAoQ2wU&sa=X&iwloc=near&output=svembed&layer=c",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=<Latitude>,<Longitude>&layer=c&z=17&sll=<Latitude>,<Longitude>&cbp=13,276.3,0,0,0&cbll=<Latitude>, <Longitude &hl=en&output=svembed",
+      "pageviews": 9,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=@30.00560688,117.99293&ll=30.00560688,117.99293&spn=.0005,.0005&t=h&hl=en&iwloc=near&output=svembed",
+      "pageviews": 7,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=@31.21211319,121.4441928&ll=31.21211319,121.4441928&spn=.005,.005&t=h&hl=zh&iwloc=near&output=svembed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=@35.4237678,113.3849464&ll=35.4237678,113.3849464&spn=.005,.005&t=h&hl=zh&iwloc=near&output=svembed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?q=@46.53615651,89.39348361&ll=46.53615651,89.39348361&spn=.005,.005&t=h&hl=zh&iwloc=near&output=svembed",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.google.com/maps?t=m&q=loc:-20.2437647,57.4895114&z=17,ll=-20.2437647,57.4895114,f=q,output=embed",
+      "pageviews": 18,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.googleapis.com/maps/api/staticmap?center=40.24331,-111.657239&zoom=16&size=640x640&markers=color:blue|label:B|40.24331,-111.657239&key=AIzaSyBe5wm41RFvtsf5jbTLM1XovnA73acJm6w",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.googleapis.com/maps/api/staticmap?center=40.245,-111.6493&zoom=16&size=640x640&markers=color:blue|label:B|40.245,-111.6493&key=AIzaSyBe5wm41RFvtsf5jbTLM1XovnA73acJm6w",
+      "pageviews": 44,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://maps.googleapis.com/maps/api/staticmap?center=40.2508199807997,-111.649260570971&zoom=16&size=640x640&markers=color:blue|label:B|40.2508199807997,-111.649260570971&key=AIzaSyBe5wm41RFvtsf5jbTLM1XovnA73acJm6w",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.com.au/maps/place/Brisbane+QLD/&output=embed",
+      "pageviews": 11,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.com/maps/@47.4514724,-122.2716518,14z&spn=.0005,.0005&t=h&hl=en&output=embed/data=!5m1!1e1",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.com/maps/d/embed?mid=1YREL3ZulctrxXFf9YntN7uf07-I",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.com/maps/embed/v1/streetview?key=AIzaSyApbZRlPRk8V-IL24K_2IctOOm8P5QoQZ8&location=40.5516002770596,-74.1506400179241&heading=210&pitch=10&fov=35",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.com/maps/embed/v1/view?key=AIzaSyApbZRlPRk8V-IL24K_2IctOOm8P5QoQZ8&center=-33.8569,151.2152&zoom=18&maptype=satellite",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.com/maps/embed/v1/view?key=AIzaSyApbZRlPRk8V-IL24K_2IctOOm8P5QoQZ8&center=40.5405539073918,-74.1784370576852&zoom=18&maptype=satellite",
+      "pageviews": 13,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.com/maps/embed/v1/view?key=AIzaSyD4nah6gqr5-xD0WA__O1VJ2xlYU2VA0As&center=68.6967,25.1918&zoom=12",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.com/maps/embed?pb=!1m0!3m2!1sen!2s!4v1468167913885!6m8!1m7!1sF:-6wIIxjZUExk/V4JqqTOcFCI/AAAAAAAAADI/m2sYZtuZ7gUzTgdTMXdLK7T6gRCqGCKWgCLIB!2m2!1d22.2836004!2d114.1396276!3f216.157134570473!4f-52.1498101282163!5f0.4000000000000002",
+      "pageviews": 13,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.com/maps/embed?pb=!1m0!3m2!1sen!2s!4v1468259883568!6m8!1m7!1sF:-Sl_O98yZvsE/V4Pcc3DGi0I/AAAAAAAAADg/rhdMUhyMkIol-qJ8rRCGEd7d7UNby6vAgCLIB!2m2!1d22.2838453!2d114.1397823!3f13.367322360355129!4f-16.677042676823504!5f0.7820865974627469",
+      "pageviews": 5,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2588.679048646039!2d18.70690151518111!3d49.54720935991312!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471413ecb00b20a5:0x54b8d7b6e02fe623!2zRG9sbsOtIExvbW7DoSAyNjAsIDczOSA5MSBEb2xuw60gTG9tbsOh!5e0!3m2!1scs!2scz!4v1465404805493",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.com/maps/embed?pb=!1m52!1m12!1m3!1d1126745.506191333!2d-6.331324139295172!3d56.52502700554394!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m37!3e0!4m5!1s0x4889c58fcb71cbf1:0xb0335f00d7b4a326!2sArdrossan,+North+Ayrshire,+UK!3m2!1d55.643888999999994!2d-4.81182!4m5!1s0x48893323371c031b:0xcda03ee308544821!2sFort+William,+United+Kingdom!3m2!1d56.819817!2d-5.105218!4m5!1s0x488f715b2d17de2b:0x624309d12e3ec43d!2sInverness,+United+Kingdom!3m2!1d57.477773!2d-4.224721!4m5!1s0x488c2fe19bd3071d:0x101d0b7a22386915!2sPortree,+United+Kingdom!3m2!1d57.412473999999996!2d-6.196022999999999!4m5!1s0x488941d0d2ddf1c1:0x83dd4aff818fc237!2sOban,+United+Kingdom!3m2!1d56.415157!2d-5.4710469999999995!4m5!1s0x4861e2c403f2a19f:0x34bb2ed99cf89acf!2sCampbeltown,+United+Kingdom!3m2!1d55.424116999999995!2d-5.605373999999999!5e0!3m2!1sen!2sau!4v1463906844498",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.com/maps/place/80 HAZELCREST PL HAZEL PARK 48030&output=embed",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.com/maps/place/<PRIM_DLVR_ADR_TXT> <CITY_NAM> <ZIP_CD>&output=embed",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=https://www.google.es/maps/d/embed?mid=1IKeZo-XAUE9RWGNduS23hhfc-LQ&hl=es",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=map",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?url=www.dataplusscience.com/Hamilton1.html",
+      "pageviews": 4,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/iframe.html?urlhttps://maps.google.com/maps?q=28.82349416,+-81.61501417&z=17&t=h",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/index.html",
+      "pageviews": 2788,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/insights.html",
+      "pageviews": 12722,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/insights2.html",
+      "pageviews": 47,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/lightsaber.html",
+      "pageviews": 253,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/openalpr/deck7/demo.html",
+      "pageviews": 6,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/sandbox/reveal-js/reveal.html",
+      "pageviews": 2,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/search?q=cache:http://www.tableaureferenceguide.com/&gws_rd=cr&ei=YQQrV_TrCsiHuATq6LngBA",
+      "pageviews": 1,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/services.html",
+      "pageviews": 442,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/speak1/BirdsCollide.html",
+      "pageviews": 16,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/speak1/talktab2me.html",
+      "pageviews": 87,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/translate_c?depth=1&hl=en&ie=UTF8&prev=_t&rurl=translate.google.es&sl=auto&tl=es&u=http://www.highvizability.com/&usg=ALkJrhhEqh-mVARQD_lYN97vfAjVwgW7HA",
+      "pageviews": 3,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/translate_url?url=https://www.dataplusscience.com/VennDiagram.html&type=AUTO&usg=youdaowebfanyi-8474312392703265322m-985792905&keyfrom=360se",
+      "pageviews": 1,
+      "kind": "functional",
+      "article_url": null
+    },
+    {
+      "landing_page": "/u/90543785/CDv10a.html",
+      "pageviews": 3,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/workshop.html",
+      "pageviews": 540,
+      "kind": "unclassified",
+      "article_url": null
+    },
+    {
+      "landing_page": "/world/english/web/body/?wb_url=http://www.dataplusscience.com/SankeyinTableau82.html&wb_lp=ENJA",
+      "pageviews": 1,
+      "kind": "unclassified",
+      "article_url": null
+    }
+  ]
+}
