@@ -654,7 +654,7 @@ const byId = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('vi-VN');
 const decimal = n => n.toLocaleString('vi-VN',{maximumFractionDigits:1});
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let source, period, comparison, dailySeries, dowData, topicsData;
+let source, period, fullPeriod, p3Period, comparison, dailySeries, dowData, topicsData;
 let mapPoints = [];
 const blogByLanding = new Map();
 
@@ -671,15 +671,9 @@ function setRange(start, end, preset) {
   state.p3RangeEnd = end;
   state.p3RangePreset = preset;
   state.selectedTopic = state.p3SelectedTopic = null;
-  period = Analytics.summarize(source, start, end);
+  p3Period = Analytics.summarize(source, start, end);
   comparison = Analytics.previousPeriod(source, start, end);
   document.querySelectorAll('.tooltip-box').forEach(el => el.style.opacity = '0');
-  dowData = period.dow;
-  topicsData = period.topics;
-  mapPoints = period.points.map(p => {
-    const [x,y] = project(p.lon,p.lat);
-    return {...p,x,y};
-  });
   byId('p3-range-start').value = start;
   byId('p3-range-end').value = end;
   byId('p3-range-label').textContent = `${dailySeries[start].date} – ${dailySeries[end].date}`;
@@ -771,6 +765,13 @@ function tile(items, box, draw) {
   }
 }
 
+function lerpColor(c1, c2, t) {
+  const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+  const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+  const b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+  return `rgb(${r},${g},${b})`;
+}
+
 function renderTreemap(p3=false) {
   const id=p3?'city-container-p3':'treemap-container', tipId=p3?'treemap-tooltip-p3':'treemap-tooltip';
   const groups=new Map();
@@ -780,30 +781,128 @@ function renderTreemap(p3=false) {
   }
   const countries=Array.from(groups,([name,cities])=>({name,cities,views:cities.reduce((s,c)=>s+c.views,0)}))
     .sort((a,b)=>b.views-a.views);
-  let svg='<svg viewBox="0 0 760 400" class="w-full h-auto" aria-label="Diện tích theo lượt xem của thành phố trong từng quốc gia">';
   const leaves=[];
-  tile(Analytics.topWithRest(countries,12),[0,0,760,400],(country,box)=>{
-    const [gx,gy,gw,gh]=box;
-    const list=country.cities?Analytics.topWithRest(country.cities,14):[{name:'Các quốc gia còn lại',views:country.views}];
-    tile(list,box,(c,[x,y,w,h])=>{
-      const label=country.cities?`${c.name} (${country.name})`:c.name;
-      const idx=leaves.push(`${label} · ${fmt(c.views)} lượt`)-1;
-      svg+=`<g data-leaf="${idx}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--accent)" fill-opacity=".8" stroke="var(--canvas-bg)" stroke-width=".6"/>`;
-      if(w>48 && h>18) {
-        const chars=Math.floor((w-8)/7);
-        const text=c.name.length>chars?c.name.slice(0,chars-1)+'…':c.name;
-        svg+=`<text x="${x+4}" y="${y+14}" fill="#17212b">${esc(text)}</text>`;
-        if(h>34) svg+=`<text x="${x+4}" y="${y+29}" fill="#17212b">${fmt(c.views)}</text>`;
-      }
-      svg+='</g>';
-    });
-    svg+=`<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="none" stroke="var(--text-main)" stroke-width="2" pointer-events="none"/>`;
-    if(gw>115 && gh>75) {
-      svg+=`<text x="${gx+gw-4}" y="${gy+gh-5}" text-anchor="end" fill="#17212b" stroke="var(--accent)" stroke-width="3" paint-order="stroke" pointer-events="none">${esc(country.name)}</text>`;
-    }
-  });
   const el=byId(id);
-  el.innerHTML=leaves.length?svg+'</svg>':'Kỳ này chưa có thành phố xác định.';
+
+  if (!p3) {
+    let svg='<svg viewBox="0 0 760 400" class="w-full h-auto" aria-label="Diện tích theo lượt xem của thành phố trong từng quốc gia">';
+    tile(Analytics.topWithRest(countries,12),[0,0,760,400],(country,box)=>{
+      const [gx,gy,gw,gh]=box;
+      const list=country.cities?Analytics.topWithRest(country.cities,14):[{name:'Các quốc gia còn lại',views:country.views}];
+      tile(list,box,(c,[x,y,w,h])=>{
+        const label=country.cities?`${c.name} (${country.name})`:c.name;
+        const idx=leaves.push(`${label} · ${fmt(c.views)} lượt`)-1;
+        svg+=`<g data-leaf="${idx}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--accent)" fill-opacity=".8" stroke="var(--canvas-bg)" stroke-width=".6"/>`;
+        if(w>48 && h>18) {
+          const chars=Math.floor((w-8)/7);
+          const text=c.name.length>chars?c.name.slice(0,chars-1)+'…':c.name;
+          svg+=`<text x="${x+4}" y="${y+14}" fill="#17212b">${esc(text)}</text>`;
+          if(h>34) svg+=`<text x="${x+4}" y="${y+29}" fill="#17212b">${fmt(c.views)}</text>`;
+        }
+        svg+='</g>';
+      });
+      svg+=`<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="none" stroke="var(--text-main)" stroke-width="2" pointer-events="none"/>`;
+      if(gw>115 && gh>75) {
+        svg+=`<text x="${gx+gw-4}" y="${gy+gh-5}" text-anchor="end" fill="#17212b" stroke="var(--accent)" stroke-width="3" paint-order="stroke" pointer-events="none">${esc(country.name)}</text>`;
+      }
+    });
+    el.innerHTML=leaves.length?svg+'</svg>':'Kỳ này chưa có thành phố xác định.';
+  } else {
+    // Part 3: Scientific hierarchical treemap [8b, 8c]
+    const totalMapped = countries.reduce((s,c)=>s+c.views, 0) || 1;
+    const topCountries = Analytics.topWithRest(countries, 6);
+    const maxCityViews = Math.max(1, ...period.cities.map(c=>c.views));
+    const logMax = Math.log1p(maxCityViews);
+    const cLow = state.mono ? [203,213,225] : [111,119,84];
+    const cHigh = state.mono ? [71,85,105] : [217,224,63];
+    const restFill = state.mono ? '#e2e8f0' : '#646a6c';
+    const restText = state.mono ? '#334155' : '#e2e8f0';
+    const hdrFill = state.mono ? '#334155' : 'rgba(15,23,42,0.82)';
+
+    let defs = '<defs>', body = '';
+    let clipSeq = 0;
+
+    tile(topCountries, [0, 0, 760, 400], (country, box) => {
+      const [gx, gy, gw, gh] = box;
+      const px = gx + 1.5, py = gy + 1.5, pw = Math.max(0, gw - 3), ph = Math.max(0, gh - 3);
+      if (pw < 4 || ph < 4) return;
+
+      const isOtherCountry = !country.cities;
+      const showHeader = pw >= 55 && ph >= 36;
+      const headerH = showHeader ? 18 : 0;
+
+      body += `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${pw.toFixed(1)}" height="${ph.toFixed(1)}" rx="3" fill="${state.mono ? '#cbd5e1' : '#3f4345'}" stroke="${state.mono ? '#94a3b8' : '#2e3133'}" stroke-width="0.8"/>`;
+
+      if (showHeader) {
+        const hdrId = `tm-hdr-${clipSeq++}`;
+        defs += `<clipPath id="${hdrId}"><rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${pw.toFixed(1)}" height="${headerH}"/></clipPath>`;
+        body += `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${pw.toFixed(1)}" height="${headerH}" rx="2" fill="${hdrFill}"/>`;
+        const cLabel = isOtherCountry ? country.name : (pw >= 145 ? `${country.name} · ${fmt(country.views)}` : country.name);
+        body += `<text x="${(px + 5).toFixed(1)}" y="${(py + 12.5).toFixed(1)}" fill="#ffffff" clip-path="url(#${hdrId})" style="font-size:10.5px;font-weight:600;">${esc(cLabel)}</text>`;
+      }
+
+      const area = pw * ph;
+      const cityLimit = area > 55000 ? 7 : (area > 20000 ? 4 : 2);
+      const list = isOtherCountry
+        ? [{name: 'Các quốc gia khác', views: country.views, isRest: true}]
+        : Analytics.topWithRest(country.cities, cityLimit).map(c => ({
+            ...c,
+            isRest: !country.cities.includes(c)
+          }));
+
+      const innerBox = [px + 1, py + headerH + 1, Math.max(1, pw - 2), Math.max(1, ph - headerH - 2)];
+      tile(list, innerBox, (c, [x, y, w, h]) => {
+        if (w < 1.5 || h < 1.5) return;
+        const pct = decimal((c.views / totalMapped) * 100);
+        const label = isOtherCountry ? c.name : `${c.name} (${country.name})`;
+        const idx = leaves.push(`${label} · ${fmt(c.views)} lượt (${pct}%)`) - 1;
+
+        let fill, txtCol, strokeDash = '';
+        if (c.isRest) {
+          fill = restFill;
+          txtCol = restText;
+          strokeDash = 'stroke-dasharray="2 2"';
+        } else {
+          const t = Math.max(0.12, Math.min(1, Math.log1p(c.views) / logMax));
+          fill = lerpColor(cLow, cHigh, t);
+          txtCol = state.mono ? (t > 0.55 ? '#f8fafc' : '#0f172a') : (t >= 0.45 ? '#111827' : '#f8fafc');
+        }
+
+        const cid = `tm-c-${clipSeq++}`;
+        defs += `<clipPath id="${cid}"><rect x="${(x + 1).toFixed(1)}" y="${(y + 1).toFixed(1)}" width="${Math.max(0, w - 2).toFixed(1)}" height="${Math.max(0, h - 2).toFixed(1)}"/></clipPath>`;
+        body += `<g data-leaf="${idx}" class="cursor-pointer hover:opacity-90">
+          <rect x="${(x + 0.5).toFixed(1)}" y="${(y + 0.5).toFixed(1)}" width="${Math.max(0, w - 1).toFixed(1)}" height="${Math.max(0, h - 1).toFixed(1)}" rx="2" fill="${fill}" stroke="var(--canvas-bg)" stroke-width="0.9" ${strokeDash}/>`;
+        if (w >= 46 && h >= 20) {
+          const maxChars = Math.max(3, Math.floor((w - 8) / 6.2));
+          const displayName = c.name.length > maxChars ? c.name.slice(0, maxChars - 1) + '…' : c.name;
+          body += `<text x="${(x + 5).toFixed(1)}" y="${(y + 13.5).toFixed(1)}" fill="${txtCol}" clip-path="url(#${cid})" style="font-size:10.5px;font-weight:${c.isRest ? '400' : '600'};">${esc(displayName)}</text>`;
+          if (h >= 34) {
+            body += `<text x="${(x + 5).toFixed(1)}" y="${(y + 26.5).toFixed(1)}" fill="${txtCol}" fill-opacity="0.88" clip-path="url(#${cid})" style="font-size:9.5px;">${fmt(c.views)} (${pct}%)</text>`;
+          }
+        }
+        body += '</g>';
+      });
+    });
+
+    defs += '</defs>';
+    const gradStart = state.mono ? '#cbd5e1' : '#6f7754';
+    const gradEnd = state.mono ? '#475569' : '#d9e03f';
+    const legend = `<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] mb-1.5" style="color:var(--text-muted);">
+      <span class="flex items-center gap-1.5">Diện tích &amp; độ sáng = lượt xem:
+        <span>Ít</span>
+        <span class="inline-block w-14 h-2.5 rounded-sm" style="background:linear-gradient(90deg,${gradStart},${gradEnd});"></span>
+        <span>Nhiều</span>
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="inline-block w-3 h-2.5 rounded-sm border border-dashed" style="background:${restFill};border-color:var(--text-muted);"></span>
+        Nhóm “Còn lại”
+      </span>
+    </div>`;
+    el.innerHTML = leaves.length
+      ? `${legend}<svg viewBox="0 0 760 400" class="w-full h-auto rounded" aria-label="Diện tích theo lượt xem của thành phố trong từng quốc gia">${defs}${body}</svg>`
+      : 'Kỳ này chưa có thành phố xác định.';
+  }
+
   el.onmousemove=e=>{
     const leaf=e.target.closest('[data-leaf]');
     if(leaf) tip(e,id,tipId,leaves[leaf.dataset.leaf]);
@@ -887,9 +986,15 @@ function drawMap(p3) {
 }
 
 function renderAll() {
+  period = state.mode === 'part3' ? p3Period : fullPeriod;
   if(!period) return;
+  dowData = period.dow;
+  topicsData = period.topics;
+  mapPoints = period.points.map(p => {
+    const [x,y] = project(p.lon,p.lat);
+    return {...p,x,y};
+  });
   updateButtons();
-  renderSparklineP3();
   renderKPIs();
   if(state.mode==='part1') {
     renderDOW(); renderTimeSeries(); renderTopics('topics-chart-p1',false); renderMap();
@@ -899,7 +1004,7 @@ function renderAll() {
     const c=period.cities[0];
     byId('city-leader').textContent=c?`${c.name} (${c.country}) dẫn đầu với ${fmt(c.views)} lượt`:'';
   } else {
-    renderDOWP3(); renderTimeSeriesP3(); renderTopicsP3(); renderMapP3(); renderCountryChartP3(); renderCityP3();
+    renderSparklineP3(); renderDOWP3(); renderTimeSeriesP3(); renderTopicsP3(); renderMapP3(); renderCountryChartP3(); renderCityP3();
   }
 }
 
@@ -910,6 +1015,7 @@ async function initialize() {
     source=await response.json();
     dailySeries=source.days.map(([iso,val])=>({iso,val,ms:Date.parse(iso),date:new Date(iso).toLocaleDateString('vi-VN',{timeZone:'UTC'})}));
     const last=dailySeries.length-1;
+    fullPeriod = Analytics.summarize(source, 0, last);
     byId('p3-range-start').max=byId('p3-range-end').max=last;
     setRange(0,last,'all');
     byId('load-status').hidden=true;
