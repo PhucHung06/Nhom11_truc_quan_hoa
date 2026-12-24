@@ -1,0 +1,252 @@
+{
+  "source": "CH13_Web_Analytics_v2\\Data\\CH13_Web_Analytics.twb Files\\federated.hyper",
+  "sha256": "b522a22a02ffd4a0d659314c1078c4669251733323cf27484b82427a645588d5",
+  "schema": {
+    "City": "TEXT",
+    "Country": "TEXT",
+    "Date": "DATE",
+    "Landing Page": "TEXT",
+    "Landing Page (group)": "TEXT",
+    "Latitude": "DOUBLE",
+    "Longitude": "DOUBLE",
+    "Avg. Session Duration": "DOUBLE",
+    "Pageviews": "BIG_INT",
+    "Users": "BIG_INT"
+  },
+  "before": {
+    "rows": 71892,
+    "nulls": {
+      "City": 2492,
+      "Country": 287,
+      "Date": 0,
+      "Landing Page": 15,
+      "Landing Page (group)": 15,
+      "Latitude": 2499,
+      "Longitude": 2499,
+      "Avg. Session Duration": 0,
+      "Pageviews": 0,
+      "Users": 0
+    },
+    "distinct": {
+      "City": 4679,
+      "Country": 156,
+      "Date": 350,
+      "Landing Page": 565,
+      "Landing Page (group)": 172,
+      "Latitude": 5194,
+      "Longitude": 5207,
+      "Avg. Session Duration": 3859,
+      "Pageviews": 129,
+      "Users": 36
+    },
+    "duplicates_extra": 0,
+    "numeric_ranges": {
+      "Latitude": [
+        -45.878799438,
+        69.355796814
+      ],
+      "Longitude": [
+        -159.37109375,
+        178.45010376
+      ],
+      "Avg. Session Duration": [
+        0.0,
+        70134.0
+      ],
+      "Pageviews": [
+        0,
+        570
+      ],
+      "Users": [
+        1,
+        51
+      ]
+    },
+    "date_range": [
+      "2015-08-01",
+      "2016-07-15"
+    ],
+    "pageviews": 174828,
+    "users": 81938,
+    "thursday": 31996
+  },
+  "csv_profile": {
+    "rows": 71892,
+    "nulls": {
+      "City": 2492,
+      "Country": 287,
+      "Date": 0,
+      "Landing Page": 15,
+      "Landing Page (group)": 15,
+      "Latitude": 2499,
+      "Longitude": 2499,
+      "Avg. Session Duration": 0,
+      "Pageviews": 0,
+      "Users": 0
+    },
+    "distinct": {
+      "City": 4679,
+      "Country": 156,
+      "Date": 350,
+      "Landing Page": 565,
+      "Landing Page (group)": 172,
+      "Latitude": 5194,
+      "Longitude": 5207,
+      "Avg. Session Duration": 3859,
+      "Pageviews": 129,
+      "Users": 36
+    },
+    "duplicates_extra": 0,
+    "numeric_ranges": {
+      "Latitude": [
+        -45.878799438,
+        69.355796814
+      ],
+      "Longitude": [
+        -159.37109375,
+        178.45010376
+      ],
+      "Avg. Session Duration": [
+        0.0,
+        70134.0
+      ],
+      "Pageviews": [
+        0,
+        570
+      ],
+      "Users": [
+        1,
+        51
+      ]
+    },
+    "date_range": [
+      "2015-08-01",
+      "2016-07-15"
+    ],
+    "pageviews": 174828,
+    "users": 81938,
+    "thursday": 31996
+  },
+  "after": {
+    "rows": 71892,
+    "nulls": {
+      "City": 2492,
+      "Country": 287,
+      "Date": 0,
+      "Landing Page": 15,
+      "Landing Page (group)": 15,
+      "Latitude": 2493,
+      "Longitude": 2493,
+      "Avg. Session Duration": 0,
+      "Pageviews": 0,
+      "Users": 0
+    },
+    "distinct": {
+      "City": 4679,
+      "Country": 156,
+      "Date": 350,
+      "Landing Page": 565,
+      "Landing Page (group)": 172,
+      "Latitude": 5194,
+      "Longitude": 5207,
+      "Avg. Session Duration": 3859,
+      "Pageviews": 129,
+      "Users": 36
+    },
+    "duplicates_extra": 0,
+    "numeric_ranges": {
+      "Latitude": [
+        -45.878799438,
+        69.355796814
+      ],
+      "Longitude": [
+        -159.37109375,
+        178.45010376
+      ],
+      "Avg. Session Duration": [
+        0.0,
+        70134.0
+      ],
+      "Pageviews": [
+        0,
+        570
+      ],
+      "Users": [
+        1,
+        51
+      ]
+    },
+    "date_range": [
+      "2015-08-01",
+      "2016-07-15"
+    ],
+    "pageviews": 174828,
+    "users": 81938,
+    "thursday": 31996
+  },
+  "issues": {
+    "unknown_city": 2492,
+    "unknown_country": 287,
+    "unknown_page": 15,
+    "unknown_topic": 15,
+    "zero_coordinate_pair": 0,
+    "invalid_coordinate": 0,
+    "missing_coordinate": 2493,
+    "unmapped": 2493,
+    "negative_metric": 0,
+    "users_above_pageviews": 15,
+    "unmapped_pageviews": 5512
+  },
+  "coordinate_review": [
+    {
+      "city": "Amsterdam Airport Schiphol",
+      "country": "Netherlands",
+      "rows": 4,
+      "views": 4,
+      "reference": "https://www.geonames.org/6296680/",
+      "coordinates": [
+        52.287498474,
+        4.752999783
+      ]
+    },
+    {
+      "city": "Cayuga",
+      "country": "Canada",
+      "rows": 2,
+      "views": 10,
+      "reference": "https://geonames.nrcan.gc.ca/search-place-names/unique?id=FDKBT",
+      "coordinates": [
+        42.950401306,
+        -79.855796814
+      ]
+    },
+    {
+      "city": "Villanova",
+      "country": "United States",
+      "rows": 1,
+      "views": 2,
+      "reference": null
+    }
+  ],
+  "unknown_buckets": {
+    "City": {
+      "rows": 2492,
+      "pageviews": 5510,
+      "users": 3213
+    },
+    "Country": {
+      "rows": 287,
+      "pageviews": 747,
+      "users": 558
+    },
+    "Landing Page": {
+      "rows": 15,
+      "pageviews": 0,
+      "users": 15
+    }
+  },
+  "viewed_pages": 565,
+  "normalized_names": 0,
+  "known_pages": 565,
+  "observed_days": 350
+}

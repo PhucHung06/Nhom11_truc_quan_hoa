@@ -16,13 +16,13 @@ Dashboard gồm các câu hỏi nhỏ, mỗi câu do một thành phần trả l
 
 | Câu hỏi | Thành phần trả lời |
 | :--- | :--- |
-| Quy mô truy cập lớn đến đâu? | Ba số lớn: lượt xem trang, người dùng, số bài blog |
+| Quy mô truy cập lớn đến đâu? | Tổng lượt xem, tổng Users và số trang đích được truy cập |
 | Lưu lượng đang tăng hay giảm? | Biểu đồ cột theo ngày và đường xu hướng |
 | Người ta truy cập vào ngày nào trong tuần? | Biểu đồ cột theo thứ |
 | Nội dung nào được quan tâm nhất? | Thanh ngang xếp hạng chủ đề |
 | Khách truy cập đến từ đâu? | Bản đồ điểm |
 
-Dashboard trả lời tốt câu hỏi **"chuyện gì đang xảy ra"**. Nó chưa trả lời được:
+Dashboard gốc trả lời câu hỏi **"chuyện gì đang xảy ra"**. Ba giới hạn của bản gốc gồm:
 - **Như vậy là tốt hay chưa?** Không có mục tiêu hay kỳ trước để so sánh.
 - **Vì sao lại thế?** Các đỉnh đột biến không có chú thích, cũng không có nguồn truy cập.
 - **Nên làm gì tiếp?** Bạn chỉ có thể tự suy ra một phần, ví dụ chủ đề nào đang được quan tâm.
@@ -34,7 +34,35 @@ Dashboard trả lời tốt câu hỏi **"chuyện gì đang xảy ra"**. Nó ch
 | Một màu nhấn trên nền xám | Làm nổi dữ liệu, màu không gây hiểu nhầm |
 | Ít nhãn, dùng tooltip | Giao diện sạch, chi tiết xem khi cần |
 
-> **Phạm vi và dữ liệu:** Nhóm không có dữ liệu gốc của dashboard; báo cáo chỉ nhận xét và chỉnh sửa thiết kế. Các số lấy từ sách gồm: tổng 174,828 lượt xem, 81,938 người dùng, 32 bài, Thứ Năm 31,996, 11 chủ đề, 20 quốc gia và các thành phố có ghi số trong treemap. Các số còn lại trong bản cải tiến (lượt xem theo ngày và theo tuần, các thứ khác, số liệu cùng kỳ năm trước, các điểm trên bản đồ, nhãn ở các đỉnh) là số minh họa để thể hiện thiết kế.
+### Nguồn dữ liệu và kiểm tra toàn kỳ
+
+Nhóm đã thay dữ liệu minh họa bằng bảng `Extract.Extract` trong `federated.hyper`. Bảng có 10 thuộc tính và 350 ngày quan sát liên tục, từ 01/08/2015 đến 15/07/2016. Script Python sử dụng Tableau Hyper API để đọc dữ liệu, xuất CSV và tổng hợp theo ngày cho dashboard. Bản đồ và các bảng xếp hạng sử dụng cùng kỳ với các thẻ KPI.
+
+| Chỉ tiêu | Trước xử lý | Sau xử lý |
+| --- | ---: | ---: |
+| Bản ghi | 71.892 | 71.892 |
+| Dòng trùng hoàn toàn dôi ra | 0 | 0 |
+| Tổng Pageviews | 174.828 | 174.828 |
+| Tổng Users | 81.938 | 81.938 |
+| Lượt xem vào thứ Năm | 31.996 | 31.996 |
+| Trang đích có tên và có lượt xem | 565 | 565 |
+
+CSV giữ đủ 10 cột và mọi dòng, kể cả 15 dòng thiếu trang đích có 0 Pageviews và tổng Users bằng 15. Có 287 dòng thiếu quốc gia (747 lượt) được gộp vào “Không xác định”. Có 2.492 dòng thiếu thành phố (5.510 lượt), được thống kê riêng dưới bảng thành phố. Mẫu số tỷ trọng địa lý vẫn bao gồm những lượt này. Bước kiểm tra xét giá trị hữu hạn, miền ±90°/±180° và cặp (0,0). Extract có 2.499 dòng thiếu tọa độ và không có cặp ngoài miền. [Thống kê trước và sau](data/audit.json).
+
+Trong 7 dòng thiếu tọa độ còn đủ tên và quốc gia, có 6 dòng trùng đúng địa danh đã có một cặp tọa độ nhất quán trong workbook. Đối chiếu Schiphol với GeoNames và Cayuga với cơ sở địa danh Canada cho phép dùng lại điểm đã quan sát trong Hyper cho 4 lượt ở Schiphol và 10 lượt ở Cayuga. Dòng Villanova, United States có 2 lượt, thiếu bang và không có điểm cùng địa danh trong extract để đối chứng. Bản đồ sau xử lý có 169.316 lượt định vị được, còn 2.493 dòng với 5.512 lượt thiếu vị trí. [Schiphol](https://www.geonames.org/6296680/) · [Cayuga](https://geonames.nrcan.gc.ca/search-place-names/unique?id=FDKBT).
+
+### Đối chiếu workbook Tableau
+
+| Thành phần | Quy tắc trong workbook và cách thể hiện trên web |
+| --- | --- |
+| Pageviews Over Time | Tác giả dùng SUM(Pageviews) theo ngày và đường xu hướng tuyến tính. Phần 3 bổ sung tổng theo tuần từ thứ Hai đến Chủ nhật, tính đúng phần tuần nằm trong khoảng lọc. |
+| Weekday | Tác giả nhóm SUM(Pageviews) theo thứ, dùng INDEX() từ 1 đến 7 để gắn tên Monday đến Sunday. Web xác định thứ từ ngày UTC và giữ cùng thứ tự. |
+| Topic Areas | Bộ lọc của worksheet liệt kê 11 nhóm trên 172 nhóm có tên. Web đọc danh sách từ TWB và sắp theo SUM(Pageviews). Trong Tableau, chọn chủ đề kích hoạt hành động lọc lên dashboard, gồm biểu đồ thời gian và thứ. Trong các phần tương tác của nhóm, chọn chủ đề mở danh sách trang đích và lượt xem trong kỳ. |
+| Map | Worksheet giới hạn ngày từ 01/08/2015 đến 15/07/2016, ẩn City NULL và dùng địa lý do Tableau tạo. Web vẽ theo Latitude và Longitude sẵn có trong Hyper. |
+| Thẻ số và biểu đồ địa lý mở rộng | Ba số trên workbook là văn bản định dạng sẵn. Web tính tổng Pageviews, tổng Users và số trang đích phân biệt có lượt xem. Hai biểu đồ quốc gia, thành phố trong phần bình luận của Steve được tính lại từ toàn bộ bản ghi thuộc kỳ. |
+
+Trong toàn kỳ, Sankey có 32.977 lượt trong bảng chủ đề, Hoa Kỳ có 102.060 lượt trong bảng quốc gia. Số 32 bài blog trên hình gốc của sách mô tả chỉ tiêu xuất bản. Dữ liệu Hyper không có ngày đăng hoặc mã người dùng để đếm số người duy nhất. Các hình mang số 13.x trích từ sách. Ảnh trong mục 2 ghi lại thiết kế nhóm trước đợt hiệu chỉnh này. Mục 3 đặt ảnh đó cạnh kết quả hiện tại.
+
 
 ---
 
@@ -51,9 +79,9 @@ Dashboard trả lời tốt câu hỏi **"chuyện gì đang xảy ra"**. Nó ch
 - **Hạn chế:**
   - `[D1]` Các số lớn đứng một mình, không có mốc so sánh.
 - **Cách khắc phục:**
-  - `[D1]` So mỗi số lớn với **cùng kỳ năm trước**, có mũi tên ▲ (tăng) hoặc ▼ (giảm). Ví dụ đang xem 1/8/2015 – 15/7/2016 thì so với 1/8/2014 – 15/7/2015. Khi đổi kỳ xem bằng thanh trượt, số lớn và kỳ đối chiếu tự đổi theo. Chỉ hiển thị % thay đổi, không ghi số liệu cụ thể của cùng kỳ để giữ thẻ gọn. So cùng kỳ năm trước giúp loại bỏ yếu tố mùa vụ (ví dụ kỳ nghỉ lễ cuối năm).
+  - `[D1]` Khi đổi kỳ, cả ba thẻ tính lại và so với khoảng liền trước dài bằng kỳ chọn. Mũi tên và phần trăm xuất hiện khi hai kỳ đủ ngày và mẫu số dương. Kỳ bằng nhau hiển thị = 0%. Dòng chú thích nêu ngày đầu và cuối kỳ so sánh kể cả khi dữ liệu thiếu.
 
-![Bản cải tiến D1: số lớn so với cùng kỳ năm trước](img/p3_kpi.png)
+![Bản cải tiến D1: KPI tính từ Hyper](img/p3_kpi.png)
 
 ### Hình 13.1: Cột theo ngày, đường xu hướng và cột theo thứ
 
@@ -65,12 +93,12 @@ Dashboard trả lời tốt câu hỏi **"chuyện gì đang xảy ra"**. Nó ch
   - `[1b]` Chỉ có một mốc 1K nên khó đọc giá trị của từng thời điểm.
   - `[1c]` Đỉnh đột biến không được chú thích.
 - **Cách khắc phục:**
-  - `[1a]` Chỉ giữ đường xu hướng và biểu đồ đường theo tuần, bỏ chế độ xem theo ngày; thêm thanh trượt chọn kỳ xem. *Đánh đổi:* gộp theo tuần làm mờ những đỉnh chỉ kéo dài một ngày; nhóm chấp nhận vì mục đích của biểu đồ là thể hiện xu hướng.
+  - `[1a]` Cho phép chuyển giữa tổng theo ngày và tổng theo tuần. Thanh trượt áp dụng cho cả ba chế độ xem.
   - `[1b]` Bỏ trục tung. Mỗi tuần là một chấm đỏ, di chuột vào để xem số lượt (cùng cách với biểu đồ theo thứ); ghi nhãn cố định cho tuần cao nhất và thấp nhất để vẫn đọc được khi in.
-  - `[1c]` Chú thích ngắn ngay tại các đỉnh lớn, nếu biết nguyên nhân.
+  - `[1c]` Đánh dấu tối đa ba cực đại lân cận cao nhất vượt Q3 + 1,5 × (Q3 − Q1). Tứ phân vị nội suy theo thứ hạng của chuỗi đang xem, cần ít nhất bốn điểm so sánh được. Khi xem tuần, chỉ xét tuần đủ bảy ngày để tìm đỉnh; đường xu hướng vẫn dùng tổng thực tế của mọi tuần. Bên dưới biểu đồ ghi ngày, lượt và chủ đề dẫn đầu trong 11 nhóm của workbook ngay tại đỉnh. Dữ liệu mô tả mức đóng góp, chưa xác định được nguyên nhân.
 - **Bản cải tiến (`[D1]`, `[1a–1c]`, `[2a–2b]`, `[6a–6b]`):**
 
-![Bản cải tiến: số lớn so với cùng kỳ, cột theo thứ và biểu đồ đường theo tuần có thanh trượt](img/p3_thoi_gian_thu.png)
+![Bản cải tiến: KPI, cột theo thứ và biểu đồ đường theo tuần có thanh trượt](img/p3_thoi_gian_thu.png)
 
 ### Hình 13.2: Tooltip
 
@@ -150,7 +178,7 @@ Dashboard trả lời tốt câu hỏi **"chuyện gì đang xảy ra"**. Nó ch
 - **Cách khắc phục:**
   - `[7a]` Hiện top 10, gộp phần còn lại và cho phép mở rộng.
   - `[7b]` Đặt tiêu đề đầy đủ, ví dụ “Lượt xem trang theo quốc gia”.
-- **Bản cải tiến (`[7a, 7b]` — Top 10 quốc gia kèm nút mở rộng 21 nước, tiêu đề rõ đại lượng):**
+- **Bản cải tiến (`[7a, 7b]` — Top 10 quốc gia kèm nút mở rộng toàn bộ danh sách trong kỳ, tiêu đề rõ đại lượng):**
 
 ![Bản cải tiến: Quốc gia Top 10 và Thành phố Top 10](img/p3_quocgia_thanhpho.png)
 
@@ -179,7 +207,11 @@ Dashboard trả lời tốt câu hỏi **"chuyện gì đang xảy ra"**. Nó ch
 
 ### Sau khi sửa (Bản cải tiến của Nhóm — [dashboard_phan_tich_web.html](dashboard_phan_tich_web.html))
 
-![Dashboard sau khi sửa](img/p3_tong_quan.png)
+Ảnh tham chiếu trước đợt hiệu chỉnh dữ liệu và ảnh chụp lại sau hiệu chỉnh có cùng bố cục. Hàng đầu bố trí KPI cạnh biểu đồ theo thứ và chuỗi thời gian, hàng hai gồm chủ đề và bản đồ, hàng cuối gồm quốc gia và thành phố. Các thay đổi thấy được là nút Trung bình/ngày, chú thích kỳ so sánh, đỉnh và tuần thiếu ngày, cùng độ lớn các điểm theo diện tích.
+
+[Ảnh tham chiếu của nhóm](img/p3_tong_quan.png) · [Toàn cảnh sau hiệu chỉnh](img/p3_toan_ky.png)
+
+![KPI quý I và chú thích đỉnh theo ngày sau hiệu chỉnh](img/p3_doi_chieu_q1.png)
 
 ---
 
@@ -191,3 +223,17 @@ Dashboard trả lời tốt câu hỏi **"chuyện gì đang xảy ra"**. Nó ch
 4. Dùng màu để nhấn điều cần chú ý.
 5. Bỏ chi tiết thừa nhưng giữ đủ mốc để đọc đúng.
 6. Dùng tương tác để bổ sung, không giấu thông tin thiết yếu.
+
+## 5. Kết quả kiểm thử
+
+Chrome 159 và Edge 159 đều vượt qua bài kiểm thử giao diện so với CSV trên toàn kỳ, quý I/2016, 3 tháng cuối, 6 tháng cuối và từng ngày ở hai biên. Quý I/2016 có 46.018 lượt xem, tổng Users 22.216 và 153 trang đích. Kỳ 02/10–31/12/2015 lần lượt có 38.761, 16.668 và 124, nên ba mức tăng là 18,7%, 33,3% và 23,4%. Toàn kỳ hiển thị trạng thái thiếu kỳ trước.
+
+Đã kiểm tra chuỗi ngày và tuần, số ngày trong tooltip, trung bình theo thứ, chủ đề tại đỉnh, Top N và phần còn lại, chi tiết trang đích, xếp hạng địa lý, treemap, tìm kiếm, thu phóng, diện tích bong bóng, mật độ và chế độ không màu. Phép chia trung bình dùng số ngày của từng thứ trong kỳ. Các thứ vắng mặt có nhãn “—”. [Bài kiểm thử](tests/check_dashboard.py) · [Hướng dẫn chạy lại](README.md).
+
+## 6. Nguồn bổ sung và giới hạn
+
+Trang tải chính thức của sách cung cấp workbook Chapter 13. Bài tổng kết năm 2016 của tác giả công bố các số tổng cấp năm. Trong những nguồn công khai đã kiểm tra, chưa tìm thấy chuỗi Pageviews, Users và Landing Page theo ngày của kỳ trước 01/08/2015 để ghép tương thích. [Workbook của sách](https://www.bigbookofdashboards.com/dashboards.html) · [Tổng kết năm của tác giả](https://www.dataplusscience.com/2016Review.html).
+
+Website có danh mục bài viết. Khi chạy bộ thu thập, robots.txt trả HTTP 500 nên script dừng trước yêu cầu tải bài. Mẫu bàn giao đối chiếu từ trang tác giả đã được lập chỉ mục. Trong 565 URL đích có lượt xem, 23 URL gốc ghép với 10 bài sau khi chuẩn hóa đường dẫn, 40 URL thuộc các trang chức năng đã nhận diện, 502 URL chưa phân loại. URL có tham số có thể cùng chỉ một bài. Mẫu 10 bài được chọn từ các trang đích để kiểm tra nên tỷ lệ ghép 10/10 chỉ áp dụng cho mẫu này. Độ phủ trên toàn bộ URL đích là 23/565 (4,1%). [Danh mục của tác giả](https://www.dataplusscience.com/insights.html) · [Kết quả cho từng URL](data/blog_matches.json).
+
+Trong 10 bài đã ghép, 7 có ngày phù hợp (70%). Với Sankey Polygon, dòng ngày đầu bài và ngày ghi “posted” trùng nhau; sáu bài khác chỉ có bằng chứng ngày ở tiêu đề trong mẫu đối chiếu. Hai bài Jitter và Map Control có ngày ở đầu bài khác ngày ghi “posted”. Bài More Custom Map Tips ghi 08/05/2016, trong khi extract đã ghi lượt vào 07/05/2016. Ba trường hợp này giữ cả bằng chứng và ngày xuất bản bỏ trống. KPI vẫn là số trang đích có lượt xem. Dữ liệu truy cập cũng không thể chứng minh đã liệt kê đủ các bài xuất bản nhưng chưa có lượt truy cập. [Bảng ngày và nguồn](data/blog_review.csv) · [Sankey Polygon](https://dataplusscience.com/SankeyPolygon.html) · [Map Control](https://www.dataplusscience.com/MapControlTips.html).
