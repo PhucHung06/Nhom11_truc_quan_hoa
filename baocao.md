@@ -93,7 +93,7 @@ Trong toàn kỳ, Sankey có 32.977 lượt trong bảng chủ đề, Hoa Kỳ c
   - `[1b]` Chỉ có một mốc 1K nên khó đọc giá trị của từng thời điểm.
   - `[1c]` Đỉnh đột biến không được chú thích.
 - **Cách khắc phục:**
-  - `[1a]` Cho phép chuyển giữa tổng theo ngày và tổng theo tuần. Thanh trượt áp dụng cho cả ba chế độ xem.
+  - `[1a]` Cho phép chuyển giữa tổng theo ngày và tổng theo tuần. Thanh trượt điều chỉnh khoảng phân tích trong phần 3.
   - `[1b]` Bỏ trục tung. Mỗi tuần là một chấm đỏ, di chuột vào để xem số lượt (cùng cách với biểu đồ theo thứ); ghi nhãn cố định cho tuần cao nhất và thấp nhất để vẫn đọc được khi in.
   - `[1c]` Đánh dấu tối đa ba cực đại lân cận cao nhất vượt Q3 + 1,5 × (Q3 − Q1). Tứ phân vị nội suy theo thứ hạng của chuỗi đang xem, cần ít nhất bốn điểm so sánh được. Khi xem tuần, chỉ xét tuần đủ bảy ngày để tìm đỉnh; đường xu hướng vẫn dùng tổng thực tế của mọi tuần. Bên dưới biểu đồ ghi ngày, lượt và chủ đề dẫn đầu trong 11 nhóm của workbook ngay tại đỉnh. Dữ liệu mô tả mức đóng góp, chưa xác định được nguyên nhân.
 - **Bản cải tiến (`[D1]`, `[1a–1c]`, `[2a–2b]`, `[6a–6b]`):**
@@ -213,6 +213,30 @@ Trong toàn kỳ, Sankey có 32.977 lượt trong bảng chủ đề, Hoa Kỳ c
 
 ![KPI quý I và chú thích đỉnh theo ngày sau hiệu chỉnh](img/p3_doi_chieu_q1.png)
 
+### Lọc chéo từ biểu đồ đến trang đích
+
+Trong quý I/2016, người xem có thể nhấn **United States**, **Sankey**, rồi cột **T5** để trả lời câu hỏi “Độc giả tại Hoa Kỳ xem những trang Sankey nào vào thứ Năm?”. Với cùng khoảng ngày, KPI, bảng thành phố, bản đồ và danh sách URL thu hẹp qua từng lựa chọn.
+
+| Phạm vi trong quý I/2016 | Lượt xem | Tổng Users | Trang đích có lượt xem |
+| --- | ---: | ---: | ---: |
+| Mọi bản ghi | 46.018 | 22.216 | 153 |
+| Hoa Kỳ và Sankey | 4.171 | 1.925 | 6 |
+| Hoa Kỳ, Sankey và thứ Năm | 822 | 382 | 6 |
+
+![Ba điều kiện lọc ở quý I, KPI và các URL Sankey tương ứng](img/p3_loc_cheo.png)
+
+Trước đây, JSON tách số lượt theo vị trí và theo nội dung thành hai bảng tổng theo ngày. Hai bảng đó thiếu khóa để xác định trang nào được xem ở từng thành phố. JSON mới lưu mỗi tổ hợp ngày, vị trí và nội dung cùng hai số đo Pageviews và Users. Mảng chỉ số trỏ đến danh mục dùng chung giúp gói 71.892 bản ghi vào 1.196.922 byte. Trình duyệt tái sử dụng chuỗi đã lọc khi đổi khoảng ngày. Tổng Users cộng theo dòng. KPI trang đích đếm các URL gốc phân biệt có lượt xem dương.
+
+Mỗi thẻ lọc ở đầu phần 3 đại diện cho một điều kiện. Bỏ thẻ **Thứ Năm** sẽ mở rộng phân tích ra các ngày khác trong tuần và giữ lựa chọn Hoa Kỳ, Sankey. Cặp tên thành phố và quốc gia phân biệt London ở Canada với London ở Anh. Quốc gia thiếu tên có mục “Không xác định”. Lượt thiếu tên thành phố hoặc tọa độ vẫn góp vào KPI khi thỏa các điều kiện đang chọn. Hai kỳ dùng cùng bộ lọc, và khi lọc theo thứ, thẻ KPI ghi số ngày tương ứng của từng kỳ để đọc phần trăm trong bối cảnh.
+
+### MA7 trên chuỗi đã lọc
+
+Với cùng lựa chọn Hoa Kỳ và Sankey, ngày 15/02/2016 có **23 lượt xem**. Từ ngày 09 đến 15/02, số lượt lần lượt là 55, 39, 69, 63, 4, 21 và 23. MA7 ngày 15/02 bằng **274 ÷ 7 ≈ 39,1 lượt/ngày**. Đường nét chấm cho thấy mức trung bình ngắn hạn qua nhịp ngày thường và cuối tuần. Đường hồi quy nét đứt mô tả xu hướng tuyến tính trên cả khoảng đang xem. Hai ô chọn cho phép đọc từng đường cùng với số lượt thực tế.
+
+![Lượt xem ngày, MA7 và hồi quy cho Sankey tại Hoa Kỳ trong quý I](img/p3_ma7.png)
+
+Cửa sổ MA7 kết thúc tại ngày đọc và có thể lấy sáu ngày lịch sử trước đầu kỳ hiển thị. Một ngày đã quan sát với tổng lượt khớp bằng 0 đóng góp số 0. Nếu nguồn thiếu hẳn một ngày, mọi cửa sổ đi qua ngày đó đều thiếu kết quả. Sáu ngày đầu của extract cũng chưa có MA7. Khi chọn một thứ, chuỗi chỉ còn các ngày cách nhau một tuần, nên dashboard ẩn MA7 và ghi lý do. MA7 chỉ xuất hiện ở chế độ Ngày.
+
 ---
 
 ## 4. Kết luận: Nguyên tắc thiết kế tối ưu rút ra
@@ -225,6 +249,8 @@ Trong toàn kỳ, Sankey có 32.977 lượt trong bảng chủ đề, Hoa Kỳ c
 6. Dùng tương tác để bổ sung, không giấu thông tin thiết yếu.
 
 ## 5. Kết quả kiểm thử
+
+Phép đối chiếu cho lọc chéo đọc lại CSV độc lập và kiểm tra hai kỳ, số lượt theo ngày/tuần/thứ, nhóm chủ đề, từng URL, thành phố, tọa độ và lượt thiếu vị trí. Các lần nhấn trên bảng, treemap, bong bóng và biểu đồ thời gian kiểm tra cả trạng thái hiển thị lẫn số liệu. Kiểm thử MA7 so sánh từng điểm với tổng bảy ngày từ CSV và bỏ một ngày có thật khỏi bản sao trong bộ nhớ để kiểm tra chỗ ngắt. Bài kiểm thử cũng kiểm tra hai đường bật/tắt độc lập, trạng thái rỗng, xóa từng thẻ, đặt lại, hai chế độ đối chiếu và bố cục màn hình rộng 390 px.
 
 Chrome 159 và Edge 159 đều vượt qua bài kiểm thử giao diện so với CSV trên toàn kỳ, quý I/2016, 3 tháng cuối, 6 tháng cuối và từng ngày ở hai biên. Quý I/2016 có 46.018 lượt xem, tổng Users 22.216 và 153 trang đích. Kỳ 02/10–31/12/2015 lần lượt có 38.761, 16.668 và 124, nên ba mức tăng là 18,7%, 33,3% và 23,4%. Toàn kỳ hiển thị trạng thái thiếu kỳ trước.
 

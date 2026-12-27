@@ -63,6 +63,17 @@
       visibility: hidden;
     }
     #density-legend[hidden] { display: none; }
+    #view-part3 { --ma-line: #a5f3fc; }
+    html.mono #view-part3 { --ma-line: #334155; }
+    #view-part3 .lg\:col-span-9, #view-part3 .lg\:col-span-7 { min-width: 0; }
+    [data-filter] { cursor: pointer; }
+    div[data-filter]:hover, div[data-filter][aria-pressed="true"] { outline: 1px solid var(--accent); border-radius: 3px; }
+    svg [aria-pressed="true"] > rect, svg circle[aria-pressed="true"] { stroke: var(--text-main); stroke-width: 2px; }
+    #p3-chips button { border: 1px solid var(--accent); border-radius: 4px; padding: .2rem .5rem; }
+    #p3-reset:disabled { opacity: .55; }
+    .line-key { display: inline-block; width: 1.6rem; vertical-align: middle; border-top: 2px solid var(--accent); }
+    .line-key.trend { border-top: 2px dashed var(--trend-line); }
+    .line-key.ma { border-top: 3px dotted var(--ma-line); }
     svg text {
       font-size: 12px;
       user-select: none;
@@ -299,6 +310,14 @@
 
       <!-- PART 3: Group Improvements from baocao.md ([D1] -> [8c]) -->
       <div id="view-part3" class="hidden space-y-7">
+        <div class="space-y-2 text-xs border-b pb-3" style="border-color:var(--grid-line)">
+          <div class="flex flex-wrap items-center gap-2">
+            <strong>Bộ lọc đang áp dụng</strong>
+            <div id="p3-chips" class="flex flex-wrap items-center gap-2" aria-live="polite"></div>
+            <button id="p3-reset" class="underline" onclick="resetP3Filters()">Đặt lại tất cả</button>
+          </div>
+          <p id="p3-empty" role="status" hidden>Không có dữ liệu phù hợp. Hãy bỏ một điều kiện hoặc mở rộng khoảng ngày.</p>
+        </div>
         <!-- Row 1: KPIs [D1] + DOW [2a,2b,6a,6b] + Time Series [1a,1b,1c,5a] -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- KPI và kỳ so sánh [D1] -->
@@ -340,6 +359,12 @@
                 <div id="ts-tooltip-p3"
                   class="tooltip-box opacity-0 absolute z-30 bg-white text-slate-900 px-3 py-1.5 rounded-sm shadow-lg border border-slate-300 text-xs whitespace-nowrap">
                 </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-xs">
+                <span><i class="line-key"></i> Lượt xem</span>
+                <label><input id="p3-trend" type="checkbox" checked onchange="renderTimeSeriesP3()"> <i class="line-key trend"></i> Hồi quy tuyến tính</label>
+                <label id="p3-ma-control"><input id="p3-ma" type="checkbox" checked onchange="renderTimeSeriesP3()"> <i class="line-key ma"></i> MA7 (7 ngày)</label>
+                <span id="p3-ma-note"></span>
               </div>
               <div id="series-notes" class="text-xs" style="color:var(--text-muted)"></div>
               <!-- Interactive Time-Range Slider -->

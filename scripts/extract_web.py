@@ -1,4 +1,5 @@
 """Export the Chapter 13 Hyper extract and build the static dashboard dataset."""
+import argparse
 import csv
 import hashlib
 import json
@@ -11,8 +12,6 @@ from collections import Counter
 from contextlib import ExitStack
 from datetime import date
 from pathlib import Path
-
-from tableauhyperapi import Connection, HyperProcess, TableName, Telemetry
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKBOOK = ROOT / "CH13_Web_Analytics_v2/CH13_Web_Analytics.twb"
@@ -89,18 +88,18 @@ def resolve_locations(rows):
 
 
 def build(rows, topics):
-    locations, pages, groups = {}, {}, {}
+    locations, pages, groups, content = {}, {}, {}, {}
     days = {}
     quality = Counter()
     for city, country, day, page, group, lat, lon, duration, views, users in rows:
-        slot = days.setdefault(day, [0, 0, Counter(), Counter()])
-        slot[0] += views or 0
-        slot[1] += users or 0
+        slot = days.setdefault(day, {})
         location = dictionary_id(locations, (city, country, lat, lon))
-        slot[2][location] += views or 0
         page_id = dictionary_id(pages, page)
         group_id = dictionary_id(groups, group)
-        slot[3][page_id, group_id] += views or 0
+        entry = dictionary_id(content, (page_id, group_id))
+        measures = slot.setdefault((location, entry), [0, 0])
+        measures[0] += views or 0
+        measures[1] += users or 0
         for issue, flag in {
             "unknown_city": not known(city), "unknown_country": not known(country),
             "unknown_page": not known(page), "unknown_topic": not known(group),
@@ -119,20 +118,46 @@ def build(rows, topics):
         if not valid_point(city,lat,lon):
             quality["unmapped_pageviews"] += views or 0
     packed_days = []
-    for day, (views,users,geo,content) in sorted(days.items()):
-        packed_days.append([day,views,users,sorted(geo.items()),
-                            [[p,g,v] for (p,g),v in sorted(content.items())]])
+    for day, cells in sorted(days.items()):
+        facts = []
+        for (location, entry), (views, users) in sorted(cells.items()):
+            facts.extend((location, entry, views, users))
+        packed_days.append([day, facts])
     return dict(locations=list(locations), pages=list(pages), groups=list(groups),
-                topics=topics, days=packed_days), quality
+                content=list(content), topics=topics, days=packed_days), quality
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--from-csv", action="store_true", help="Rebuild only analytics.json from the existing CSV")
+    args = parser.parse_args()
     workbook = ET.parse(WORKBOOK)
     source = WORKBOOK.parent / workbook.find(".//extract/connection").get("dbname")
     members = workbook.findall(".//worksheet[@name='Topic Areas']//filter/groupfilter/groupfilter[@function='member']")
     topics = [json.loads(m.get("member")) for m in members]
     if not topics:
         raise ValueError("Missing Topic Areas filter")
+    if args.from_csv:
+        with (ROOT / "data/web_analytics.csv").open(encoding="utf-8-sig", newline="") as f:
+            reader = csv.reader(f)
+            if next(reader) != COLUMNS:
+                raise ValueError("Unexpected CSV columns")
+            rows = [(clean_name(city or None), clean_name(country or None), day, page or None, group or None,
+                     float(lat) if lat else None, float(lon) if lon else None, float(duration) if duration else None,
+                     int(views) if views else None, int(users) if users else None)
+                    for city, country, day, page, group, lat, lon, duration, views, users in reader]
+        mapped, _ = resolve_locations(rows)
+        payload, _ = build(mapped, topics)
+        target = ROOT / "data/analytics.json"
+        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as temp:
+            staged = Path(temp.name)
+        try:
+            staged.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+            staged.replace(target)
+        finally:
+            staged.unlink(missing_ok=True)
+        return
+    from tableauhyperapi import Connection, HyperProcess, TableName, Telemetry
     with tempfile.TemporaryDirectory() as tmp:
         # Hyper may create sidecar files. Open a private copy of the workbook extract.
         copy = Path(tmp) / source.name

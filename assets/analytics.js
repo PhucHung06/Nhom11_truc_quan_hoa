@@ -9,6 +9,40 @@ const Analytics = (() => {
   const ranked = map => sort(Array.from(map, ([name, views]) => ({name, views})));
   const weekday = ms => (new Date(ms).getUTCDay() + 6) % 7;
   const labels = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật'];
+  const cityKey = (city, country) => JSON.stringify([city, country]);
+
+  // Prepare once per dimension selection. Range changes reuse these observations,
+  // including the six days of history that can precede the left slider thumb.
+  function prepare(source, filters = {}) {
+    const places = source.locations.map(([city, country]) =>
+      (filters.country == null || filters.country === name(country)) &&
+      (filters.city == null || filters.city === cityKey(city, name(country))));
+    const entries = source.content.map(([, g]) => filters.topic == null || filters.topic === source.groups[g]);
+    const restrict = filters.country != null || filters.city != null || filters.topic != null;
+    const days = source.days.map(([iso, raw]) => {
+      const ms = Date.parse(iso), dow = weekday(ms);
+      const eligible = filters.dow == null || filters.dow === dow;
+      const facts = eligible && !restrict ? raw : [];
+      let val = 0, users = 0;
+      if (eligible) for (let i = 0; i < raw.length; i += 4) {
+        const loc = raw[i], entry = raw[i+1];
+        if (restrict && (!places[loc] || !entries[entry])) continue;
+        val += raw[i+2];
+        users += raw[i+3];
+        if (restrict) facts.push(loc, entry, raw[i+2], raw[i+3]);
+      }
+      return {iso, ms, dow, date: shortDate.format(ms), eligible, facts, val, users, ma7: null};
+    });
+    if (filters.dow == null) {
+      let sum = 0;
+      days.forEach((day, i) => {
+        sum += day.val;
+        if (i >= 7) sum -= days[i-7].val;
+        if (i >= 6 && day.ms - days[i-6].ms === 6 * dayMs) day.ma7 = sum / 7;
+      });
+    }
+    return {...source, days};
+  }
 
   function summarize(data, start, end) {
     const pages = new Set(), locations = new Map(), countries = new Map(), cityGroups = new Map();
@@ -16,16 +50,21 @@ const Analytics = (() => {
     const dow = labels.map((full, i) => ({label: i === 6 ? 'CN' : 'T' + (i + 2), full, views: 0, count: 0}));
     const daily = [], points = [], cities = [];
     let views = 0, users = 0, unmapped = 0, unknownCity = 0, unknownPage = 0;
-    for (const [iso, dayViews, dayUsers, geo, content] of data.days.slice(start, end + 1)) {
-      const ms = Date.parse(iso);
+    let hasMatches = false;
+    for (let i = start; i <= end; i++) {
+      const {iso, ms, dow: index, date, eligible, facts, val, users: dayUsers, ma7} = data.days[i];
+      if (!eligible) continue;
       const topicViews = new Map();
-      daily.push({iso, ms, date: shortDate.format(ms), val: dayViews, topicViews});
-      views += dayViews;
+      daily.push({iso, ms, date, val, ma7, topicViews});
+      views += val;
       users += dayUsers;
-      dow[weekday(ms)].views += dayViews;
-      dow[weekday(ms)].count++;
-      for (const [id, count] of geo) add(locations, id, count);
-      for (const [p, g, count] of content) {
+      dow[index].views += val;
+      dow[index].count++;
+      if (facts.length) hasMatches = true;
+      for (let j = 0; j < facts.length; j += 4) {
+        const [p, g] = data.content[facts[j+1]];
+        const count = facts[j+2];
+        add(locations, facts[j], count);
         if (unknown(data.pages[p])) unknownPage += count;
         else if (count > 0) pages.add(p);
         const entries = groups.get(data.groups[g]);
@@ -55,17 +94,17 @@ const Analytics = (() => {
       const articles = ranked(group);
       if (articles.length) topics.push({name, articles, views: articles.reduce((sum, a) => sum + a.views, 0)});
     }
-    return {views, users, pageCount: pages.size, daily, dow, topics: sort(topics), countries: ranked(countries),
+    return {views, users, hasMatches, pageCount: pages.size, daily, dow, topics: sort(topics), countries: ranked(countries),
       cities: sort(cities), points: sort(points), unmapped, unknownCity, unknownPage};
   }
 
   function previousPeriod(data, start, end) {
-    const first = Date.parse(data.days[start][0]);
-    const days = 1 + (Date.parse(data.days[end][0]) - first) / dayMs;
+    const first = data.days[start].ms;
+    const days = 1 + (data.days[end].ms - first) / dayMs;
     const from = first - days * dayMs, to = first - dayMs;
     const offset = start - days;
     const complete = end - start + 1 === days && offset >= 0 &&
-      Date.parse(data.days[offset][0]) === from && Date.parse(data.days[start-1][0]) === to;
+      data.days[offset].ms === from && data.days[start-1].ms === to;
     return {from, to, summary: complete ? summarize(data, offset, start-1) : null};
   }
 
@@ -122,5 +161,5 @@ const Analytics = (() => {
     const rest = rows.slice(n);
     return [...rows.slice(0, n), {name: 'Còn lại (' + rest.length + ')', views: rest.reduce((s,r) => s+r.views,0)}];
   }
-  return {summarize, previousPeriod, weekly, peaks, trend, topWithRest};
+  return {prepare, cityKey, labels, summarize, previousPeriod, weekly, peaks, trend, topWithRest};
 })();

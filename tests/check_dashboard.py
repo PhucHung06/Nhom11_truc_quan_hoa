@@ -17,9 +17,26 @@ FIELDS = ["City", "Country", "Date", "Landing Page", "Landing Page (group)", "La
           "Longitude", "Avg. Session Duration", "Pageviews", "Users"]
 
 
-def oracle(rows, start, end, topics):
-    selected = [r for r in rows if start <= r["Date"] <= end]
+def oracle(rows, start, end, topics, *, country=None, city=None, topic=None, weekday=None):
+    selected = []
     days, weeks, dow, countries, cities, groups, points = (Counter() for _ in range(7))
+    articles = Counter()
+    for r in rows:
+        if not start <= r["Date"] <= end:
+            continue
+        day = date.fromisoformat(r["Date"])
+        if weekday is not None and weekday != day.weekday():
+            continue
+        days.setdefault(r["Date"], 0)
+        weeks.setdefault(day - timedelta(days=day.weekday()), 0)
+        place = r["Country"] or "Không xác định"
+        if country is not None and place != country:
+            continue
+        if city is not None and (r["City"], place) != city:
+            continue
+        if topic is not None and r["Landing Page (group)"] != topic:
+            continue
+        selected.append(r)
     pages, users, unmapped = set(), 0, 0
     for r in selected:
         d = date.fromisoformat(r["Date"])
@@ -44,10 +61,12 @@ def oracle(rows, start, end, topics):
             pages.add(r["Landing Page"])
         if r["Landing Page (group)"] in topics:
             groups[r["Landing Page (group)"]] += views
+            articles[r["Landing Page (group)"], r["Landing Page"] or "Không xác định"] += views
     return dict(kpi=[sum(days.values()),users,len(pages)], daily=[days[k] for k in sorted(days)],
                 weeks=[weeks[k] for k in sorted(weeks)], dow=[dow[k] for k in range(7)],
                 countries=dict(countries), cities=sorted([*k,v] for k,v in cities.items()),
-                points=sorted([*k,v] for k,v in points.items()), groups=dict(groups), unmapped=unmapped)
+                points=sorted([*k,v] for k,v in points.items()), groups=dict(groups), unmapped=unmapped,
+                articles=sorted([*k,v] for k,v in articles.items()), hasMatches=bool(selected))
 
 
 def run(page, url):
@@ -69,18 +88,22 @@ def run(page, url):
     assert page.locator("#view-part2").is_hidden()
     page.click("#btn-part3")
 
-    def compare(start,end):
-        expected=oracle(rows,start,end,groups)
+    def compare(start,end, **filters):
+        expected=oracle(rows,start,end,groups, **filters)
         actual=page.evaluate("""() => ({kpi:[period.views,period.users,period.pageCount], daily:period.daily.map(d=>d.val),
-          weeks:p3TsPoints.map(d=>d.val), dow:p3DowGeom.bars.map(d=>d.views),
+          weeks:Analytics.weekly(period.daily).map(d=>d.val), dow:p3DowGeom.bars.map(d=>d.views),
           countries:Object.fromEntries(period.countries.map(d=>[d.name,d.views])),
           cities:period.cities.map(d=>[d.name,d.country,d.views]),
           points:period.points.map(d=>[d.name,d.country,d.lat,d.lon,d.views]),
-          groups:Object.fromEntries(period.topics.map(d=>[d.name,d.views])), unmapped:period.unmapped})""")
-        for k in ["cities","points"]:
+          groups:Object.fromEntries(period.topics.map(d=>[d.name,d.views])), unmapped:period.unmapped,
+          articles:period.topics.flatMap(t=>t.articles.map(a=>[t.name,a.name,a.views])), hasMatches:period.hasMatches})""")
+        for k in ["cities","points","articles"]:
             actual[k].sort()
         for k in expected:
-            assert actual[k]==expected[k], (start,end,k)
+            assert actual[k]==expected[k], (start,end,filters,k)
+        granularity = page.evaluate("state.p3Granularity")
+        assert page.evaluate("p3TsPoints.map(p=>p.val)") == expected["weeks" if granularity == "weekly" else "daily"]
+        assert page.locator("#p3-empty").is_visible() == (not expected["hasMatches"])
         values=page.locator("#kpi-p3 .tabular-nums").all_text_contents()
         assert [int(v.replace(".","")) for v in values]==expected["kpi"]
         first, last = date.fromisoformat(start), date.fromisoformat(end)
@@ -92,8 +115,16 @@ def run(page, url):
         if previous_start < date(2015,8,1):
             assert "Chưa đủ dữ liệu" in text and "▲" not in text and "▼" not in text
         else:
-            base = oracle(rows, previous_start.isoformat(), previous_end.isoformat(), groups)["kpi"]
+            prior = oracle(rows, previous_start.isoformat(), previous_end.isoformat(), groups, **filters)
+            base = prior["kpi"]
+            assert page.evaluate("[comparison.summary.views, comparison.summary.users, comparison.summary.pageCount]") == base
             for i,(cur,prev) in enumerate(zip(expected["kpi"],base)):
+                if not expected["daily"] or not prior["daily"]:
+                    assert "%" not in page.locator("#kpi-p3 > div").nth(i).inner_text()
+                    continue
+                if prev == 0:
+                    assert "Kỳ trước bằng 0" in page.locator("#kpi-p3 > div").nth(i).inner_text()
+                    continue
                 change = 100*(cur-prev)/prev
                 pct = f"{abs(change):.1f}".removesuffix(".0").replace(".",",")
                 sign = "▲" if change > 0 else "▼" if change < 0 else "="
@@ -133,19 +164,20 @@ def run(page, url):
         top = max(contributions, key=contributions.get)
         assert top in page.inner_text("#series-notes")
     if out:
-        page.locator("#view-part3 > div").first.screenshot(path=Path(out)/"p3_doi_chieu_q1.png")
+        page.locator("#kpi-p3").locator("..").screenshot(path=Path(out)/"p3_doi_chieu_q1.png")
     page.locator("#ts-chart-p3 rect.cursor-crosshair").hover()
     assert "Ngày" in page.locator("#ts-tooltip-p3").inner_text()
     page.click("#p3-ts-weekly")
     for n in [10,11,5]:
         page.click(f"#p3-top-{n}")
-        assert page.locator("#topics-chart-p3 [onclick]").count()==min(n,len(quarter["groups"]))
+        assert page.locator("#topics-chart-p3 [data-filter]").count()==min(n,len(quarter["groups"]))
         remainder = sum(sorted(quarter["groups"].values(),reverse=True)[n:])
         if remainder:
             assert f"{remainder:,}".replace(",",".") in page.locator("#topics-chart-p3 > div").last.inner_text()
-    page.locator("#topics-chart-p3 [onclick]").first.click()
+    page.locator("#topics-chart-p3 [data-filter]").first.click()
     assert page.locator("#topic-detail-p3 li").count()>0
     assert "2014-11-19" in page.inner_text("#topic-detail-p3")
+    page.click("#p3-chips [data-clear=topic]")
     page.click("#p3-country-btn")
     assert page.locator("#country-chart-p3 > div").count()==len(quarter["countries"])
     page.click("#p3-city-treemap")
@@ -178,8 +210,8 @@ def run(page, url):
     page.locator("#topics-chart-p2 [onclick]").first.click()
     assert page.locator("#topic-detail li").count()>0
     page.click("#btn-part1")
-    assert int(page.inner_text("#kpi-views").replace(".",""))==quarter["kpi"][0]
-    assert page.locator("#ts-chart rect").count()==len(quarter["daily"])
+    assert int(page.inner_text("#kpi-views").replace(".",""))==full["kpi"][0]
+    assert page.locator("#ts-chart rect").count()==len(full["daily"])
     page.fill("#city-search","'s-Hertogenbosch")
     assert page.locator("#world-svg circle").count()>0
     page.locator("#world-svg circle").first.dispatch_event("mousemove",{"clientX":200,"clientY":200})
@@ -197,8 +229,137 @@ def run(page, url):
     page.locator("#p3-range-end").fill("0")
     compare("2015-08-01","2015-08-01")
     page.click("#p3-rng-all")
+    start, end = "2016-01-01", "2016-03-31"
+    page.click("#p3-rng-q1")
+    page.click("#p3-ts-daily")
+
+    def check_ma(start, end, **filters):
+        # Include history before the slider. Absent dates have no dictionary key.
+        first = date.fromisoformat(start)
+        window = (first - timedelta(days=6)).isoformat()
+        totals = {}
+        for r in rows:
+            if not window <= r["Date"] <= end:
+                continue
+            totals.setdefault(r["Date"], 0)
+            place = r["Country"] or "Không xác định"
+            if filters.get("country", place) != place or filters.get("city", (r["City"], place)) != (r["City"], place):
+                continue
+            if filters.get("topic", r["Landing Page (group)"]) == r["Landing Page (group)"]:
+                totals[r["Date"]] += int(r["Pageviews"])
+        actual = page.evaluate("p3TsPoints.map(p=>[p.iso,p.ma7])")
+        assert [iso for iso,_ in actual] == sorted(d for d in totals if d >= start)
+        for iso, ma in actual:
+            day = date.fromisoformat(iso)
+            seven = [totals.get((day-timedelta(days=i)).isoformat()) for i in range(7)]
+            assert ma == (None if None in seven else sum(seven)/7), (iso, filters, ma, seven)
+
+    us, sankey, thu = {"country": "United States"}, {"topic": "Sankey"}, {"weekday": 3}
+    page.click('#country-chart-p3 [data-value="United States"]')
+    compare(start, end, **us)
+    check_ma(start, end, **us)
+    page.click('#topics-chart-p3 [data-value="Sankey"]')
+    compare(start, end, **us, **sankey)
+    check_ma(start, end, **us, **sankey)
+    page.click("#p3-zoom-us")
+    assert page.locator("#p3-ma-line").count() == 1
+    page.uncheck("#p3-ma")
+    assert not page.locator("#p3-ma-line").count() and page.locator("#p3-trend-line").count()
+    page.check("#p3-ma")
+    page.uncheck("#p3-trend")
+    assert not page.locator("#p3-trend-line").count() and page.locator("#p3-ma-line").count()
+    page.check("#p3-trend")
+    capture = page.locator("#ts-chart-p3 .cursor-crosshair")
+    capture.hover()
+    assert "MA7:" in page.inner_text("#ts-tooltip-p3")
+    report = os.getenv("DASHBOARD_FILTER_SCREENSHOTS")
+    if report:
+        page.locator("#dashboard-canvas").screenshot(path=Path(report)/"p3_ma7.png")
+    capture.click(position={"x": 1, "y": 5})
+    compare(start, start, **us, **sankey)
+    check_ma(start, start, **us, **sankey)
+    page.click("#p3-rng-q1")
+    page.click('#dow-chart-p3 [data-value="3"] rect')
+    example = compare(start, end, **us, **sankey, **thu)
+    assert example["kpi"] == [822, 382, 6]
+    assert page.locator("#p3-chips button").count() == 4
+    assert not page.locator("#p3-ma-line").count() and "7 ngày liên tiếp" in page.inner_text("#p3-ma-note")
+    assert page.locator("#topic-detail-p3 li").count() == len(example["articles"])
+    if report:
+        page.locator("#p3-chips").hover()
+        page.locator("#dashboard-canvas").screenshot(path=Path(report)/"p3_loc_cheo.png")
+    page.click("#btn-part1")
+    assert page.inner_text("#kpi-views") == "174.828"
+    page.click("#btn-part2")
+    assert page.locator("#country-chart > div").count() > 1
+    page.click("#btn-part3")
+    compare(start, end, **us, **sankey, **thu)
+    page.click("#p3-chips [data-clear=country]")
+    compare(start, end, **sankey, **thu)
+    page.click("#p3-chips [data-clear=topic]")
+    compare(start, end, **thu)
+    page.click("#p3-chips [data-clear=dow]")
+    page.click('#topics-chart-p3 [data-value="Sankey"]')
+    compare(start, end, **sankey)
+    check_ma(start, end, **sankey)
+    page.click("#p3-ts-weekly")
+    assert page.locator("#p3-ma-control").is_hidden() and not page.locator("#p3-ma-line").count()
+    capture.click(position={"x": 1, "y": 5})
+    compare(start, "2016-01-03", **sankey)
+    page.click("#p3-chips [data-clear=range]")
+    compare("2015-08-01", "2016-07-15", **sankey)
+    page.click("#p3-reset")
+    page.click("#p3-ts-daily")
+    check_ma("2015-08-01", "2016-07-15")
+    # Drop one observed date from the real source; the next six windows cross the gap.
+    gap = page.evaluate("""() => {
+      const days = source.days.filter((_,i) => i !== 20);
+      return Analytics.prepare({...source, days}).days.slice(19,27).map(d=>d.ma7);
+    }""")
+    assert gap[0] is not None and gap[1:7] == [None]*6 and gap[7] is not None
+
+    page.click("#p3-city-bar")
+    first_city = page.locator("#city-container-p3 [data-filter=city]").first
+    place = tuple(json.loads(first_city.get_attribute("data-value")))
+    first_city.click()
+    compare("2015-08-01", "2016-07-15", city=place)
+    check_ma("2015-08-01", "2016-07-15", city=place)
+    page.click("#p3-chips [data-clear=city]")
+    page.click("#p3-city-treemap")
+    leaf = page.locator("#city-container-p3 [data-leaf][data-filter=city]").first
+    place = tuple(json.loads(leaf.get_attribute("data-value")))
+    leaf.click()
+    compare("2015-08-01", "2016-07-15", city=place)
+    page.click("#p3-reset")
+    page.fill("#city-search-p3", "London")
+    bubble = page.locator('#world-svg-p3 circle[aria-label="London, Canada"]').first
+    bubble.press("Enter")
+    compare("2015-08-01", "2016-07-15", city=("London","Canada"))
+    check_ma("2015-08-01", "2016-07-15", city=("London","Canada"))
+    assert page.evaluate("p3TsPoints.some(p => p.ma7 === 0)")
+    page.locator("#p3-range-end").fill("0")
+    none = compare("2015-08-01", "2015-08-01", city=("London","Canada"))
+    assert not none["hasMatches"]
+    page.locator('#dow-chart-p3 [data-value="3"]').press("Enter")
+    compare("2015-08-01", "2015-08-01", city=("London","Canada"), **thu)
+    assert page.inner_text("#ts-chart-p3").startswith("Khoảng đã chọn")
+    page.click("#p3-reset")
+    page.fill("#city-search-p3", "")
+    compare("2015-08-01", "2016-07-15")
+    page.click('#country-chart-p3 [data-value="Không xác định"]')
+    unknown = compare("2015-08-01", "2016-07-15", country="Không xác định")
+    assert unknown["kpi"][0] == 747
+    page.click("#p3-reset")
+    assert page.locator("#p3-reset").is_disabled()
+    page.set_viewport_size({"width":390, "height":844})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click("#p3-rng-q1")
+    page.locator('#topics-chart-p3 [data-value="Sankey"]').press("Enter")
+    assert page.locator("#p3-chips [data-clear=topic]").is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors
-    print("PASS: full period, Q1, 6/3 months, both single-day boundaries, three views and controls.")
+    print("PASS: legacy views, CSV cross-filters, landing pages, comparisons, MA7 windows, empty states, mobile layout.")
+    print("Q1 US + Sankey + Thursday KPI:", example["kpi"])
     print("Q1 KPI:",quarter["kpi"])
 
 

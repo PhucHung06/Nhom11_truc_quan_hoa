@@ -9,7 +9,7 @@ const state = {
   p3RangeEnd: 0,
   p3RangePreset: 'all',
   p3TopN: 5,
-  p3SelectedTopic: null,
+  filters: {},
   p3MapMode: 'bubble',
   p3MapZoom: 'world',
   p3CountryExpanded: false,
@@ -313,8 +313,45 @@ let p3VB = { ...P3_PRESETS.world };
 let p3Dragging = false, p3DragStart = null;
 
 function setP3Granularity(g) { state.p3Granularity = g; updateButtons(); renderTimeSeriesP3(); }
-function setP3TopN(n) { state.p3TopN = n; state.p3SelectedTopic = null; updateButtons(); renderTopicsP3(); }
-function selectP3Topic(idx) { state.p3SelectedTopic = (state.p3SelectedTopic === idx) ? null : idx; renderTopicsP3(); }
+function setP3TopN(n) { state.p3TopN = n; updateButtons(); renderTopicsP3(); }
+
+function filterAttrs(key, value, label) {
+  return `data-filter="${key}" data-value="${esc(value)}" role="button" tabindex="0"
+    aria-label="${esc(label)}" aria-pressed="${state.filters[key] === value}"`;
+}
+
+function refreshSelection() {
+  selection = Object.keys(state.filters).length ? Analytics.prepare(source, state.filters) : allDays;
+  setRange(state.p3RangeStart, state.p3RangeEnd, state.p3RangePreset);
+}
+
+function toggleFilter(key, value) {
+  if (state.filters[key] === value) delete state.filters[key];
+  else state.filters[key] = value;
+  refreshSelection();
+}
+
+function resetP3Filters() {
+  state.filters = {};
+  selection = allDays;
+  setP3RangePreset('all');
+}
+
+function renderFilterBar() {
+  const f = state.filters;
+  const chips = [];
+  function chip(key, label) {
+    chips.push(`<button data-clear="${key}" aria-label="Bỏ ${esc(label)}">${esc(label)} ×</button>`);
+  }
+  if (state.p3RangeStart || state.p3RangeEnd !== dailySeries.length - 1) chip('range', byId('p3-range-label').textContent);
+  if (f.country != null) chip('country', 'Quốc gia · ' + f.country);
+  if (f.city != null) chip('city', 'Thành phố · ' + JSON.parse(f.city).join(', '));
+  if (f.topic != null) chip('topic', 'Chủ đề · ' + f.topic);
+  if (f.dow != null) chip('dow', Analytics.labels[f.dow]);
+  byId('p3-chips').innerHTML = chips.join('') || 'Toàn kỳ · mọi dữ liệu';
+  byId('p3-reset').disabled = !chips.length;
+  byId('p3-empty').hidden = period.hasMatches;
+}
 function setP3MapMode(m) { state.p3MapMode = m; updateButtons(); renderMapP3(); }
 function setP3MapZoom(z) { state.p3MapZoom = z; if (P3_PRESETS[z]) p3VB = { ...P3_PRESETS[z] }; updateButtons(); renderMapP3(); }
 function toggleP3CountryExpand() { state.p3CountryExpanded = !state.p3CountryExpanded; renderCountryChartP3(); }
@@ -345,13 +382,14 @@ function renderDOWP3() {
     const bw = barW - 10;
     const y = padT + (plotH - bh);
     p3DowGeom.bars.push({ cx: x + bw / 2, ...d });
-    svg += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2"
+    svg += `<g ${filterAttrs('dow', i, d.full)} onmousemove="showDowTooltipP3(event, ${i})" onmouseout="hideTooltip('dow-tooltip-p3')">
+      <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2"
       fill="var(--accent)" fill-opacity="0.95" class="cursor-pointer"
-      onmousemove="showDowTooltipP3(event, ${i})" onmouseout="hideTooltip('dow-tooltip-p3')" />`;
+      />`;
     if (!d.count || d.value === maxV || d.value === minV) {
       svg += `<text x="${x + bw / 2}" y="${y - 5}" text-anchor="middle" fill="var(--text-main)" font-weight="600">${d.count ? decimal(d.value) : '—'}</text>`;
     }
-    svg += `<text x="${x + bw / 2}" y="${h - 4}" text-anchor="middle" fill="var(--text-muted)">${d.label}</text>`;
+    svg += `<text x="${x + bw / 2}" y="${h - 4}" text-anchor="middle" fill="var(--text-muted)">${d.label}</text></g>`;
   });
   svg += `</svg>`;
   container.innerHTML = svg;
@@ -376,6 +414,28 @@ function renderTimeSeriesP3() {
   const container = document.getElementById('ts-chart-p3');
   const isWeekly = state.p3Granularity === 'weekly';
   const series = isWeekly ? Analytics.weekly(period.daily) : period.daily;
+  const byWeekday = state.filters.dow != null;
+  if (isWeekly && byWeekday) {
+    const first = dailySeries[state.p3RangeStart].ms, last = dailySeries[state.p3RangeEnd].ms;
+    const format = ms => new Date(ms).toLocaleDateString('vi-VN', {timeZone:'UTC', year:'2-digit', month:'numeric', day:'numeric'});
+    for (const week of series) {
+      week.date = format(Math.max(week.monday, first));
+      week.endDate = format(Math.min(week.monday + 6 * 86400000, last));
+    }
+  }
+  const maAvailable = !isWeekly && !byWeekday;
+  const drawMA = maAvailable && byId('p3-ma').checked;
+  byId('p3-ma-control').hidden = !maAvailable;
+  byId('p3-ma-note').textContent = byWeekday ? 'Ẩn MA7 khi lọc theo thứ vì chuỗi không còn đủ 7 ngày liên tiếp.'
+    : isWeekly ? 'Chọn Ngày để xem MA7.' : '';
+  byId('p3-ts-title').textContent = isWeekly ? 'Lượt xem theo tuần' : 'Lượt xem theo ngày';
+  byId('p3-ts-hint').textContent = 'Di chuột để xem số lượt · nhấn để chọn ' + (isWeekly ? 'tuần' : 'ngày');
+  if (!series.length) {
+    p3TsPoints = [];
+    container.textContent = 'Khoảng đã chọn không có ngày khớp bộ lọc.';
+    byId('series-notes').textContent = '';
+    return;
+  }
   const peaks = Analytics.peaks(series);
   const peakIndex = new Map(peaks.map((peak, i) => [peak.point, i+1]));
   const w = 700, h = 196;
@@ -384,15 +444,14 @@ function renderTimeSeriesP3() {
   const plotH = h - padT - padB;
   p3TsGeom = { padL, padR, padT, padB, w, h, plotW, plotH };
 
-  const rawMax = Math.max(...series.map(d => d.val), isWeekly ? 3000 : 800);
-  const stepY = isWeekly ? 1000 : 300;
-  const maxVal = Math.ceil((rawMax * 1.12) / stepY) * stepY;
+  const rawMax = Math.max(1, ...series.map(d => Math.max(d.val, drawMA ? d.ma7 || 0 : 0)));
+  const maxVal = rawMax * 1.12;
 
   const n = series.length;
   p3TsPoints = series.map((d, idx) => {
     const x = padL + (n === 1 ? plotW / 2 : (idx / (n - 1)) * plotW);
     const y = padT + plotH - (d.val / maxVal) * plotH;
-    return { x, y, date: d.date, endDate: d.endDate, days: d.days, val: d.val, peak: peakIndex.get(d) };
+    return { ...d, x, y, peak: peakIndex.get(d) };
   });
 
   const lineColor = state.mono ? '#475569' : 'var(--accent)';
@@ -417,22 +476,36 @@ function renderTimeSeriesP3() {
 
   // Dynamic least-squares trendline
   const fit = Analytics.trend(series);
-  if (fit) {
+  if (fit && byId('p3-trend').checked) {
     const [y0, y1] = fit.map(v => padT + plotH * (1 - Math.max(0,v) / maxVal));
     const tCol = state.mono ? '#0f172a' : '#ffffff';
     const tWidth = state.mono ? '2.4' : '1.4';
-    svg += `<line x1="${padL}" y1="${y0.toFixed(1)}" x2="${w - padR}" y2="${y1.toFixed(1)}" stroke="${tCol}" stroke-width="${tWidth}" stroke-dasharray="5 3" />`;
+    svg += `<line id="p3-trend-line" x1="${padL}" y1="${y0.toFixed(1)}" x2="${w - padR}" y2="${y1.toFixed(1)}" stroke="${tCol}" stroke-width="${tWidth}" stroke-dasharray="5 3" />`;
+  }
+  if (drawMA) {
+    const path = [];
+    p3TsPoints.forEach((p, i) => {
+      if (p.ma7 == null) return;
+      const y = padT + plotH * (1 - p.ma7 / maxVal);
+      const move = p3TsPoints[i-1]?.ma7 == null;
+      path.push(`${move ? 'M' : 'L'}${p.x.toFixed(1)},${y.toFixed(1)}`);
+      if (move && p3TsPoints[i+1]?.ma7 == null)
+        svg += `<circle cx="${p.x}" cy="${y}" r="2.2" fill="var(--ma-line)"/>`;
+    });
+    if (path.length) svg += `<path id="p3-ma-line" d="${path.join(' ')}" fill="none" stroke="var(--ma-line)" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/>`;
   }
 
   // Chấm đỏ cho từng tuần (hoặc các điểm nổi bật khi xem theo ngày); nhãn cố định cho cao nhất, thấp nhất và đỉnh [1c]
   const dotCol = 'var(--week-dot)';
   const vMax = Math.max(...p3TsPoints.map(p => p.val));
   const vMin = Math.min(...p3TsPoints.map(p => p.val));
+  const maxPoint = p3TsPoints.find(p => p.val === vMax);
+  const minPoint = p3TsPoints.find(p => p.val === vMin);
   const clampX = x => Math.min(w - padR - 30, Math.max(padL + 30, x));
   p3TsPoints.forEach(p => {
-    const isMax = p.val === vMax, isMin = p.val === vMin;
+    const isMax = p === maxPoint, isMin = p === minPoint;
     if (isWeekly || n <= 60 || isMax || isMin || p.peak) {
-      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="${dotCol}" stroke="var(--canvas-bg)" stroke-width="1" />`;
+      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${n === 1 ? 5 : 3}" fill="${dotCol}" stroke="${n === 1 ? 'var(--text-main)' : 'var(--canvas-bg)'}" stroke-width="1" />`;
     }
     const valTxt = p.val.toLocaleString('vi-VN');
     if (isMax || p.peak) {
@@ -457,12 +530,12 @@ function renderTimeSeriesP3() {
   svg += `<line id="p3-ts-crosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="var(--text-muted)" stroke-dasharray="2 2" stroke-width="1" opacity="0" />`;
   svg += `<circle id="p3-ts-dot" cx="0" cy="0" r="5.5" fill="var(--week-dot)" stroke="var(--text-main)" stroke-width="1.5" opacity="0" />`;
   svg += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" class="cursor-crosshair"
-    onmousemove="handleTsP3Hover(event)" onmouseout="hideTsP3Hover()" />`;
+    onmousemove="handleTsP3Hover(event)" onclick="selectTimePoint(event)" onmouseout="hideTsP3Hover()" />`;
   svg += `</svg>`;
 
   container.innerHTML = svg;
   const notes = [];
-  if (isWeekly) {
+  if (isWeekly && !byWeekday) {
     const partial = series.filter(p=>p.days < 7).map(p=>`${p.date}–${p.endDate} (${p.days}/7 ngày)`);
     if (partial.length) notes.push('Tuần thiếu ngày: '+partial.join(', ')+'.');
   }
@@ -472,28 +545,27 @@ function renderTimeSeriesP3() {
     notes.push(`(${i+1}) ${when} · ${fmt(point.val)} lượt. ${contribution}`);
   });
   byId('series-notes').innerHTML = notes.map(note=>`<p>${esc(note)}</p>`).join('');
-  const titleEl = document.getElementById('p3-ts-title');
-  if (titleEl) titleEl.textContent = isWeekly ? 'Lượt xem theo tuần' : 'Lượt xem theo ngày';
-  const hintEl = document.getElementById('p3-ts-hint');
-  if (hintEl) {
-    hintEl.textContent = isWeekly
-      ? `Di chuột vào ${state.mono ? 'chấm' : 'chấm đỏ'} để xem số lượt của từng tuần`
-      : 'Di chuột lên đường để xem số lượt từng ngày';
-  }
+}
 
+function nearestTimePoint(e) {
+  const rect = byId('ts-chart-p3').getBoundingClientRect();
+  const svgX = ((e.clientX - rect.left) / rect.width) * p3TsGeom.w;
+  const fraction = Math.min(1, Math.max(0, (svgX - p3TsGeom.padL) / p3TsGeom.plotW));
+  return p3TsPoints[Math.round(fraction * (p3TsPoints.length - 1))];
+}
+
+function selectTimePoint(e) {
+  const p = nearestTimePoint(e);
+  const from = p.monday ?? p.ms;
+  const to = p.monday != null ? from + 6 * 86400000 : from;
+  const start = dailySeries.findIndex((d, i) => i >= state.p3RangeStart && d.ms >= from);
+  const end = dailySeries.findLastIndex((d, i) => i <= state.p3RangeEnd && d.ms <= to);
+  setRange(start, end, 'custom');
 }
 
 function handleTsP3Hover(e) {
-  if (!p3TsPoints.length) return;
-  const container = document.getElementById('ts-chart-p3');
-  const rect = container.getBoundingClientRect();
-  const svgX = ((e.clientX - rect.left) / rect.width) * p3TsGeom.w;
-
-  let best = p3TsPoints[0], bestDist = Infinity;
-  for (const p of p3TsPoints) {
-    const d = Math.abs(p.x - svgX);
-    if (d < bestDist) { bestDist = d; best = p; }
-  }
+  const best = nearestTimePoint(e);
+  const rect = byId('ts-chart-p3').getBoundingClientRect();
 
   const ch = document.getElementById('p3-ts-crosshair');
   const dot = document.getElementById('p3-ts-dot');
@@ -502,10 +574,12 @@ function handleTsP3Hover(e) {
 
   const tip = document.getElementById('ts-tooltip-p3');
   if (state.p3Granularity === 'weekly') {
-    const partial = best.days && best.days < 7 ? ` (${best.days}/7 ngày trong kỳ)` : '';
+    const partial = best.days < 7 ? ` (${best.days} ngày khớp trong kỳ)` : '';
     tip.innerHTML = `<span class="font-semibold">Tuần ${best.date} – ${best.endDate}</span> · <span class="font-bold tabular-nums">${best.val.toLocaleString('vi-VN')}</span> lượt${partial}`;
   } else {
     tip.innerHTML = `<span class="font-semibold">Ngày ${best.date}</span> · <span class="font-bold tabular-nums">${best.val.toLocaleString('vi-VN')}</span> lượt`;
+    if (state.filters.dow == null)
+      tip.append(' · MA7: ' + (best.ma7 == null ? 'chưa đủ 7 ngày' : decimal(best.ma7) + ' lượt/ngày'));
   }
   tip.style.opacity = '1';
   const tw = tip.offsetWidth || 150;
@@ -529,6 +603,7 @@ function renderSparklineP3() {
   const maxVal = Math.max(1, ...dailySeries.map(d => d.val));
   const n = dailySeries.length;
   const pts = dailySeries.map((d, i) => {
+    if (!d.eligible) return '';
     const x = (i / (n - 1)) * w;
     const y = h - 4 - (d.val / maxVal) * (h - 8);
     return `${x.toFixed(1)},${y.toFixed(1)}`;
@@ -557,15 +632,14 @@ function renderTopicsP3() {
 
   let html = '';
   shown.forEach((t, idx) => {
-    const pct = (100*t.views/total).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});
+    const pct = (100*t.views/(total || 1)).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});
     const w = (t.views / Math.max(maxViews,restViews)) * 100;
     const isTop3 = idx < 3;
     const barCol = isTop3 ? 'var(--accent)' : '#8e9394';
     const op = isTop3 ? '1' : '0.45';
-    const isSel = state.p3SelectedTopic === idx;
     html += `
-      <div onclick="selectP3Topic(${idx})"
-        class="grid grid-cols-12 items-center gap-2 text-xs cursor-pointer rounded px-1 py-0.5 hover:bg-black/15 ${isSel ? 'ring-1 ring-[var(--accent)] bg-black/20' : ''}">
+      <div ${filterAttrs('topic', t.name, t.name)}
+        class="grid grid-cols-12 items-center gap-2 text-xs cursor-pointer rounded px-1 py-0.5 hover:bg-black/15">
         <div class="col-span-5 text-right pr-1 truncate ${isTop3 ? 'font-semibold' : ''}" style="color: ${isTop3 ? 'var(--text-main)' : 'var(--text-muted)'};" title="${esc(t.name)}">
           ${esc(t.name)}
         </div>
@@ -597,13 +671,13 @@ function renderTopicsP3() {
   container.innerHTML = html || 'Kỳ này chưa có lượt xem thuộc các chủ đề trong workbook.';
 
   const detailBox = document.getElementById('topic-detail-p3');
-  if (state.p3SelectedTopic !== null && topicsData[state.p3SelectedTopic]) {
-    const sel = topicsData[state.p3SelectedTopic];
+  const sel = topicsData.find(t => t.name === state.filters.topic);
+  if (sel) {
     detailBox.classList.remove('hidden');
     detailBox.innerHTML = `
       <div class="flex items-center justify-between font-semibold">
         <span>Trang đích thuộc chủ đề ${esc(sel.name)}</span>
-        <button onclick="selectP3Topic(${state.p3SelectedTopic})" class="underline font-normal">Đóng</button>
+        <button data-clear="topic" class="underline font-normal">Bỏ lọc chủ đề</button>
       </div>
       <ul class="list-disc pl-5 space-y-1">
         ${sel.articles.map(articleDetail).join('')}
@@ -654,7 +728,7 @@ const byId = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('vi-VN');
 const decimal = n => n.toLocaleString('vi-VN',{maximumFractionDigits:1});
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let source, period, fullPeriod, p3Period, comparison, dailySeries, dowData, topicsData;
+let source, allDays, selection, period, fullPeriod, p3Period, comparison, dailySeries, dowData, topicsData;
 let mapPoints = [];
 const blogByLanding = new Map();
 
@@ -670,9 +744,10 @@ function setRange(start, end, preset) {
   state.p3RangeStart = start;
   state.p3RangeEnd = end;
   state.p3RangePreset = preset;
-  state.selectedTopic = state.p3SelectedTopic = null;
-  p3Period = Analytics.summarize(source, start, end);
-  comparison = Analytics.previousPeriod(source, start, end);
+  dailySeries = selection.days;
+  p3Period = selection === allDays && start === 0 && end === dailySeries.length-1
+    ? fullPeriod : Analytics.summarize(selection, start, end);
+  comparison = Analytics.previousPeriod(selection, start, end);
   document.querySelectorAll('.tooltip-box').forEach(el => el.style.opacity = '0');
   byId('p3-range-start').value = start;
   byId('p3-range-end').value = end;
@@ -703,7 +778,7 @@ function renderKPIs() {
   const html = cards.map(([val,label,key,metric]) => {
     byId('kpi-'+key).textContent = fmt(val);
     let delta = '';
-    if (comparison.summary) {
+    if (comparison.summary && period.daily.length && comparison.summary.daily.length) {
       const base = comparison.summary[metric];
       const change = base ? 100*(val-base)/base : null;
       const sign = change > 0 ? '▲' : change < 0 ? '▼' : '=';
@@ -717,7 +792,9 @@ function renderKPIs() {
   const formatDay = ms => new Date(ms).toLocaleDateString('vi-VN',{timeZone:'UTC'});
   const dates = formatDay(comparison.from)+' – '+formatDay(comparison.to);
   const status = comparison.summary ? 'So với kỳ liền trước' : 'Chưa đủ dữ liệu đối chiếu với kỳ';
-  byId('kpi-p3').innerHTML = html.join('')+`<div class="text-xs"><p>${status} ${dates}.</p>
+  const exposure = state.filters.dow != null && comparison.summary
+    ? ` ${Analytics.labels[state.filters.dow]}: ${period.daily.length} ngày trong kỳ, ${comparison.summary.daily.length} ngày kỳ trước.` : '';
+  byId('kpi-p3').innerHTML = html.join('')+`<div class="text-xs"><p>${status} ${dates}.${exposure}</p>
     <p>Users cộng theo dòng. Thiếu ID để đếm người dùng duy nhất.</p>${period.unknownPage ? '<p>Trang đích chưa xác định: '+fmt(period.unknownPage)+' lượt.</p>' : ''}</div>`;
 }
 
@@ -726,7 +803,10 @@ function ranking(id, rows, total, city=false) {
   byId(id).innerHTML = rows.map(r=>{
     const label = city ? `${r.name} (${r.country})` : r.name;
     const pct = (100*r.views / (total||1)).toLocaleString('vi-VN',{maximumFractionDigits:1});
-    return `<div class="grid grid-cols-12 items-center gap-2 text-xs" title="${esc(label)} · ${fmt(r.views)} lượt">
+    let attrs = '';
+    if (city) attrs = filterAttrs('city', Analytics.cityKey(r.name, r.country), label);
+    else if (id === 'country-chart-p3' && period.countries.includes(r)) attrs = filterAttrs('country', r.name, label);
+    return `<div ${attrs} class="grid grid-cols-12 items-center gap-2 text-xs" title="${esc(label)} · ${fmt(r.views)} lượt">
       <div class="col-span-5 truncate">${esc(label)}</div><div class="col-span-2 text-right tabular-nums">${fmt(r.views)}</div>
       <div class="col-span-5 flex items-center gap-2"><div class="flex-1 h-3"><div class="h-full" style="width:${r.views*100/max}%;background:var(--accent)"></div></div><span class="w-12 text-right">${pct}%</span></div></div>`;
   }).join('') || 'Kỳ này chưa có địa danh xác định.';
@@ -836,9 +916,9 @@ function renderTreemap(p3=false) {
       if (showHeader) {
         const hdrId = `tm-hdr-${clipSeq++}`;
         defs += `<clipPath id="${hdrId}"><rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${pw.toFixed(1)}" height="${headerH}"/></clipPath>`;
-        body += `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${pw.toFixed(1)}" height="${headerH}" rx="2" fill="${hdrFill}"/>`;
+        body += `<g ${isOtherCountry ? '' : filterAttrs('country', country.name, country.name)}><rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${pw.toFixed(1)}" height="${headerH}" rx="2" fill="${hdrFill}"/>`;
         const cLabel = isOtherCountry ? country.name : (pw >= 145 ? `${country.name} · ${fmt(country.views)}` : country.name);
-        body += `<text x="${(px + 5).toFixed(1)}" y="${(py + 12.5).toFixed(1)}" fill="#ffffff" clip-path="url(#${hdrId})" style="font-size:10.5px;font-weight:600;">${esc(cLabel)}</text>`;
+        body += `<text x="${(px + 5).toFixed(1)}" y="${(py + 12.5).toFixed(1)}" fill="#ffffff" clip-path="url(#${hdrId})" style="font-size:10.5px;font-weight:600;">${esc(cLabel)}</text></g>`;
       }
 
       const area = pw * ph;
@@ -870,7 +950,7 @@ function renderTreemap(p3=false) {
 
         const cid = `tm-c-${clipSeq++}`;
         defs += `<clipPath id="${cid}"><rect x="${(x + 1).toFixed(1)}" y="${(y + 1).toFixed(1)}" width="${Math.max(0, w - 2).toFixed(1)}" height="${Math.max(0, h - 2).toFixed(1)}"/></clipPath>`;
-        body += `<g data-leaf="${idx}" class="cursor-pointer hover:opacity-90">
+        body += `<g data-leaf="${idx}" ${c.isRest ? '' : filterAttrs('city', Analytics.cityKey(c.name, country.name), label)} class="hover:opacity-90">
           <rect x="${(x + 0.5).toFixed(1)}" y="${(y + 0.5).toFixed(1)}" width="${Math.max(0, w - 1).toFixed(1)}" height="${Math.max(0, h - 1).toFixed(1)}" rx="2" fill="${fill}" stroke="var(--canvas-bg)" stroke-width="0.9" ${strokeDash}/>`;
         if (w >= 46 && h >= 20) {
           const maxChars = Math.max(3, Math.floor((w - 8) / 6.2));
@@ -967,7 +1047,7 @@ function drawMap(p3) {
     for(const p of [...points].reverse()) {
       const i=messages.push(`${p.name}, ${p.country} · ${fmt(p.views)} lượt`)-1;
       const radius=(p3?9*Math.sqrt(p.views/max):1.7)*Math.max(.42,box.w/1000);
-      svg+=`<circle cx="${p.x}" cy="${p.y}" r="${radius}" data-point="${i}" fill="var(--accent)" fill-opacity=".8"/>`;
+      svg+=`<circle cx="${p.x}" cy="${p.y}" r="${radius}" data-point="${i}" ${p3 ? filterAttrs('city', Analytics.cityKey(p.name,p.country), p.name+', '+p.country) : ''} fill="var(--accent)" fill-opacity=".8"/>`;
     }
     if(p3) for(const p of points.slice(0,3)) {
       svg+=`<text x="${p.x+5}" y="${p.y-3}" fill="var(--text-main)" stroke="var(--canvas-bg)" stroke-width="2" paint-order="stroke" pointer-events="none">${esc(p.name)}</text>`;
@@ -1004,6 +1084,7 @@ function renderAll() {
     const c=period.cities[0];
     byId('city-leader').textContent=c?`${c.name} (${c.country}) dẫn đầu với ${fmt(c.views)} lượt`:'';
   } else {
+    renderFilterBar();
     renderSparklineP3(); renderDOWP3(); renderTimeSeriesP3(); renderTopicsP3(); renderMapP3(); renderCountryChartP3(); renderCityP3();
   }
 }
@@ -1013,9 +1094,10 @@ async function initialize() {
     const response=await fetch('data/analytics.json');
     if(!response.ok) throw Error(String(response.status));
     source=await response.json();
-    dailySeries=source.days.map(([iso,val])=>({iso,val,ms:Date.parse(iso),date:new Date(iso).toLocaleDateString('vi-VN',{timeZone:'UTC'})}));
+    allDays = selection = Analytics.prepare(source);
+    dailySeries = allDays.days;
     const last=dailySeries.length-1;
-    fullPeriod = Analytics.summarize(source, 0, last);
+    fullPeriod = Analytics.summarize(allDays, 0, last);
     byId('p3-range-start').max=byId('p3-range-end').max=last;
     setRange(0,last,'all');
     byId('load-status').hidden=true;
@@ -1039,5 +1121,21 @@ async function initialize() {
     // Verified article details are optional; all analytics come from the extract.
   }
 }
+byId('view-part3').addEventListener('click', event => {
+  const clear = event.target.closest('[data-clear]')?.dataset.clear;
+  if (clear === 'range') return setP3RangePreset('all');
+  if (clear) return toggleFilter(clear, state.filters[clear]);
+  const target = event.target.closest('[data-filter]');
+  if (target) {
+    const {filter, value} = target.dataset;
+    toggleFilter(filter, filter === 'dow' ? Number(value) : value);
+  }
+});
+byId('view-part3').addEventListener('keydown', event => {
+  if (['Enter', ' '].includes(event.key) && event.target.matches('[data-filter]')) {
+    event.preventDefault();
+    event.target.dispatchEvent(new MouseEvent('click', {bubbles: true}));
+  }
+});
 document.querySelectorAll('button,input').forEach(el=>el.disabled=true);
 initialize();
