@@ -62,6 +62,11 @@
     #treemap-tooltip-p3:empty, #dow-tooltip:empty, #ts-tooltip:empty {
       visibility: hidden;
     }
+    .hex-map { background: #20292d; --map-land: #404a4b; --map-stroke: #899392; border-radius: 4px; }
+    #density-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .65rem; margin: .45rem 0; }
+    #density-legend b { flex-basis: 100%; }
+    #density-legend span { white-space: nowrap; }
+    #density-legend i { display: inline-block; width: .8rem; height: .8rem; margin-right: .2rem; vertical-align: middle; border: 1px solid #43494b; }
     #density-legend[hidden] { display: none; }
     #view-part3 { --ma-line: #a5f3fc; }
     html.mono #view-part3 { --ma-line: #334155; }
@@ -410,7 +415,7 @@
               <h2 class="text-sm sm:text-base font-normal">Vị trí khách truy cập</h2>
               <div class="inline-flex rounded border p-0.5 text-xs" style="border-color: var(--grid-line);">
                 <button id="p3-map-bubble" onclick="setP3MapMode('bubble')" class="px-2 py-0.5 rounded">Bong bóng</button>
-                <button id="p3-map-density" onclick="setP3MapMode('density')" class="px-2 py-0.5 rounded">Mật độ</button>
+                <button id="p3-map-density" onclick="setP3MapMode('density')" class="px-2 py-0.5 rounded">Lục giác</button>
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
@@ -426,7 +431,7 @@
               </div>
             </div>
             <div class="relative flex-1">
-              <div id="map-container-p3"></div><div id="density-legend" class="text-xs" hidden></div><p id="map-note-p3" class="text-xs"></p>
+              <div id="map-container-p3"></div><div id="density-legend" class="text-xs" hidden></div><p id="hex-total" class="text-xs" hidden></p><p id="map-note-p3" class="text-xs"></p>
               <div id="map-tooltip-p3"
                 class="tooltip-box opacity-0 absolute z-30 bg-white text-slate-900 px-3 py-1.5 rounded-sm shadow-lg border border-slate-300 text-xs whitespace-nowrap">
               </div>

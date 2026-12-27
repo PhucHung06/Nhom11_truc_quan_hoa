@@ -704,6 +704,7 @@ function handleMapWheelP3(e) {
   p3VB.h = newH;
   state.p3MapZoom = 'custom';
   svg.setAttribute('viewBox', `${p3VB.x.toFixed(1)} ${p3VB.y.toFixed(1)} ${p3VB.w.toFixed(1)} ${p3VB.h.toFixed(1)}`);
+  if (state.p3MapMode === 'density') renderMapP3();
   updateButtons();
 }
 function startMapDragP3(e) {
@@ -721,7 +722,12 @@ function moveMapDragP3(e) {
   state.p3MapZoom = 'custom';
   svg.setAttribute('viewBox', `${p3VB.x.toFixed(1)} ${p3VB.y.toFixed(1)} ${p3VB.w.toFixed(1)} ${p3VB.h.toFixed(1)}`);
 }
-function endMapDragP3() { p3Dragging = false; p3DragStart = null; }
+function endMapDragP3() {
+  const refresh = p3Dragging && state.p3MapMode === 'density';
+  p3Dragging = false;
+  p3DragStart = null;
+  if (refresh) renderMapP3();
+}
 
 
 const byId = id => document.getElementById(id);
@@ -1003,6 +1009,64 @@ function renderCityP3() {
 function renderMap() { drawMap(false); }
 function renderMapP3() { drawMap(true); }
 
+// Pointy-top axial grid. Correct the largest cube rounding error so every
+// projected location belongs to exactly one nearest centre, including ties.
+function hexCells(points, box, radius) {
+  const cells = new Map();
+  for (const p of points) {
+    if (p.x < box.x || p.x > box.x + box.w || p.y < box.y || p.y > box.y + box.h) continue;
+    const r = (2/3) * p.y / radius;
+    const q = p.x / (Math.sqrt(3) * radius) - r/2;
+    const s = -q-r;
+    let col = Math.round(q), row = Math.round(r);
+    const third = Math.round(s);
+    const dq = Math.abs(col-q), dr = Math.abs(row-r), ds = Math.abs(third-s);
+    if (dq > dr && dq > ds) col = -row-third;
+    else if (dr > ds) row = -col-third;
+    const key = col + ',' + row;
+    if (!cells.has(key)) cells.set(key, {
+      x: radius * Math.sqrt(3) * (col + row/2), y: radius * 1.5 * row,
+      views: 0, cities: new Map()
+    });
+    const cell = cells.get(key);
+    cell.views += p.views;
+    const city = Analytics.cityKey(p.name, p.country);
+    cell.cities.set(city, (cell.cities.get(city) || 0) + p.views);
+  }
+  return cells.values();
+}
+
+function drawHexLayer(points, box, messages) {
+  const radius = Math.min(box.w / 96, box.h / 55);
+  const thresholds = [0, 5, 25, 125, 625, 3125];
+  const colors = state.mono
+    ? ['#626262','#808080','#9e9e9e','#bcbcbc','#dadada','#ffffff']
+    : ['#66744b','#84934d','#a3ae4c','#c2c847','#e4e646','#ffff89'];
+  const legend = thresholds.map((min,i) => {
+    const next = thresholds[i+1];
+    const label = next ? fmt(min)+'–'+fmt(next-1) : '≥ '+fmt(min);
+    return `<span><i style="background:${colors[i]}"></i>${label}</span>`;
+  });
+  byId('density-legend').innerHTML = '<b>Lượt xem/ô · ngưỡng ×5 từ 5 lượt</b>'+legend.join('');
+  let layer = `<svg x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" viewBox="${box.x} ${box.y} ${box.w} ${box.h}" overflow="hidden">`;
+  layer += `<path d="${WORLD_PATH_D}" fill="var(--map-land)"/>`;
+  let total = 0;
+  for (const c of hexCells(points, box, radius)) {
+    total += c.views;
+    const top = [...c.cities].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0])).slice(0,3);
+    const names = top.map(([key,v]) => JSON.parse(key).join(', ')+' ('+fmt(v)+' lượt)');
+    const i = messages.push(`${fmt(c.views)} lượt xem · ${c.cities.size} thành phố · Dẫn đầu: ${names.join(' · ')}`)-1;
+    const vertices = Array.from({length:6}, (_,j) => {
+      const angle = Math.PI * (j/3 - 1/2);
+      return (c.x+radius*Math.cos(angle)).toFixed(4)+','+(c.y+radius*Math.sin(angle)).toFixed(4);
+    });
+    const level = thresholds.findLastIndex(min => c.views >= min);
+    layer += `<polygon points="${vertices.join(' ')}" fill="${colors[level]}" stroke="#323937" stroke-width=".45" vector-effect="non-scaling-stroke" data-point="${i}" data-views="${c.views}"/>`;
+  }
+  byId('hex-total').textContent = fmt(total)+' lượt trong khung nhìn.';
+  return layer + `<path d="${WORLD_PATH_D}" fill="none" stroke="#afb9b7" stroke-width=".55" vector-effect="non-scaling-stroke" pointer-events="none"/></svg>`;
+}
+
 function drawMap(p3) {
   const suffix=p3?'-p3':'', id='map-container'+suffix, tipId='map-tooltip'+suffix;
   hideTooltip(tipId);
@@ -1019,30 +1083,18 @@ function drawMap(p3) {
   byId(id).dataset.search=search;
   const f=p3?'P3':'';
   let svg=`<svg id="world-svg${suffix}" viewBox="${box.x} ${box.y} ${box.w} ${box.h}" class="w-full h-64 sm:h-80 cursor-grab"
-    onmousedown="startMapDrag${f}(event)" onmousemove="moveMapDrag${f}(event)" onmouseup="endMapDrag${f}()" onmouseleave="endMapDrag${f}()">
-    <path d="${WORLD_PATH_D}" fill="var(--map-land)" stroke="var(--map-stroke)" stroke-width=".7" vector-effect="non-scaling-stroke"/>`;
+    onmousedown="startMapDrag${f}(event)" onmousemove="moveMapDrag${f}(event)" onmouseup="endMapDrag${f}()" onmouseleave="endMapDrag${f}()">`;
   const messages=[];
   const density=p3 && state.p3MapMode==='density';
-  if (p3) byId('density-legend').hidden = !density;
+  if (p3) {
+    byId('density-legend').hidden = !density;
+    byId('hex-total').hidden = !density;
+    byId(id).classList.toggle('hex-map', density);
+  }
   if(density) {
-    const cells=new Map(), size=8;
-    for(const p of points) {
-      const x=Math.floor(p.x/size)*size,y=Math.floor(p.y/size)*size;
-      const key=x+','+y;
-      if(!cells.has(key)) cells.set(key,{x,y,views:0});
-      cells.get(key).views+=p.views;
-    }
-    const max=Math.max(1,...Array.from(cells.values(),c=>c.views));
-    const opacity = views => .12+.88*Math.sqrt(views/max);
-    const legendValues = [...new Set([1, Math.max(1, Math.round(max/4)), max])];
-    byId('density-legend').innerHTML = cells.size ? 'Lượt xem/ô · '+legendValues.map(views =>
-      `<span style="display:inline-block;width:10px;height:10px;background:var(--accent);opacity:${opacity(views)}"></span> ${fmt(views)}`
-    ).join('　') : 'Chưa có ô khớp.';
-    for(const c of cells.values()) {
-      const i=messages.push(`Ô mật độ · ${fmt(c.views)} lượt`)-1;
-      svg+=`<rect x="${c.x}" y="${c.y}" width="${size}" height="${size}" data-point="${i}" fill="var(--accent)" fill-opacity="${opacity(c.views)}"/>`;
-    }
+    svg += drawHexLayer(points, box, messages);
   } else {
+    svg += `<path d="${WORLD_PATH_D}" fill="var(--map-land)" stroke="var(--map-stroke)" stroke-width=".7" vector-effect="non-scaling-stroke"/>`;
     const max=points[0]?.views||1;
     for(const p of [...points].reverse()) {
       const i=messages.push(`${p.name}, ${p.country} · ${fmt(p.views)} lượt`)-1;
@@ -1062,7 +1114,7 @@ function drawMap(p3) {
   };
   el.onmouseleave=()=>hideTooltip(tipId);
   const info=search?`${fmt(points.length)} vị trí khớp. `:'';
-  byId('map-note'+suffix).textContent=info+(density?'Ô đậm hơn có nhiều lượt xem hơn. ':'')+`${fmt(period.unmapped)} lượt thiếu vị trí vẫn được tính trong tổng kỳ.`;
+  byId('map-note'+suffix).textContent=info+(density?'Ô ven biển có thể phủ một phần mặt nước. ':'')+`${fmt(period.unmapped)} lượt thiếu vị trí vẫn được tính trong tổng kỳ.`;
 }
 
 function renderAll() {

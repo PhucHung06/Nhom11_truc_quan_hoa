@@ -239,6 +239,16 @@ Cửa sổ MA7 kết thúc tại ngày đọc và có thể lấy sáu ngày l�
 
 ---
 
+### Đối chiếu bản đồ Bắc Mỹ trên dữ liệu toàn kỳ
+
+![Lưới vuông trước cải tiến](img/p3_mat_do_vuong.png)
+
+![Lưới lục giác cùng vùng nhìn và kỳ dữ liệu](img/p3_hexbin.png)
+
+Ở cùng vùng Bắc Mỹ, lưới lục giác ghi nhận **105.432 lượt trong khung nhìn**. Lưới vuông cũ dùng cạnh cố định và đổi độ trong theo ô lớn nhất. Lưới mới thu nhỏ bán kính theo phạm vi địa lý khi phóng to, giúp tách các cụm ven biển. Sáu mức sáng có ngưỡng cố định để cùng một màu mang cùng một khoảng lượt qua các lần lọc. Đường biên được vẽ trên các ô để có thể theo dõi bờ biển qua cụm đông điểm.
+
+Mỗi điểm quan sát trong khung nhìn được gán đúng một lần cho tâm lục giác gần nhất trên bản đồ chiếu. Ô có thể trải qua bờ biển hoặc biên giới. Tooltip liệt kê các thành phố thực sự đóng góp vào ô. Đơn vị là lượt xem/ô. Diện tích mặt đất của ô phụ thuộc vĩ độ và mức zoom, vì vậy không thể đọc màu thành lượt/km². Khi kéo xong hoặc đổi zoom, tổng được tính lại từ các điểm thuộc khung nhìn mới.
+
 ## 4. Kết luận: Nguyên tắc thiết kế tối ưu rút ra
 
 1. Bắt đầu từ câu hỏi của người xem, chỉ giữ chỉ số trả lời câu hỏi đó.

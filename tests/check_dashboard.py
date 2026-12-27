@@ -195,8 +195,60 @@ def run(page, url):
     page.locator("#world-svg-p3").dispatch_event("wheel",{"deltaY":-120,"clientX":200,"clientY":200})
     assert page.get_attribute("#world-svg-p3","viewBox")!=box
     page.click("#p3-map-density")
-    assert page.locator("#world-svg-p3 rect[data-point]").count()>0
+    def check_hex():
+        actual, expected = page.evaluate("""() => {
+          const box = p3VB, query = byId('city-search-p3').value.toLowerCase();
+          const cells = [...document.querySelectorAll('#world-svg-p3 polygon[data-views]')];
+          const total = mapPoints.filter(p => p.name.toLowerCase().includes(query) &&
+            p.x >= box.x && p.x <= box.x+box.w && p.y >= box.y && p.y <= box.y+box.h)
+            .reduce((sum,p)=>sum+p.views,0);
+          return [cells.reduce((sum,c)=>sum+Number(c.dataset.views),0),total];
+        }""")
+        assert actual == expected
+        return actual
+
+    check_hex()
     assert page.locator("#density-legend").is_visible()
+    assert page.locator("#density-legend span").count() == 6
+    page.click("#p3-zoom-us")
+    us_total = check_hex()
+    page.locator("#world-svg-p3").dispatch_event("wheel",{"deltaY":-120,"clientX":220,"clientY":220})
+    check_hex()
+    page.click("#p3-zoom-us")
+    assert check_hex() == us_total
+    frame = page.locator("#world-svg-p3")
+    before_pan = frame.get_attribute("viewBox")
+    frame.hover()
+    bounds = frame.bounding_box()
+    page.mouse.down()
+    page.mouse.move(bounds["x"] + bounds["width"] * .65, bounds["y"] + bounds["height"] * .5)
+    page.mouse.up()
+    assert frame.get_attribute("viewBox") != before_pan
+    check_hex()
+    page.fill("#city-search-p3","Cayuga")
+    cayuga = [p for p in quarter["points"] if p[0] == "Cayuga" and p[1] == "Canada"]
+    if cayuga:
+        assert check_hex() >= sum(p[-1] for p in cayuga)
+    page.fill("#city-search-p3","")
+    page.click("#p3-zoom-world")
+    page.click('#topics-chart-p3 [data-value="Sankey"]')
+    check_hex()
+    page.click("#p3-chips [data-clear=topic]")
+    page.click("#p3-rng-all")
+    page.fill("#city-search-p3","Schiphol")
+    value = sum(p[-1] for p in full["points"] if "Schiphol" in p[0])
+    assert value > 0 and check_hex() == value
+    cell = page.locator("#world-svg-p3 polygon[data-point]").first
+    cell.hover()
+    message = page.inner_text("#map-tooltip-p3")
+    assert f"{value} lượt xem · 2 thành phố" in message
+    assert "Amsterdam Airport Schiphol, Netherlands (8 lượt)" in message and "Schiphol-Rijk, Netherlands (8 lượt)" in message
+    assert cell.get_attribute("fill") == "#84934d" and page.locator("#density-legend span").nth(1).inner_text() == "5–24"
+    page.click("#btn-mono")
+    assert cell.get_attribute("fill") == "#808080" and check_hex() == value
+    page.click("#btn-mono")
+    page.fill("#city-search-p3","")
+    page.click("#p3-rng-q1")
     page.click("#p3-map-bubble")
     bubbles = page.locator("#world-svg-p3 circle").evaluate_all("(els)=>els.map(e=>Number(e.getAttribute('r')))")
     weights = sorted(p[-1] for p in quarter["points"])
