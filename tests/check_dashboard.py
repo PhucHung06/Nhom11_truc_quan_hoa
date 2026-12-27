@@ -1,5 +1,7 @@
 """Compare the running dashboard to independent aggregates from the exported CSV."""
 import csv
+import json
+import unicodedata
 import functools
 import http.server
 import os
@@ -17,6 +19,49 @@ FIELDS = ["City", "Country", "Date", "Landing Page", "Landing Page (group)", "La
           "Longitude", "Avg. Session Duration", "Pageviews", "Users"]
 
 
+def audit_source(rows):
+    audit = json.loads((ROOT / "data/audit.json").read_text(encoding="utf8"))
+    data = json.loads((ROOT / "data/analytics.json").read_text(encoding="utf8"))
+    profile = audit["csv_profile"]
+    assert {k:sum(r[k] == "" for r in rows) for k in FIELDS} == profile["nulls"]
+    assert len(rows) - len({tuple(r.values()) for r in rows}) == profile["duplicates_extra"]
+    reviewed = {(v["city"],v["country"]):v["coordinates"] for v in audit["coordinate_review"] if "coordinates" in v}
+    coords = {}
+    facts = Counter()
+    for r in rows:
+        name, country = r["City"], r["Country"]
+        assert all(unicodedata.normalize("NFC", v.strip()) == v for v in (name,country))
+        assert all(math.isfinite(float(r[k])) and float(r[k]) >= 0 for k in FIELDS[-3:])
+        lat, lon = (float(r[k]) if r[k] else None for k in ("Latitude","Longitude"))
+        if lat is None or lon is None:
+            lat, lon = reviewed.get((name,country), (lat,lon))
+        if lat is not None and lon is not None:
+            assert -90 <= lat <= 90 and -180 <= lon <= 180 and (lat,lon) != (0,0)
+        coords.setdefault((name,country),set()).add((lat,lon))
+        loc = (name or None,country or None,lat,lon)
+        key = (r["Date"],loc,r["Landing Page"] or None,r["Landing Page (group)"] or None)
+        for metric in ("Pageviews","Users"):
+            facts[key,metric] += int(r[metric])
+        r["position"] = (lat,lon)
+    for day,packed in data["days"]:
+        for i in range(0,len(packed),4):
+            loc,entry,views,users = packed[i:i+4]
+            page,group = data["content"][entry]
+            key = (day,tuple(data["locations"][loc]),data["pages"][page],data["groups"][group])
+            assert [facts.pop((key,k)) for k in ("Pageviews","Users")] == [views,users]
+    assert not facts
+    for r in rows:
+        city = r["City"]
+        if city and len(coords[city,r["Country"]]) > 1:
+            lat,lon = r["position"]
+            pos = "thiếu tọa độ"
+            if lat is not None:
+                pos = ", ".join(str(v).removesuffix(".0") for v in (lat,lon))
+            city += " ["+pos+"]"
+        r["city_label"] = city or "Không xác định"
+    return profile
+
+
 def oracle(rows, start, end, topics, *, country=None, city=None, topic=None, weekday=None):
     selected = []
     days, weeks, dow, countries, cities, groups, points = (Counter() for _ in range(7))
@@ -32,7 +77,7 @@ def oracle(rows, start, end, topics, *, country=None, city=None, topic=None, wee
         place = r["Country"] or "Không xác định"
         if country is not None and place != country:
             continue
-        if city is not None and (r["City"], place) != city:
+        if city is not None and (r["city_label"], place) != city:
             continue
         if topic is not None and r["Landing Page (group)"] != topic:
             continue
@@ -47,14 +92,10 @@ def oracle(rows, start, end, topics, *, country=None, city=None, topic=None, wee
         dow[d.weekday()] += views
         country, city = r["Country"] or "Không xác định", r["City"]
         countries[country] += views
-        if city:
-            cities[city, country] += views
-        coords = (r["Latitude"], r["Longitude"])
-        if not all(coords):
-            coords = {("Cayuga","Canada"): (42.950401306,-79.855796814),
-                      ("Amsterdam Airport Schiphol","Netherlands"): (52.287498474,4.752999783)}.get((city,country), coords)
-        if city and all(coords):
-            points[city,country,float(coords[0]),float(coords[1])] += views
+        cities[r["city_label"], country] += views
+        lat, lon = r["position"]
+        if city and lat is not None and lon is not None:
+            points[r["city_label"],country,lat,lon] += views
         else:
             unmapped += views
         if views and r["Landing Page"]:
@@ -71,11 +112,11 @@ def oracle(rows, start, end, topics, *, country=None, city=None, topic=None, wee
 
 def run(page, url):
     import xml.etree.ElementTree as ET
-    import json
     with (ROOT / "data/web_analytics.csv").open(encoding="utf-8-sig",newline="") as f:
         reader = csv.DictReader(f)
         assert reader.fieldnames == FIELDS
         rows = list(reader)
+    profile = audit_source(rows)
     assert len(rows) == 71892
     workbook = ET.parse(next(ROOT.rglob("*.twb")))
     groups = {json.loads(n.get("member")) for n in workbook.findall(
@@ -101,8 +142,7 @@ def run(page, url):
             actual[k].sort()
         for k in expected:
             assert actual[k]==expected[k], (start,end,filters,k)
-        granularity = page.evaluate("state.p3Granularity")
-        assert page.evaluate("p3TsPoints.map(p=>p.val)") == expected["weeks" if granularity == "weekly" else "daily"]
+        assert page.evaluate("p3TsPoints.map(p=>p.val)") == expected["weeks"]
         assert page.locator("#p3-empty").is_visible() == (not expected["hasMatches"])
         values=page.locator("#kpi-p3 .tabular-nums").all_text_contents()
         assert [int(v.replace(".","")) for v in values]==expected["kpi"]
@@ -135,6 +175,12 @@ def run(page, url):
     assert full["kpi"]==[174828,81938,565] and full["dow"][3]==31996
     assert full["unmapped"] == 5512 and "5.512" in page.inner_text("#map-note-p3")
     assert "2/7" in page.inner_text("#series-notes") and "5/7" in page.inner_text("#series-notes")
+    complete_weeks = full["weeks"][1:-1]
+    q1, _, q3 = statistics.quantiles(complete_weeks, method="inclusive")
+    peaks = [i for i,v in enumerate(full["weeks"]) if 0 < i < len(full["weeks"])-1
+             and v > q3+1.5*(q3-q1) and v > full["weeks"][i-1] and v >= full["weeks"][i+1]]
+    expected_peaks = sorted(peaks, key=lambda i:-full["weeks"][i])[:3]
+    assert page.evaluate("p3TsPoints.map((p,i)=>p.peak ? i : -1).filter(i=>i>=0)") == sorted(expected_peaks)
     if out := os.getenv("DASHBOARD_SCREENSHOTS"):
         page.locator("#dashboard-canvas").screenshot(path=Path(out)/"p3_toan_ky.png")
     page.locator("#dow-chart-p3 rect").nth(3).hover()
@@ -147,27 +193,24 @@ def run(page, url):
     page.locator("#dow-chart-p3 rect").nth(3).hover()
     assert f"{counts[3]} ngày" in page.inner_text("#dow-tooltip-p3")
     page.click("#dow-total")
-    page.click("#p3-ts-daily")
-    assert page.evaluate("p3TsPoints.map(d=>d.val)")==quarter["daily"]
-    peaks = page.evaluate("p3TsPoints.map((p,i)=>p.peak ? i : null).filter(i=>i!==null)")
-    series = quarter["daily"]
-    q1, _, q3 = statistics.quantiles(series,method="inclusive")
-    candidates = [i for i,v in enumerate(series) if v > q3+1.5*(q3-q1)
-                  and (i==0 or v>series[i-1]) and (i==len(series)-1 or v>=series[i+1])]
-    assert peaks == sorted(sorted(candidates,key=lambda i:-series[i])[:3])
+    series = quarter["weeks"][1:-1]
     fit = statistics.linear_regression(range(len(series)),series)
-    endpoints = page.evaluate("Analytics.trend(period.daily)")
-    assert math.isclose(endpoints[0],fit.intercept) and math.isclose(endpoints[1],fit.intercept+fit.slope*(len(series)-1))
-    for i in peaks:
-        dt = (date(2016,1,1)+timedelta(days=i)).isoformat()
-        contributions = oracle(rows,dt,dt,groups)["groups"]
-        top = max(contributions, key=contributions.get)
-        assert top in page.inner_text("#series-notes")
-    if out:
-        page.locator("#kpi-p3").locator("..").screenshot(path=Path(out)/"p3_doi_chieu_q1.png")
+    rendered = page.evaluate("""() => {
+      const pts = p3TsPoints.filter(p=>p.calendarDays===7);
+      const line = byId('p3-trend-line');
+      const unit = (p3TsGeom.padT+p3TsGeom.plotH-pts[0].y)/pts[0].val;
+      return ['y1','y2'].map(k=>(p3TsGeom.padT+p3TsGeom.plotH-Number(line.getAttribute(k)))/unit);
+    }""")
+    assert math.isclose(rendered[0],fit.intercept,abs_tol=1)
+    assert math.isclose(rendered[1],fit.intercept+fit.slope*(len(series)-1),abs_tol=1)
     page.locator("#ts-chart-p3 rect.cursor-crosshair").hover()
-    assert "Ngày" in page.locator("#ts-tooltip-p3").inner_text()
-    page.click("#p3-ts-weekly")
+    assert "Tuần" in page.inner_text("#ts-tooltip-p3")
+    page.click("#quality summary")
+    page.wait_for_selector('#quality-body[data-ready="1"]')
+    for field,value in profile["nulls"].items():
+        assert f"{field} {value:,}".replace(",",".") in page.inner_text("#quality-body")
+    assert "169.316" in page.inner_text("#quality-body")
+    page.click("#quality summary")
     for n in [10,11,5]:
         page.click(f"#p3-top-{n}")
         assert page.locator("#topics-chart-p3 [data-filter]").count()==min(n,len(quarter["groups"]))
@@ -175,9 +218,12 @@ def run(page, url):
         if remainder:
             assert f"{remainder:,}".replace(",",".") in page.locator("#topics-chart-p3 > div").last.inner_text()
     page.locator("#topics-chart-p3 [data-filter]").first.click()
+    assert page.locator("#topic-detail-p3").is_hidden()
+    page.click("#landing-details summary")
     assert page.locator("#topic-detail-p3 li").count()>0
     assert "2014-11-19" in page.inner_text("#topic-detail-p3")
     page.click("#p3-chips [data-clear=topic]")
+    assert page.locator("#landing-details").is_hidden()
     page.click("#p3-country-btn")
     assert page.locator("#country-chart-p3 > div").count()==len(quarter["countries"])
     page.click("#p3-city-treemap")
@@ -254,6 +300,27 @@ def run(page, url):
     weights = sorted(p[-1] for p in quarter["points"])
     assert len(bubbles)==len(weights)
     assert all(abs((r/bubbles[-1])**2-v/weights[-1])<1e-8 for r,v in zip(bubbles,weights))
+    def check_bubbles():
+        return page.evaluate("""() => {
+          const svg = byId('world-svg-p3'), scale = svg.getScreenCTM().a;
+          const largest = svg.querySelector('circle:last-of-type');
+          const radius = parseFloat(getComputedStyle(largest).r)*scale;
+          const marks = [...byId('bubble-legend').querySelectorAll('span')];
+          const max = mapPoints[0].views;
+          const sizes = marks.map(el => [Number(el.textContent.replaceAll('.','').trim()),
+            Number(el.querySelector('circle').getAttribute('r'))]);
+          const boxes = [...byId('bubble-labels').children].map(el=>el.getBoundingClientRect());
+          return {radius, max, sizes, labels:boxes.length, clear:boxes.every((a,i) =>
+            boxes.slice(i+1).every(b => b.left >= a.right || b.right <= a.left || b.top >= a.bottom || b.bottom <= a.top))};
+        }""")
+    for region in ("world","us","eu"):
+        page.click("#p3-zoom-"+region)
+        layout = check_bubbles()
+        assert layout["labels"] and layout["clear"]
+        assert math.isclose(layout["radius"],14,rel_tol=1e-5)
+        assert len(layout["sizes"]) == 3
+        for value,radius in layout["sizes"]:
+            assert math.isclose((radius/14)**2, value/layout["max"])
     page.click("#btn-mono")
     assert page.locator("html.mono").count()==1
     page.click("#btn-mono")
@@ -274,6 +341,7 @@ def run(page, url):
         compare(start,"2016-07-15")
     page.locator("#p3-range-start").fill("349")
     compare("2016-07-15","2016-07-15")
+    assert not page.locator("#p3-trend-line").count()
     page.click("#dow-average")
     assert page.evaluate("p3DowGeom.bars.filter(d=>d.value===null).length")==6
     page.click("#dow-total")
@@ -283,63 +351,32 @@ def run(page, url):
     page.click("#p3-rng-all")
     start, end = "2016-01-01", "2016-03-31"
     page.click("#p3-rng-q1")
-    page.click("#p3-ts-daily")
-
-    def check_ma(start, end, **filters):
-        # Include history before the slider. Absent dates have no dictionary key.
-        first = date.fromisoformat(start)
-        window = (first - timedelta(days=6)).isoformat()
-        totals = {}
-        for r in rows:
-            if not window <= r["Date"] <= end:
-                continue
-            totals.setdefault(r["Date"], 0)
-            place = r["Country"] or "Không xác định"
-            if filters.get("country", place) != place or filters.get("city", (r["City"], place)) != (r["City"], place):
-                continue
-            if filters.get("topic", r["Landing Page (group)"]) == r["Landing Page (group)"]:
-                totals[r["Date"]] += int(r["Pageviews"])
-        actual = page.evaluate("p3TsPoints.map(p=>[p.iso,p.ma7])")
-        assert [iso for iso,_ in actual] == sorted(d for d in totals if d >= start)
-        for iso, ma in actual:
-            day = date.fromisoformat(iso)
-            seven = [totals.get((day-timedelta(days=i)).isoformat()) for i in range(7)]
-            assert ma == (None if None in seven else sum(seven)/7), (iso, filters, ma, seven)
-
     us, sankey, thu = {"country": "United States"}, {"topic": "Sankey"}, {"weekday": 3}
     page.click('#country-chart-p3 [data-value="United States"]')
     compare(start, end, **us)
-    check_ma(start, end, **us)
     page.click('#topics-chart-p3 [data-value="Sankey"]')
     compare(start, end, **us, **sankey)
-    check_ma(start, end, **us, **sankey)
     page.click("#p3-zoom-us")
-    assert page.locator("#p3-ma-line").count() == 1
-    page.uncheck("#p3-ma")
-    assert not page.locator("#p3-ma-line").count() and page.locator("#p3-trend-line").count()
-    page.check("#p3-ma")
     page.uncheck("#p3-trend")
-    assert not page.locator("#p3-trend-line").count() and page.locator("#p3-ma-line").count()
+    assert not page.locator("#p3-trend-line").count()
     page.check("#p3-trend")
     capture = page.locator("#ts-chart-p3 .cursor-crosshair")
-    capture.hover()
-    assert "MA7:" in page.inner_text("#ts-tooltip-p3")
     report = os.getenv("DASHBOARD_FILTER_SCREENSHOTS")
     if report:
-        page.locator("#dashboard-canvas").screenshot(path=Path(report)/"p3_ma7.png")
-    capture.click(position={"x": 1, "y": 5})
-    compare(start, start, **us, **sankey)
-    check_ma(start, start, **us, **sankey)
-    page.click("#p3-rng-q1")
+        page.locator("#dashboard-canvas").screenshot(path=Path(report)/"p3_weekly_quality.png")
     page.click('#dow-chart-p3 [data-value="3"] rect')
     example = compare(start, end, **us, **sankey, **thu)
     assert example["kpi"] == [822, 382, 6]
     assert page.locator("#p3-chips button").count() == 4
-    assert not page.locator("#p3-ma-line").count() and "7 ngày liên tiếp" in page.inner_text("#p3-ma-note")
+    assert page.locator("#topic-detail-p3").is_hidden()
+    page.click("#landing-details summary")
     assert page.locator("#topic-detail-p3 li").count() == len(example["articles"])
-    if report:
-        page.locator("#p3-chips").hover()
-        page.locator("#dashboard-canvas").screenshot(path=Path(report)/"p3_loc_cheo.png")
+    page.click("#p3-chips [data-clear=dow]")
+    details = oracle(rows,start,end,groups, **us, **sankey)["articles"]
+    assert page.locator("#landing-details").get_attribute("open") is not None
+    for _,url,views in details:
+        assert f"{url} · {views:,} lượt".replace(",",".") in page.inner_text("#topic-detail-p3")
+    page.click('#dow-chart-p3 [data-value="3"] rect')
     page.click("#btn-part1")
     assert page.inner_text("#kpi-views") == "174.828"
     page.click("#btn-part2")
@@ -353,29 +390,16 @@ def run(page, url):
     page.click("#p3-chips [data-clear=dow]")
     page.click('#topics-chart-p3 [data-value="Sankey"]')
     compare(start, end, **sankey)
-    check_ma(start, end, **sankey)
-    page.click("#p3-ts-weekly")
-    assert page.locator("#p3-ma-control").is_hidden() and not page.locator("#p3-ma-line").count()
     capture.click(position={"x": 1, "y": 5})
     compare(start, "2016-01-03", **sankey)
     page.click("#p3-chips [data-clear=range]")
     compare("2015-08-01", "2016-07-15", **sankey)
     page.click("#p3-reset")
-    page.click("#p3-ts-daily")
-    check_ma("2015-08-01", "2016-07-15")
-    # Drop one observed date from the real source; the next six windows cross the gap.
-    gap = page.evaluate("""() => {
-      const days = source.days.filter((_,i) => i !== 20);
-      return Analytics.prepare({...source, days}).days.slice(19,27).map(d=>d.ma7);
-    }""")
-    assert gap[0] is not None and gap[1:7] == [None]*6 and gap[7] is not None
-
     page.click("#p3-city-bar")
     first_city = page.locator("#city-container-p3 [data-filter=city]").first
     place = tuple(json.loads(first_city.get_attribute("data-value")))
     first_city.click()
     compare("2015-08-01", "2016-07-15", city=place)
-    check_ma("2015-08-01", "2016-07-15", city=place)
     page.click("#p3-chips [data-clear=city]")
     page.click("#p3-city-treemap")
     leaf = page.locator("#city-container-p3 [data-leaf][data-filter=city]").first
@@ -387,8 +411,6 @@ def run(page, url):
     bubble = page.locator('#world-svg-p3 circle[aria-label="London, Canada"]').first
     bubble.press("Enter")
     compare("2015-08-01", "2016-07-15", city=("London","Canada"))
-    check_ma("2015-08-01", "2016-07-15", city=("London","Canada"))
-    assert page.evaluate("p3TsPoints.some(p => p.ma7 === 0)")
     page.locator("#p3-range-end").fill("0")
     none = compare("2015-08-01", "2015-08-01", city=("London","Canada"))
     assert not none["hasMatches"]
@@ -410,7 +432,7 @@ def run(page, url):
     assert page.locator("#p3-chips [data-clear=topic]").is_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors
-    print("PASS: legacy views, CSV cross-filters, landing pages, comparisons, MA7 windows, empty states, mobile layout.")
+    print("PASS: legacy views, CSV cross-filters, landing pages, comparisons, weekly regression, quality and landing details, empty states, mobile layout.")
     print("Q1 US + Sankey + Thursday KPI:", example["kpi"])
     print("Q1 KPI:",quarter["kpi"])
 

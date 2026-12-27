@@ -57,7 +57,7 @@ Trong 7 dòng thiếu tọa độ còn đủ tên và quốc gia, có 6 dòng tr
 | --- | --- |
 | Pageviews Over Time | Tác giả dùng SUM(Pageviews) theo ngày và đường xu hướng tuyến tính. Phần 3 bổ sung tổng theo tuần từ thứ Hai đến Chủ nhật, tính đúng phần tuần nằm trong khoảng lọc. |
 | Weekday | Tác giả nhóm SUM(Pageviews) theo thứ, dùng INDEX() từ 1 đến 7 để gắn tên Monday đến Sunday. Web xác định thứ từ ngày UTC và giữ cùng thứ tự. |
-| Topic Areas | Bộ lọc của worksheet liệt kê 11 nhóm trên 172 nhóm có tên. Web đọc danh sách từ TWB và sắp theo SUM(Pageviews). Trong Tableau, chọn chủ đề kích hoạt hành động lọc lên dashboard, gồm biểu đồ thời gian và thứ. Trong các phần tương tác của nhóm, chọn chủ đề mở danh sách trang đích và lượt xem trong kỳ. |
+| Topic Areas | Bộ lọc của worksheet liệt kê 11 nhóm trên 172 nhóm có tên. Web đọc danh sách từ TWB và sắp theo SUM(Pageviews). Trong Tableau, chọn chủ đề kích hoạt hành động lọc lên dashboard, gồm biểu đồ thời gian và thứ. Trong các phần tương tác của nhóm, phần 2 mở danh sách khi chọn chủ đề, còn phần 3 lọc toàn dashboard và cung cấp nút mở danh sách. |
 | Map | Worksheet giới hạn ngày từ 01/08/2015 đến 15/07/2016, ẩn City NULL và dùng địa lý do Tableau tạo. Web vẽ theo Latitude và Longitude sẵn có trong Hyper. |
 | Thẻ số và biểu đồ địa lý mở rộng | Ba số trên workbook là văn bản định dạng sẵn. Web tính tổng Pageviews, tổng Users và số trang đích phân biệt có lượt xem. Hai biểu đồ quốc gia, thành phố trong phần bình luận của Steve được tính lại từ toàn bộ bản ghi thuộc kỳ. |
 
@@ -93,9 +93,9 @@ Trong toàn kỳ, Sankey có 32.977 lượt trong bảng chủ đề, Hoa Kỳ c
   - `[1b]` Chỉ có một mốc 1K nên khó đọc giá trị của từng thời điểm.
   - `[1c]` Đỉnh đột biến không được chú thích.
 - **Cách khắc phục:**
-  - `[1a]` Cho phép chuyển giữa tổng theo ngày và tổng theo tuần. Thanh trượt điều chỉnh khoảng phân tích trong phần 3.
-  - `[1b]` Bỏ trục tung. Mỗi tuần là một chấm đỏ, di chuột vào để xem số lượt (cùng cách với biểu đồ theo thứ); ghi nhãn cố định cho tuần cao nhất và thấp nhất để vẫn đọc được khi in.
-  - `[1c]` Đánh dấu tối đa ba cực đại lân cận cao nhất vượt Q3 + 1,5 × (Q3 − Q1). Tứ phân vị nội suy theo thứ hạng của chuỗi đang xem, cần ít nhất bốn điểm so sánh được. Khi xem tuần, chỉ xét tuần đủ bảy ngày để tìm đỉnh; đường xu hướng vẫn dùng tổng thực tế của mọi tuần. Bên dưới biểu đồ ghi ngày, lượt và chủ đề dẫn đầu trong 11 nhóm của workbook ngay tại đỉnh. Dữ liệu mô tả mức đóng góp, chưa xác định được nguyên nhân.
+  - `[1a]` Hiển thị tổng theo tuần. Thanh trượt điều chỉnh khoảng phân tích trong phần 3.
+  - `[1b]` Thêm mốc trục Y và lưới ngang mờ. Mỗi tuần là một chấm đỏ, di chuột vào để xem số lượt (cùng cách với biểu đồ theo thứ); ghi nhãn cố định cho tuần cao nhất và thấp nhất để vẫn đọc được khi in.
+  - `[1c]` Đánh dấu tối đa ba cực đại lân cận cao nhất vượt Q3 + 1,5 × (Q3 − Q1). Tứ phân vị nội suy theo thứ hạng của chuỗi đang xem, cần ít nhất bốn điểm so sánh được. Khi xem tuần, chỉ xét tuần đủ bảy ngày để tìm đỉnh; đường xu hướng dùng các tuần đủ bảy ngày quan sát. Bên dưới biểu đồ ghi ngày, lượt và chủ đề dẫn đầu trong 11 nhóm của workbook ngay tại đỉnh. Dữ liệu mô tả mức đóng góp, chưa xác định được nguyên nhân.
 - **Bản cải tiến (`[D1]`, `[1a–1c]`, `[2a–2b]`, `[6a–6b]`):**
 
 ![Bản cải tiến: KPI, cột theo thứ và biểu đồ đường theo tuần có thanh trượt](img/p3_thoi_gian_thu.png)
@@ -229,15 +229,17 @@ Trước đây, JSON tách số lượt theo vị trí và theo nội dung thàn
 
 Mỗi thẻ lọc ở đầu phần 3 đại diện cho một điều kiện. Bỏ thẻ **Thứ Năm** sẽ mở rộng phân tích ra các ngày khác trong tuần và giữ lựa chọn Hoa Kỳ, Sankey. Cặp tên thành phố và quốc gia phân biệt London ở Canada với London ở Anh. Quốc gia thiếu tên có mục “Không xác định”. Lượt thiếu tên thành phố hoặc tọa độ vẫn góp vào KPI khi thỏa các điều kiện đang chọn. Hai kỳ dùng cùng bộ lọc, và khi lọc theo thứ, thẻ KPI ghi số ngày tương ứng của từng kỳ để đọc phần trăm trong bối cảnh.
 
-### MA7 trên chuỗi đã lọc
+### Biểu đồ tuần, độ phủ bản đồ và chi tiết theo yêu cầu
 
-Với cùng lựa chọn Hoa Kỳ và Sankey, ngày 15/02/2016 có **23 lượt xem**. Từ ngày 09 đến 15/02, số lượt lần lượt là 55, 39, 69, 63, 4, 21 và 23. MA7 ngày 15/02 bằng **274 ÷ 7 ≈ 39,1 lượt/ngày**. Đường nét chấm cho thấy mức trung bình ngắn hạn qua nhịp ngày thường và cuối tuần. Đường hồi quy nét đứt mô tả xu hướng tuyến tính trên cả khoảng đang xem. Hai ô chọn cho phép đọc từng đường cùng với số lượt thực tế.
+![Dashboard quý I/2016 khi lọc Hoa Kỳ và Sankey](img/p3_weekly_quality.png)
 
-![Lượt xem ngày, MA7 và hồi quy cho Sankey tại Hoa Kỳ trong quý I](img/p3_ma7.png)
+Trong hình, tuần đầu quý có 3 ngày và tuần cuối có 4 ngày. Chấm rỗng và chú thích ghi rõ phạm vi của hai tổng này. Hồi quy chỉ chạy từ tuần đủ đầu tiên đến tuần đủ cuối cùng. Khi lọc theo thứ, mỗi tổng chỉ lấy lượt của thứ đã chọn, còn độ đầy đủ của tuần vẫn xét trên bảy ngày quan sát trong nguồn. Các mốc trục Y cho phép đọc mức lượt xem ngay trên biểu đồ.
 
-Cửa sổ MA7 kết thúc tại ngày đọc và có thể lấy sáu ngày lịch sử trước đầu kỳ hiển thị. Một ngày đã quan sát với tổng lượt khớp bằng 0 đóng góp số 0. Nếu nguồn thiếu hẳn một ngày, mọi cửa sổ đi qua ngày đó đều thiếu kết quả. Sáu ngày đầu của extract cũng chưa có MA7. Khi chọn một thứ, chuỗi chỉ còn các ngày cách nhau một tuần, nên dashboard ẩn MA7 và ghi lý do. MA7 chỉ xuất hiện ở chế độ Ngày.
+Ở cùng phạm vi, New York có 236 lượt. Chú giải bên dưới bản đồ dùng ba mốc 15, 59 và 236 lượt. Bán kính theo pixel bằng 14 nhân căn bậc hai của tỷ số giữa lượt tại điểm và lượt tại điểm lớn nhất sau lọc. Phóng to chỉ thay đổi khoảng cách giữa các điểm. Nhãn được ưu tiên theo lượt, thử bốn vị trí và ẩn nếu thiếu chỗ. Có 61 lượt thiếu vị trí, tương ứng 1,5% trong 4.171 lượt đang chọn.
 
----
+Mục **Chất lượng dữ liệu** đọc thống kê toàn kỳ từ nhật ký xử lý. Đối chiếu từng khóa ngày, vị trí, URL và chủ đề cùng hai số đo xác nhận JSON khớp toàn bộ 71.892 dòng CSV sau các hiệu chỉnh tọa độ đã ghi nhận. Có 169.316 lượt vẽ được trên bản đồ, đạt 96,85%. Nhóm thiếu tên thành phố vẫn xuất hiện trong thống kê địa lý. Trong danh mục vị trí sau đối chiếu có 351 cặp thành phố–quốc gia mang nhiều vị trí, được phân biệt bằng tọa độ trong phần 3.
+
+Cả 565 URL có tên đều bắt đầu bằng dấu gạch chéo, đã ở dạng Unicode NFC và không có khoảng trắng ở hai đầu. Có 395 URL chứa tham số truy vấn, được giữ nguyên khi đếm trang đích. Tên quốc gia và thành phố không có biến thể chỉ khác hoa/thường trong CSV. Thời lượng phiên trung bình lớn nhất là 70.134 giây. Có 15 dòng Users vượt Pageviews. Các dòng này được giữ lại. Người xem mở **Xem trang đích** khi cần đối chiếu URL cụ thể. Danh sách cuộn riêng và cập nhật theo bộ lọc đang áp dụng.
 
 ### Đối chiếu bản đồ Bắc Mỹ trên dữ liệu toàn kỳ
 
@@ -260,7 +262,7 @@ Mỗi điểm quan sát trong khung nhìn được gán đúng một lần cho t
 
 ## 5. Kết quả kiểm thử
 
-Phép đối chiếu cho lọc chéo đọc lại CSV độc lập và kiểm tra hai kỳ, số lượt theo ngày/tuần/thứ, nhóm chủ đề, từng URL, thành phố, tọa độ và lượt thiếu vị trí. Các lần nhấn trên bảng, treemap, bong bóng và biểu đồ thời gian kiểm tra cả trạng thái hiển thị lẫn số liệu. Kiểm thử MA7 so sánh từng điểm với tổng bảy ngày từ CSV và bỏ một ngày có thật khỏi bản sao trong bộ nhớ để kiểm tra chỗ ngắt. Bài kiểm thử cũng kiểm tra hai đường bật/tắt độc lập, trạng thái rỗng, xóa từng thẻ, đặt lại, hai chế độ đối chiếu và bố cục màn hình rộng 390 px.
+Phép đối chiếu cho lọc chéo đọc lại CSV độc lập và kiểm tra hai kỳ, số lượt theo ngày/tuần/thứ, nhóm chủ đề, từng URL, thành phố, tọa độ và lượt thiếu vị trí. Các lần nhấn trên bảng, treemap, bong bóng và biểu đồ thời gian kiểm tra cả trạng thái hiển thị lẫn số liệu. Kiểm thử đối chiếu hồi quy với các tuần đủ ngày, đo bán kính bong bóng và kiểm tra nhãn ở ba vùng nhìn. Các trường hợp giao diện bao gồm mở/đóng chi tiết, trạng thái rỗng, xóa từng thẻ, đặt lại, hai chế độ đối chiếu và bố cục màn hình rộng 390 px.
 
 Chrome 159 và Edge 159 đều vượt qua bài kiểm thử giao diện so với CSV trên toàn kỳ, quý I/2016, 3 tháng cuối, 6 tháng cuối và từng ngày ở hai biên. Quý I/2016 có 46.018 lượt xem, tổng Users 22.216 và 153 trang đích. Kỳ 02/10–31/12/2015 lần lượt có 38.761, 16.668 và 124, nên ba mức tăng là 18,7%, 33,3% và 23,4%. Toàn kỳ hiển thị trạng thái thiếu kỳ trước.
 

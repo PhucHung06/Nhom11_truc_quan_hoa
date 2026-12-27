@@ -11,12 +11,23 @@ const Analytics = (() => {
   const labels = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật'];
   const cityKey = (city, country) => JSON.stringify([city, country]);
 
-  // Prepare once per dimension selection. Range changes reuse these observations,
-  // including the six days of history that can precede the left slider thumb.
+  function distinguishPlaces(source) {
+    const counts = new Map();
+    for (const [city,country] of source.locations) add(counts, cityKey(city,country), 1);
+    const locations = source.locations.map(([city,country,lat,lon]) => {
+      if (unknown(city) || counts.get(cityKey(city,country)) === 1) return [city,country,lat,lon];
+      const position = lat == null || lon == null ? 'thiếu tọa độ' : lat + ', ' + lon;
+      return [city + ' [' + position + ']', country, lat, lon];
+    });
+    return {...source, locations, includeUnknownCity: true};
+  }
+
+  // Prepare once per dimension selection. Range changes reuse these observations.
+
   function prepare(source, filters = {}) {
     const places = source.locations.map(([city, country]) =>
       (filters.country == null || filters.country === name(country)) &&
-      (filters.city == null || filters.city === cityKey(city, name(country))));
+      (filters.city == null || filters.city === cityKey(name(city), name(country))));
     const entries = source.content.map(([, g]) => filters.topic == null || filters.topic === source.groups[g]);
     const restrict = filters.country != null || filters.city != null || filters.topic != null;
     const days = source.days.map(([iso, raw]) => {
@@ -31,16 +42,8 @@ const Analytics = (() => {
         users += raw[i+3];
         if (restrict) facts.push(loc, entry, raw[i+2], raw[i+3]);
       }
-      return {iso, ms, dow, date: shortDate.format(ms), eligible, facts, val, users, ma7: null};
+      return {iso, ms, dow, date: shortDate.format(ms), eligible, facts, val, users};
     });
-    if (filters.dow == null) {
-      let sum = 0;
-      days.forEach((day, i) => {
-        sum += day.val;
-        if (i >= 7) sum -= days[i-7].val;
-        if (i >= 6 && day.ms - days[i-6].ms === 6 * dayMs) day.ma7 = sum / 7;
-      });
-    }
     return {...source, days};
   }
 
@@ -52,10 +55,10 @@ const Analytics = (() => {
     let views = 0, users = 0, unmapped = 0, unknownCity = 0, unknownPage = 0;
     let hasMatches = false;
     for (let i = start; i <= end; i++) {
-      const {iso, ms, dow: index, date, eligible, facts, val, users: dayUsers, ma7} = data.days[i];
+      const {iso, ms, dow: index, date, eligible, facts, val, users: dayUsers} = data.days[i];
       if (!eligible) continue;
       const topicViews = new Map();
-      daily.push({iso, ms, date, val, ma7, topicViews});
+      daily.push({iso, ms, date, val, topicViews});
       views += val;
       users += dayUsers;
       dow[index].views += val;
@@ -78,10 +81,11 @@ const Analytics = (() => {
       const [city, rawCountry, lat, lon] = data.locations[id];
       const country = name(rawCountry);
       add(countries, country, count);
-      if (!unknown(city)) {
+      if (data.includeUnknownCity || !unknown(city)) {
         if (!cityGroups.has(country)) cityGroups.set(country, new Map());
-        add(cityGroups.get(country), city, count);
-      } else unknownCity += count;
+        add(cityGroups.get(country), name(city), count);
+      }
+      if (unknown(city)) unknownCity += count;
       if (unknown(city) || !Number.isFinite(lat) || !Number.isFinite(lon) ||
           Math.abs(lat) > 90 || Math.abs(lon) > 180 || (lat === 0 && lon === 0)) unmapped += count;
       else points.push({name: city, country, lat, lon, views: count});
@@ -127,7 +131,7 @@ const Analytics = (() => {
 
   // Tukey upper fence, using comparable (complete) periods only.
   function peaks(series) {
-    const observations = series.filter(p => !p.days || p.days === 7);
+    const observations = series.filter(p => (p.calendarDays ?? p.days) === 7);
     if (observations.length < 4) return [];
     const sorted = observations.map(p => p.val).sort((a,b) => a-b);
     function quantile(q) {
@@ -144,16 +148,17 @@ const Analytics = (() => {
       .map(p => ({point: p, topic: ranked(p.topicViews)[0]}));
   }
 
-  function trend(series) {
+  function trend(series, position = (_, i) => i) {
     if (series.length < 2) return null;
-    const middle = (series.length - 1) / 2;
+    const xs = series.map(position);
+    const middle = xs.reduce((sum, x) => sum + x, 0) / xs.length;
     const mean = series.reduce((sum, p) => sum + p.val, 0) / series.length;
     let xy = 0, xx = 0;
     series.forEach((p, i) => {
-      xy += (i - middle) * (p.val - mean);
-      xx += (i - middle) ** 2;
+      xy += (xs[i] - middle) * (p.val - mean);
+      xx += (xs[i] - middle) ** 2;
     });
-    return [mean - middle * xy / xx, mean + middle * xy / xx];
+    return [xs[0], xs.at(-1)].map(x => mean + (x-middle)*xy/xx);
   }
 
   function topWithRest(rows, n) {
@@ -161,5 +166,5 @@ const Analytics = (() => {
     const rest = rows.slice(n);
     return [...rows.slice(0, n), {name: 'Còn lại (' + rest.length + ')', views: rest.reduce((s,r) => s+r.views,0)}];
   }
-  return {prepare, cityKey, labels, summarize, previousPeriod, weekly, peaks, trend, topWithRest};
+  return {distinguishPlaces, prepare, cityKey, labels, summarize, previousPeriod, weekly, peaks, trend, topWithRest};
 })();

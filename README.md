@@ -12,14 +12,15 @@ py -m http.server 8000 --bind 127.0.0.1
 
 Mở [dashboard trên máy](http://127.0.0.1:8000/dashboard_phan_tich_web.html). Giữ cửa sổ PowerShell mở trong lúc xem và nhấn Ctrl+C để dừng. Nếu Windows chỉ có lệnh `python`, dùng lệnh đó thay cho `py`. Máy chủ chỉ phục vụ tệp tĩnh. Trình duyệt cần HTTP để nạp JSON, nên mở HTML bằng cách nhấp đúp sẽ hiện hướng dẫn chạy.
 
-Trong phần 3, chọn kỳ bằng nút, kéo hai đầu thanh trượt hoặc nhấn vào ngày/tuần trên biểu đồ. Có thể dùng phím mũi tên khi một đầu trượt đang được chọn. Trên bản đồ, gõ tên thành phố để tìm vị trí, lăn chuột để thu phóng hoặc kéo nền để di chuyển.
+Trong phần 3, chọn kỳ bằng nút, kéo hai đầu thanh trượt hoặc nhấn vào tuần trên biểu đồ. Có thể dùng phím mũi tên khi một đầu trượt đang được chọn. Trên bản đồ, gõ tên thành phố để tìm vị trí, lăn chuột để thu phóng hoặc kéo nền để di chuyển.
 
 ### Lọc chéo và đọc xu hướng trong phần 3
 
 - Nhấn một quốc gia, thành phố, chủ đề hoặc thứ trong tuần để lọc tất cả KPI và biểu đồ. Có thể chọn thành phố ngay trên bong bóng hoặc ô treemap. Các điều kiện kết hợp bằng phép AND. Nhấn lại mục đang chọn hoặc dấu × trên thẻ để bỏ riêng điều kiện đó. **Đặt lại tất cả** trở về toàn kỳ.
 - Ví dụ, chọn **Q1/16 → United States → Sankey → T5**. Phần 3 hiển thị **822 lượt xem, tổng Users 382 và 6 trang đích**. Bỏ thẻ **Thứ Năm** để xem Sankey ở Hoa Kỳ trên cả tuần, với 4.171 lượt trong quý. Chi tiết chủ đề liệt kê đúng từng URL và số lượt sau lọc.
-- Chọn **Ngày** để xem đường MA7 nét chấm. Mỗi điểm là trung bình lượt xem của ngày đó và sáu ngày lịch trước, theo đúng địa lý và chủ đề đang chọn. Có thể dùng dữ liệu trước đầu thanh trượt. Ngày có quan sát trong CSV nhưng không có lượt khớp được tính bằng 0. Ngày vắng hẳn trong nguồn làm gián đoạn MA7 đến khi đủ bảy ngày liên tiếp.
-- Hai ô chọn điều khiển độc lập đường hồi quy nét đứt và MA7. Di chuột để đọc lượt thực tế và MA7 tại một ngày. Chế độ Tuần và bộ lọc thứ tạm ẩn MA7. [Ảnh MA7](img/p3_ma7.png) · [Ảnh lọc chéo](img/p3_loc_cheo.png)
+- Biểu đồ thời gian hiển thị tổng lượt theo tuần. Chấm rỗng đánh dấu tuần thiếu ngày. Trục Y và lưới ngang giúp đọc độ lớn. Hồi quy dùng các tuần có đủ bảy ngày quan sát trong khoảng chọn và cần ít nhất hai tuần như vậy.
+- Sau khi lọc chủ đề, mở **Xem trang đích** để đọc URL và lượt tương ứng. Nhấn lại để thu gọn. Khi đổi chủ đề, danh sách trở về trạng thái đóng.
+- Mở **Chất lượng dữ liệu · toàn kỳ** để xem số dòng CSV, số thiếu từng cột và độ phủ vị trí sau xử lý. Dòng dưới bản đồ dùng phạm vi bộ lọc hiện tại. Chú giải bong bóng dùng cùng thang diện tích với các điểm trên bản đồ, giữ kích thước màn hình khi đổi vùng hoặc zoom. [Ảnh dashboard](img/p3_weekly_quality.png)
 
 ## Trích xuất lại dữ liệu
 
@@ -40,7 +41,7 @@ Script đọc workbook `CH13_Web_Analytics_v2/CH13_Web_Analytics.twb`, theo đư
 | `data/web_analytics.csv` | CSV UTF-8 BOM có tiêu đề, đủ 10 cột và 71.892 dòng dữ liệu. Ô trống biểu thị NULL của bộ dữ liệu này. |
 | `data/audit.json` | Kiểu Hyper, số NULL, số giá trị phân biệt, miền số và ngày, trùng toàn dòng, tổng trước/sau, các bất thường và SHA-256 nguồn. |
 | `data/analytics.json` | Mỗi ngày gồm ngày ISO và một mảng số phẳng. Mỗi cụm bốn số là ID vị trí, ID nội dung, Pageviews, Users. Vị trí trỏ tới thành phố, quốc gia, vĩ/kinh độ. Nội dung trỏ tới cặp ID Landing Page và nhóm. Các chuỗi lưu một lần trong danh mục. |
-| `assets/analytics.js` | Lọc các cụm số theo giao của điều kiện, tổng hợp theo kỳ, thứ, tuần và trang đích, tính MA7, hồi quy và phần còn lại của bảng xếp hạng. |
+| `assets/analytics.js` | Lọc các cụm số theo giao của điều kiện, tổng hợp theo kỳ, thứ, tuần và trang đích, tính hồi quy và phần còn lại của bảng xếp hạng. |
 | `assets/dashboard.js`, `assets/world.js`, `assets/tailwind.css` | Hiển thị và tương tác, phép chiếu cùng hình nền SVG của nhóm, CSS Tailwind biên dịch sẵn. |
 
 Ngày dùng ISO 8601. Tên quốc gia và thành phố được bỏ khoảng trắng ở hai đầu và chuẩn hóa Unicode NFC. CSV giữ toàn bộ dòng và tọa độ gốc. Trong JSON cho bản đồ, 4 dòng ở Schiphol và 2 dòng ở Cayuga dùng lại cặp tọa độ duy nhất đã quan sát cho đúng tên và quốc gia trong Hyper, sau khi kiểm tra địa danh. Thống kê `before`, `csv_profile`, `after` lần lượt mô tả extract, CSV và dữ liệu dùng cho dashboard. Nhật ký `coordinate_review` cho biết số dòng, số lượt và nguồn tra cứu. [Thống kê xử lý](data/audit.json).
@@ -54,9 +55,9 @@ Chạy `py scripts/collect_blog.py` để ghép lại metadata đã đối chi�
 ## Đọc số liệu
 
 - KPI cộng Pageviews và Users trên các dòng thuộc kỳ, và đếm các giá trị Landing Page xác định, phân biệt, có lượt xem dương. URL được giữ nguyên, gồm cả tham số truy vấn. Dữ liệu không có mã định danh người hay ngày xuất bản.
-- Tuần bắt đầu thứ Hai. Tuần ở hai biên chỉ cộng các ngày nằm trong kỳ. Đường nét đứt trong phần 3 là hồi quy tuyến tính trên các tổng đang hiển thị, kể cả tuần thiếu ngày.
+- Tuần bắt đầu thứ Hai. Tuần ở hai biên chỉ cộng các ngày nằm trong kỳ. Đường nét đứt trong phần 3 là hồi quy tuyến tính theo thời gian trên tổng của các tuần đủ ngày.
 - Topic Areas giới hạn 11 nhóm trong 172 giá trị nhóm có tên. Tỷ trọng chủ đề và thanh “Còn lại” chỉ tính trong các nhóm được workbook chọn. Chi tiết từng chủ đề là các giá trị Landing Page đã ghi nhận trong kỳ.
-- Tỷ trọng quốc gia và thanh Top 10 thành phố dùng tổng lượt xem toàn kỳ đang chọn. Quốc gia thiếu tên có một mục riêng. Thành phố được phân biệt theo cặp tên và quốc gia. Treemap chia diện tích theo lượt xem có tên thành phố, gom từ quốc gia thứ 13 và từ thành phố thứ 15 trong từng quốc gia để giữ ô dễ đọc.
+- Tỷ trọng quốc gia và thanh Top 10 thành phố dùng tổng lượt xem toàn kỳ đang chọn. Quốc gia thiếu tên có một mục riêng. Trong phần 3, tên thành phố thiếu được thống kê theo quốc gia dưới nhãn “Không xác định”. Nếu cùng tên và quốc gia nhưng khác vị trí, nhãn có thêm tọa độ. Treemap chia diện tích theo lượt xem có tên thành phố, gom từ quốc gia thứ 13 và từ thành phố thứ 15 trong từng quốc gia để giữ ô dễ đọc.
 - Bản đồ đặt từng vị trí theo cặp tọa độ nguồn. Chọn **Lục giác** để cộng lượt của các điểm trong khung nhìn sau khi lọc và tìm thành phố. Di chuột lên ô để xem tổng lượt, số thành phố và tối đa ba thành phố dẫn đầu. Tên thành phố đi cùng quốc gia.
 - Bộ dữ liệu dài 350 ngày, từ 01/08/2015 đến 15/07/2016. Phần 3 so sánh với số ngày lịch bằng nhau ngay trước kỳ chọn và áp dụng cùng điều kiện lọc cho cả hai kỳ. Hai kỳ phải đủ ngày quan sát. Khi lọc theo thứ, chú thích ghi số ngày của thứ đó ở mỗi kỳ. Nếu một kỳ thiếu thứ đã chọn, thẻ ẩn phần trăm. Mẫu số bằng 0 có trạng thái riêng. Tổng Users có thể tính cùng một người nhiều lần.
 - Ở biểu đồ theo thứ, Trung bình/ngày chia số lượt cho số ngày quan sát của chính thứ đó. Dấu gạch biểu thị thứ vắng mặt. Tooltip ghi cả tổng và số ngày. Đỉnh trên biểu đồ đường phải là cực đại lân cận vượt Q3 + 1,5 × IQR trong kỳ; chỉ xét tuần đủ bảy ngày khi tìm đỉnh tuần. Tối đa ba đỉnh có chú thích về chủ đề đóng góp nhiều nhất trong 11 nhóm Topic Areas.
@@ -71,9 +72,9 @@ Cần Chrome đã cài và Playwright cho bước kiểm thử giao diện. Bài
 .\.venv\Scripts\python.exe tests\check_dashboard.py
 ```
 
-Nếu dùng Edge, đặt `$env:BROWSER_CHANNEL = "msedge"` trước khi chạy. Để tái tạo hai ảnh trong báo cáo, đặt `$env:DASHBOARD_SCREENSHOTS = "img"`. Đã chạy đạt trên Chrome và Edge. Các mốc kiểm tra toàn kỳ gồm 174.828 lượt xem, 81.938 tổng Users, 565 trang đích và 31.996 lượt xem thứ Năm. Quý I/2016 có 46.018 lượt xem, 22.216 tổng Users và 153 trang đích.
+Nếu dùng Edge, đặt `$env:BROWSER_CHANNEL = "msedge"` trước khi chạy. Để chụp ảnh toàn kỳ, đặt `$env:DASHBOARD_SCREENSHOTS = "img"`. Đã chạy đạt trên Chrome và Edge. Các mốc kiểm tra toàn kỳ gồm 174.828 lượt xem, 81.938 tổng Users, 565 trang đích và 31.996 lượt xem thứ Năm. Quý I/2016 có 46.018 lượt xem, 22.216 tổng Users và 153 trang đích.
 
-Đặt `$env:DASHBOARD_FILTER_SCREENSHOTS = "img"` để chụp hai ảnh lọc chéo và MA7. Bộ kiểm thử mở rộng đối chiếu trực tiếp với CSV cho từng điều kiện, giao nhiều điều kiện, kỳ trước, chi tiết URL, chuỗi và bảng địa lý. Kiểm thử MA7 xét cả cửa sổ vượt đầu kỳ, ngày có 0 lượt và một ngày quan sát bị bỏ khỏi bản sao dữ liệu trong bộ nhớ.
+Đặt `$env:DASHBOARD_FILTER_SCREENSHOTS = "img"` để tái tạo ảnh dashboard tuần khi lọc Hoa Kỳ và Sankey. Kiểm thử đối chiếu toàn bộ khóa và số đo của JSON với CSV, kiểm tra đường hồi quy, chú giải kích thước, nhãn, danh sách trang đích, các bộ lọc và bản đồ lục giác.
 
 Khi thay đổi các lớp Tailwind, có thể biên dịch lại CSS bằng Node.js
 

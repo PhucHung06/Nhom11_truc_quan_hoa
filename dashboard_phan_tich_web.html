@@ -62,14 +62,14 @@
     #treemap-tooltip-p3:empty, #dow-tooltip:empty, #ts-tooltip:empty {
       visibility: hidden;
     }
+    #map-container-p3:not(.hex-map) { background:#343d40; --map-land:#535e60; --map-stroke:#b1baba; }
+    html.mono #map-container-p3:not(.hex-map) { background:#f1f3f4; --map-land:#dedede; --map-stroke:#707070; }
     .hex-map { background: #20292d; --map-land: #404a4b; --map-stroke: #899392; border-radius: 4px; }
     #density-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .65rem; margin: .45rem 0; }
     #density-legend b { flex-basis: 100%; }
     #density-legend span { white-space: nowrap; }
     #density-legend i { display: inline-block; width: .8rem; height: .8rem; margin-right: .2rem; vertical-align: middle; border: 1px solid #43494b; }
     #density-legend[hidden] { display: none; }
-    #view-part3 { --ma-line: #a5f3fc; }
-    html.mono #view-part3 { --ma-line: #334155; }
     #view-part3 .lg\:col-span-9, #view-part3 .lg\:col-span-7 { min-width: 0; }
     [data-filter] { cursor: pointer; }
     div[data-filter]:hover, div[data-filter][aria-pressed="true"] { outline: 1px solid var(--accent); border-radius: 3px; }
@@ -78,7 +78,6 @@
     #p3-reset:disabled { opacity: .55; }
     .line-key { display: inline-block; width: 1.6rem; vertical-align: middle; border-top: 2px solid var(--accent); }
     .line-key.trend { border-top: 2px dashed var(--trend-line); }
-    .line-key.ma { border-top: 3px dotted var(--ma-line); }
     svg text {
       font-size: 12px;
       user-select: none;
@@ -323,6 +322,9 @@
           </div>
           <p id="p3-empty" role="status" hidden>Không có dữ liệu phù hợp. Hãy bỏ một điều kiện hoặc mở rộng khoảng ngày.</p>
         </div>
+        <details id="quality" class="text-xs"><summary class="cursor-pointer underline">Chất lượng dữ liệu · toàn kỳ</summary>
+          <div id="quality-body" class="space-y-2 p-3">Đang tải…</div>
+        </details>
         <!-- Row 1: KPIs [D1] + DOW [2a,2b,6a,6b] + Time Series [1a,1b,1c,5a] -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- KPI và kỳ so sánh [D1] -->
@@ -351,13 +353,7 @@
             <div class="space-y-2 border-t pt-4" style="border-color: var(--grid-line);">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 id="p3-ts-title" class="text-sm sm:text-base font-normal">Lượt xem theo tuần</h2>
-                <div class="flex flex-wrap items-center gap-3">
-                  <span id="p3-ts-hint" class="text-xs" style="color: var(--text-muted);">Di chuột vào chấm đỏ để xem số lượt của từng tuần</span>
-                  <div class="inline-flex rounded border p-0.5 text-xs" style="border-color: var(--grid-line);">
-                    <button id="p3-ts-weekly" onclick="setP3Granularity('weekly')" class="px-2.5 py-0.5 rounded transition-colors">Tuần</button>
-                    <button id="p3-ts-daily" onclick="setP3Granularity('daily')" class="px-2.5 py-0.5 rounded transition-colors">Ngày</button>
-                  </div>
-                </div>
+                <span class="text-xs">Di chuột để xem lượt · nhấn để chọn tuần</span>
               </div>
               <div class="relative w-full overflow-x-auto">
                 <div id="ts-chart-p3" class="min-w-[500px]"></div>
@@ -368,8 +364,6 @@
               <div class="flex flex-wrap items-center gap-3 text-xs">
                 <span><i class="line-key"></i> Lượt xem</span>
                 <label><input id="p3-trend" type="checkbox" checked onchange="renderTimeSeriesP3()"> <i class="line-key trend"></i> Hồi quy tuyến tính</label>
-                <label id="p3-ma-control"><input id="p3-ma" type="checkbox" checked onchange="renderTimeSeriesP3()"> <i class="line-key ma"></i> MA7 (7 ngày)</label>
-                <span id="p3-ma-note"></span>
               </div>
               <div id="series-notes" class="text-xs" style="color:var(--text-muted)"></div>
               <!-- Interactive Time-Range Slider -->
@@ -406,7 +400,10 @@
               </div>
             </div>
             <div id="topics-chart-p3" class="space-y-1.5"></div>
-            <div id="topic-detail-p3" class="hidden rounded border p-3 space-y-1.5 text-xs" style="border-color: var(--accent); background: rgba(0,0,0,0.18);"></div>
+            <details id="landing-details" hidden class="text-xs">
+              <summary class="cursor-pointer underline">Xem trang đích</summary>
+              <div id="topic-detail-p3" class="p-3" style="max-height:12rem;overflow:auto"></div>
+            </details>
           </div>
 
           <!-- Upgraded Map [4a, 4b, 4c] -->
@@ -431,7 +428,7 @@
               </div>
             </div>
             <div class="relative flex-1">
-              <div id="map-container-p3"></div><div id="density-legend" class="text-xs" hidden></div><p id="hex-total" class="text-xs" hidden></p><p id="map-note-p3" class="text-xs"></p>
+              <div id="map-container-p3"></div><div id="bubble-legend" class="text-xs"></div><div id="density-legend" class="text-xs" hidden></div><p id="hex-total" class="text-xs" hidden></p><p id="map-note-p3" class="text-xs"></p>
               <div id="map-tooltip-p3"
                 class="tooltip-box opacity-0 absolute z-30 bg-white text-slate-900 px-3 py-1.5 rounded-sm shadow-lg border border-slate-300 text-xs whitespace-nowrap">
               </div>
