@@ -1076,10 +1076,21 @@ function layoutBubbles() {
 }
 
 function bubbleLegend(max) {
-  if (!max) return 'Chưa có vị trí để hiển thị.';
-  const values = [...new Set([max/16, max/4, max].map(v => Math.max(1, Math.round(v))))];
-  return 'Lượt xem/vị trí · '+values.map(v => `<span style="display:inline-flex;align-items:center;gap:3px;margin-right:8px">
-    <svg width="30" height="30"><circle cx="15" cy="15" r="${bubbleRadius(v,max)}" fill="var(--accent)"/></svg>${fmt(v)}</span>`).join('');
+  const title = '<strong>Lượt xem trên mỗi vị trí</strong>';
+  if (!max) return title + '<p>Chưa có vị trí để hiển thị.</p>';
+  // Round reference marks down to 1, 2 or 5 times a power of ten.
+  const values = [...new Set([max/16, max/4, max].map(target => {
+    const unit = 10 ** Math.floor(Math.log10(Math.max(1, target)));
+    return ([5, 2, 1].find(step => step * unit <= Math.max(1, target))) * unit;
+  }))];
+  const marks = values.map(value => {
+    const radius = bubbleRadius(value, max);
+    return `<span><svg width="30" height="30" aria-hidden="true">
+      <circle cx="15" cy="${29-radius}" r="${radius}" fill="var(--accent)" fill-opacity=".8"
+        stroke="var(--accent)" stroke-width=".55"/>
+    </svg>${fmt(value)}</span>`;
+  });
+  return title + '<div class="bubble-legend-marks">' + marks.join('') + '</div>';
 }
 
 function drawMap(p3) {

@@ -300,27 +300,45 @@ def run(page, url):
     weights = sorted(p[-1] for p in quarter["points"])
     assert len(bubbles)==len(weights)
     assert all(abs((r/bubbles[-1])**2-v/weights[-1])<1e-8 for r,v in zip(bubbles,weights))
-    def check_bubbles():
+    def bubble_layout():
         return page.evaluate("""() => {
           const svg = byId('world-svg-p3'), scale = svg.getScreenCTM().a;
           const largest = svg.querySelector('circle:last-of-type');
           const radius = parseFloat(getComputedStyle(largest).r)*scale;
           const marks = [...byId('bubble-legend').querySelectorAll('span')];
           const max = mapPoints[0].views;
-          const sizes = marks.map(el => [Number(el.textContent.replaceAll('.','').trim()),
-            Number(el.querySelector('circle').getAttribute('r'))]);
+          const sizes = marks.map(el => {
+            const {r, cy} = el.querySelector('circle');
+            return [Number(el.textContent.replaceAll('.','').trim()), r.baseVal.value, cy.baseVal.value];
+          });
           const boxes = [...byId('bubble-labels').children].map(el=>el.getBoundingClientRect());
           return {radius, max, sizes, labels:boxes.length, clear:boxes.every((a,i) =>
             boxes.slice(i+1).every(b => b.left >= a.right || b.right <= a.left || b.top >= a.bottom || b.bottom <= a.top))};
         }""")
-    for region in ("world","us","eu"):
-        page.click("#p3-zoom-"+region)
-        layout = check_bubbles()
-        assert layout["labels"] and layout["clear"]
+    def check_bubble_legend():
+        layout = bubble_layout()
         assert math.isclose(layout["radius"],14,rel_tol=1e-5)
-        assert len(layout["sizes"]) == 3
-        for value,radius in layout["sizes"]:
-            assert math.isclose((radius/14)**2, value/layout["max"])
+        assert page.locator("#bubble-legend strong").inner_text() == "Lượt xem trên mỗi vị trí"
+        values = [mark[0] for mark in layout["sizes"]]
+        assert values == sorted(set(values))
+        assert 1 <= len(values) <= 3
+        for value,radius,y in layout["sizes"]:
+            assert value <= layout["max"] and str(value).rstrip("0") in {"1","2","5"}
+            assert math.isclose((radius/14)**2, value/layout["max"], rel_tol=1e-6)
+            assert math.isclose(y+radius,29,abs_tol=1e-5)
+        return values
+
+    quarter_marks = check_bubble_legend()
+    for region in ("world","us","eu","asia"):
+        page.click("#p3-zoom-"+region)
+        assert check_bubble_legend() == quarter_marks
+        layout = bubble_layout()
+        assert layout["labels"] and layout["clear"]
+    page.locator("#world-svg-p3").dispatch_event("wheel",{"deltaY":-120,"clientX":220,"clientY":220})
+    assert check_bubble_legend() == quarter_marks
+    page.click("#p3-rng-all")
+    assert check_bubble_legend() == [500,2000,10000]
+    page.click("#p3-rng-q1")
     page.click("#btn-mono")
     assert page.locator("html.mono").count()==1
     page.click("#btn-mono")
@@ -354,8 +372,10 @@ def run(page, url):
     us, sankey, thu = {"country": "United States"}, {"topic": "Sankey"}, {"weekday": 3}
     page.click('#country-chart-p3 [data-value="United States"]')
     compare(start, end, **us)
+    check_bubble_legend()
     page.click('#topics-chart-p3 [data-value="Sankey"]')
     compare(start, end, **us, **sankey)
+    assert check_bubble_legend() != quarter_marks
     page.click("#p3-zoom-us")
     page.uncheck("#p3-trend")
     assert not page.locator("#p3-trend-line").count()
@@ -411,6 +431,10 @@ def run(page, url):
     bubble = page.locator('#world-svg-p3 circle[aria-label="London, Canada"]').first
     bubble.press("Enter")
     compare("2015-08-01", "2016-07-15", city=("London","Canada"))
+    check_bubble_legend()
+    bubble.dispatch_event("mousemove", {"clientX":200,"clientY":200})
+    london_views = sum(p[-1] for p in full["points"] if p[:2] == ["London","Canada"])
+    assert f"London, Canada · {london_views} lượt" in page.inner_text("#map-tooltip-p3")
     page.locator("#p3-range-end").fill("0")
     none = compare("2015-08-01", "2015-08-01", city=("London","Canada"))
     assert not none["hasMatches"]
